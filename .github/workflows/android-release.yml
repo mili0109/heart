@@ -27,7 +27,9 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
+           # El runner de GitHub ya trae el Android SDK; solo aceptamos las licencias.
+      - name: Accept Android SDK licenses
+        run: yes | "$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager | head -1)" --licenses > /dev/null || true
 
       - uses: gradle/actions/setup-gradle@v4
         with:
