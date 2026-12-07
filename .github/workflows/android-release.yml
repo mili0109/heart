@@ -35,8 +35,11 @@ jobs:
         with:
           gradle-version: "8.7"
 
-      - name: Build APK
-        run: ./heart-android/build-android.sh
+            - name: Build APK
+        run: |
+          ls -la
+          sed -i 's/\r$//' heart-android/build-android.sh
+          bash heart-android/build-android.sh
 
       - name: Rename APK
         run: cp heart-android/app/build/outputs/apk/debug/app-debug.apk Heart-${{ github.ref_name }}-arm64.apk
