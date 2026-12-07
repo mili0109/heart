@@ -1,0 +1,99 @@
+.idea
+.junie
+logs/
+*.db
+.run/
+testdata/
+.vscode
+.cursor
+.DS_Store
+*/.DS_Store
+
+Dockerfile
+Dockerfile.dev
+dev.dockerfile
+.dockerignore
+
+go.work
+
+_docker-compose.yml
+
+logs
+web/
+web-desktop/
+web-denshi/
+out/
+./assets/
+
+test/testdata/**/*.json
+test/sample
+test/providers.json
+test/db.json
+test/providers.json
+test/config.json
+test/config.toml
+whats-new.md
+
+*/mock_data.json
+
+TODO-priv.md
+
+##
+## Parser
+##
+heart-parser/.git
+
+##
+## Web
+##
+heart-web/node_modules
+heart-web/out
+heart-web/out-desktop
+heart-web/out-denshi
+heart-web/web
+heart-web/.next
+heart-web/.idea
+# dependencies
+heart-web/.pnp
+heart-web/.pnp.js
+heart-web/.yarn/install-state.gz
+# testing
+heart-web/coverage
+# next.js
+# production
+heart-web/build
+# misc
+heart-web/.DS_Store
+heart-web/*.pem
+# debug
+heart-web/npm-debug.log*
+heart-web/yarn-debug.log*
+heart-web/yarn-error.log*
+# local env files
+heart-web/.env*.local
+# vercel
+heart-web/.vercel
+# typescript
+heart-web/*.tsbuildinfo
+heart-web/next-env.d.ts
+heart-web/snapshot
+heart-web/logs
+heart-web/analyze
+heart-web/TODO-priv.md
+heart-web/CHANGELOG-priv.md
+
+codegen/generated/hooks.mdx
+
+
+internal/extension_repo/goja_onlinestream_test/test1.ts
+internal/extension_repo/goja_plugin_test
+
+*.sh
+
+# Heart build outputs
+/web/
+node_modules/
+heart-android/app/src/main/jniLibs/
+heart-android/.gradle/
+heart-android/**/build/
+*.apk
