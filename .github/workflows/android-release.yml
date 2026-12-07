@@ -27,7 +27,7 @@ jobs:
           distribution: temurin
           java-version: 17
 
-           # El runner de GitHub ya trae el Android SDK; solo aceptamos las licencias.
+      # El runner de GitHub ya trae el Android SDK; solo aceptamos las licencias.
       - name: Accept Android SDK licenses
         run: yes | "$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager | head -1)" --licenses > /dev/null || true
 
@@ -35,7 +35,7 @@ jobs:
         with:
           gradle-version: "8.7"
 
-            - name: Build APK
+      - name: Build APK
         run: |
           ls -la
           sed -i 's/\r$//' heart-android/build-android.sh
