@@ -189,7 +189,7 @@ export function useHandleLibraryCollection() {
         list = sortContinueWatchingEntries(list, continueWatchingDefaultSorting as any, entries, watchHistory)
 
         if (!serverStatus?.settings?.anilist?.enableAdultContent || serverStatus?.settings?.anilist?.blurAdultContent) {
-            return list.filter(entry => entry.baheartAnime?.isAdult === false)
+            return list.filter(entry => entry.baseAnime?.isAdult === false)
         }
 
         return list

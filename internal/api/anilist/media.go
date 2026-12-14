@@ -4,14 +4,14 @@ import (
 	"heart/internal/util/result"
 )
 
-type BaheartAnimeCache struct {
-	*result.Cache[int, *BaheartAnime]
+type BaseAnimeCache struct {
+	*result.Cache[int, *BaseAnime]
 }
 
-// NewBaheartAnimeCache returns a new result.Cache[int, *BaheartAnime].
+// NewBaseAnimeCache returns a new result.Cache[int, *BaseAnime].
 // It is used to temporarily store the results of FetchMediaTree calls.
-func NewBaheartAnimeCache() *BaheartAnimeCache {
-	return &BaheartAnimeCache{result.NewCache[int, *BaheartAnime]()}
+func NewBaseAnimeCache() *BaseAnimeCache {
+	return &BaseAnimeCache{result.NewCache[int, *BaseAnime]()}
 }
 
 type CompleteAnimeCache struct {

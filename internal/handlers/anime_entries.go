@@ -226,7 +226,7 @@ func (h *Handler) HandleOpenAnimeEntryInExplorer(c echo.Context) error {
 //----------------------------------------------------------------------------------------------------------------------
 
 var (
-	entriesSuggestionsCache = result.NewCache[string, []*anilist.BaheartAnime]()
+	entriesSuggestionsCache = result.NewCache[string, []*anilist.BaseAnime]()
 )
 
 // HandleFetchAnimeEntrySuggestions
@@ -235,7 +235,7 @@ var (
 //	@desc This is used by the "Resolve unmatched media" feature to suggest media entries for the local files in the given directory.
 //	@desc If some matches files are found in the directory, it will ignore them and base the suggestions on the remaining files.
 //	@route /api/v1/library/anime-entry/suggestions [POST]
-//	@returns []anilist.BaheartAnime
+//	@returns []anilist.BaseAnime
 func (h *Handler) HandleFetchAnimeEntrySuggestions(c echo.Context) error {
 
 	type body struct {

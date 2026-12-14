@@ -13,7 +13,7 @@ import (
 type (
 	SimpleEntry struct {
 		MediaId             int                `json:"mediaId"`
-		Media               *anilist.BaheartAnime `json:"media"`
+		Media               *anilist.BaseAnime `json:"media"`
 		EntryListData       *EntryListData     `json:"listData"`
 		EntryLibraryData    *EntryLibraryData  `json:"libraryData"`
 		Episodes            []*Episode         `json:"episodes"`

@@ -52,7 +52,7 @@ export function LibraryHeader({ list }: { list: Anime_Episode[] }) {
         const t = setTimeout(() => {
             if (image != actualImage) {
                 setActualImage(bannerImage)
-                setHeaderEpisode(list.find(ep => ep.baheartAnime?.bannerImage === image?.episodeImage || ep.baheartAnime?.coverImage?.extraLarge === image?.episodeImage || ep.episodeMetadata?.image === image?.episodeImage) || null)
+                setHeaderEpisode(list.find(ep => ep.baseAnime?.bannerImage === image?.episodeImage || ep.baseAnime?.coverImage?.extraLarge === image?.episodeImage || ep.episodeMetadata?.image === image?.episodeImage) || null)
             }
         }, 600)
 
@@ -64,7 +64,7 @@ export function LibraryHeader({ list }: { list: Anime_Episode[] }) {
     useEffect(() => {
         if (actualImage) {
             setPrevImage(actualImage)
-            setHeaderEpisode(list.find(ep => ep.baheartAnime?.bannerImage === actualImage || ep.baheartAnime?.coverImage?.extraLarge === actualImage || ep.episodeMetadata?.image === actualImage) || null)
+            setHeaderEpisode(list.find(ep => ep.baseAnime?.bannerImage === actualImage || ep.baseAnime?.coverImage?.extraLarge === actualImage || ep.episodeMetadata?.image === actualImage) || null)
         }
     }, [actualImage])
 

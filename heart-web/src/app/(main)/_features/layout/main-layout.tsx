@@ -13,10 +13,10 @@ import { ManualProgressTracking } from "@/app/(main)/_features/progress-tracking
 import { PlaybackManagerProgressTracking } from "@/app/(main)/_features/progress-tracking/playback-manager-progress-tracking"
 import { SeaCommand } from "@/app/(main)/_features/sea-command/sea-command"
 import { VideoCoreProvider } from "@/app/(main)/_features/video-core/video-core"
-import { uheartAnimeCollectionLoader } from "@/app/(main)/_hooks/anilist-collection-loader"
-import { uheartAnimeLibraryCollectionLoader } from "@/app/(main)/_hooks/anime-library-collection-loader"
+import { useAnimeCollectionLoader } from "@/app/(main)/_hooks/anilist-collection-loader"
+import { useAnimeLibraryCollectionLoader } from "@/app/(main)/_hooks/anime-library-collection-loader"
 import { useMissingEpisodesLoader } from "@/app/(main)/_hooks/missing-episodes-loader"
-import { uheartAnimeCollectionListener } from "@/app/(main)/_listeners/anilist-collection.listeners"
+import { useAnimeCollectionListener } from "@/app/(main)/_listeners/anilist-collection.listeners"
 import { useAutoDownloaderItemListener } from "@/app/(main)/_listeners/autodownloader.listeners"
 import { useExtensionListener } from "@/app/(main)/_listeners/extensions.listeners"
 import { useExternalPlayerLinkListener } from "@/app/(main)/_listeners/external-player-link.listeners"
@@ -43,15 +43,15 @@ export const MainLayout = ({ children }: { children: React.ReactNode }) => {
     /**
      * Data loaders
      */
-    uheartAnimeLibraryCollectionLoader()
-    uheartAnimeCollectionLoader()
+    useAnimeLibraryCollectionLoader()
+    useAnimeCollectionLoader()
     useMissingEpisodesLoader()
 
     /**
      * Websocket listeners
      */
     useAutoDownloaderItemListener()
-    uheartAnimeCollectionListener()
+    useAnimeCollectionListener()
     useMiscEventListeners()
     useExtensionListener()
     useMangaListener()

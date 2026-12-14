@@ -1,5 +1,5 @@
 import { getServerBaseUrl } from "@/api/client/server-url"
-import { AL_BaheartAnime, Anime_Episode, Anime_LocalFileType } from "@/api/generated/types"
+import { AL_BaseAnime, Anime_Episode, Anime_LocalFileType } from "@/api/generated/types"
 import { useUpdateLocalFileData } from "@/api/hooks/localfiles.hooks"
 import { useExternalPlayerLink } from "@/app/(main)/_atoms/playback.atoms"
 import { EpisodeGridItem } from "@/app/(main)/_features/anime/_components/episode-grid-item"
@@ -31,7 +31,7 @@ const __metadataModalIsOpenAtom = atom(false)
 
 export const EpisodeItem = memo(({ episode, media, isWatched, onPlay, percentageComplete, minutesRemaining }: {
     episode: Anime_Episode,
-    media: AL_BaheartAnime,
+    media: AL_BaseAnime,
     onPlay?: ({ path, mediaId }: { path: string, mediaId: number }) => void,
     isWatched?: boolean
     percentageComplete?: number
@@ -160,7 +160,7 @@ function MetadataModal({ episode }: { episode: Anime_Episode }) {
 
     const [isOpen, setIsOpen] = EpisodeItemIsolation.useAtom(__metadataModalIsOpenAtom)
 
-    const { updateLocalFile, isPending } = useUpdateLocalFileData(episode.baheartAnime?.id)
+    const { updateLocalFile, isPending } = useUpdateLocalFileData(episode.baseAnime?.id)
 
     return (
         <Modal

@@ -29,7 +29,7 @@ type Stream interface {
 	// ClientId returns the client ID of the current stream.
 	ClientId() string
 	// Media returns the media of the current stream.
-	Media() *anilist.BaheartAnime
+	Media() *anilist.BaseAnime
 	// Episode returns the episode of the current stream.
 	Episode() *anime.Episode
 	// ListEntryData returns the list entry data for the current stream.
@@ -291,7 +291,7 @@ type BaseStream struct {
 	contentType            string
 	contentTypeOnce        sync.Once
 	episode                *anime.Episode
-	media                  *anilist.BaheartAnime
+	media                  *anilist.BaseAnime
 	listEntryData          *anime.EntryListData
 	episodeCollection      *anime.EpisodeCollection
 	playbackInfo           *nativeplayer.PlaybackInfo
@@ -331,7 +331,7 @@ func (s *BaseStream) Type() nativeplayer.StreamType {
 	return ""
 }
 
-func (s *BaseStream) Media() *anilist.BaheartAnime {
+func (s *BaseStream) Media() *anilist.BaseAnime {
 	return s.media
 }
 

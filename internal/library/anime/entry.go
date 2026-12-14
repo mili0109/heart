@@ -19,7 +19,7 @@ type (
 	// It is the primary data structure used by the frontend.
 	Entry struct {
 		MediaId             int                `json:"mediaId"`
-		Media               *anilist.BaheartAnime `json:"media"`
+		Media               *anilist.BaseAnime `json:"media"`
 		EntryListData       *EntryListData     `json:"listData"`
 		EntryLibraryData    *EntryLibraryData  `json:"libraryData"`
 		EntryDownloadInfo   *EntryDownloadInfo `json:"downloadInfo,omitempty"`
@@ -347,7 +347,7 @@ const (
 // It returns DiscrepancyAniListCountsSpecials if there is a discrepancy between the AniList and AniDB episode counts and specials are included in the AniList count.
 // It returns DiscrepancyAniDBHasMore if the AniDB episode count is greater than the AniList episode count.
 // It returns DiscrepancyNone if there is no discrepancy.
-func FindDiscrepancy(media *anilist.BaheartAnime, animeMetadata *metadata.AnimeMetadata) Discrepancy {
+func FindDiscrepancy(media *anilist.BaseAnime, animeMetadata *metadata.AnimeMetadata) Discrepancy {
 	if media == nil || animeMetadata == nil || animeMetadata.Episodes == nil {
 		return DiscrepancyNone
 	}

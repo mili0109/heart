@@ -86,7 +86,7 @@ type (
 		// The current episode being streamed, set in [StartStreamingUsingMediaPlayer] by finding the episode in currentStreamEpisodeCollection
 		currentStreamEpisode mo.Option[*anime.Episode]
 		// The current media being streamed, set in [StartStreamingUsingMediaPlayer]
-		currentStreamMedia        mo.Option[*anilist.BaheartAnime]
+		currentStreamMedia        mo.Option[*anilist.BaseAnime]
 		currentStreamAniDbEpisode mo.Option[string]
 
 		// \/ Manual progress tracking (non-integrated external player)
@@ -119,7 +119,7 @@ type (
 	PlaybackStartingEvent struct {
 		Filepath      string
 		PlaybackType  PlaybackType
-		Media         *anilist.BaheartAnime
+		Media         *anilist.BaseAnime
 		AniDbEpisode  string
 		EpisodeNumber int
 		WindowTitle   string
@@ -230,7 +230,7 @@ func New(opts *NewPlaybackManagerOptions) *PlaybackManager {
 		isOffline:                    opts.IsOffline,
 		nextEpisodeLocalFile:         mo.None[*anime.LocalFile](),
 		currentStreamEpisode:         mo.None[*anime.Episode](),
-		currentStreamMedia:           mo.None[*anilist.BaheartAnime](),
+		currentStreamMedia:           mo.None[*anilist.BaseAnime](),
 		currentStreamAniDbEpisode:    mo.None[string](),
 		animeCollection:              mo.None[*anilist.AnimeCollection](),
 		currentManualTrackingState:   mo.None[*ManualTrackingState](),
@@ -383,7 +383,7 @@ func (pm *PlaybackManager) StartUntrackedStreamingUsingMediaPlayer(windowTitle s
 // StartStreamingUsingMediaPlayer starts streaming a video using the media player.
 // This sets PlaybackManager.currentStreamMedia and PlaybackManager.currentStreamEpisode used for progress tracking.
 // Note that PlaybackManager.currentStreamEpisodeCollection is not required to start streaming but is needed for progress tracking.
-func (pm *PlaybackManager) StartStreamingUsingMediaPlayer(windowTitle string, opts *StartPlayingOptions, media *anilist.BaheartAnime, aniDbEpisode string) (err error) {
+func (pm *PlaybackManager) StartStreamingUsingMediaPlayer(windowTitle string, opts *StartPlayingOptions, media *anilist.BaseAnime, aniDbEpisode string) (err error) {
 	defer util.HandlePanicInModuleWithError("library/playbackmanager/StartStreamingUsingMediaPlayer", &err)
 
 	event := &StreamPlaybackRequestedEvent{

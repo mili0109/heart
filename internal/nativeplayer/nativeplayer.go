@@ -31,7 +31,7 @@ type (
 		MkvMetadata   *mkvparser.Metadata  `json:"mkvMetadata,omitempty"`   // nil if not ebml
 		EntryListData *anime.EntryListData `json:"entryListData,omitempty"` // nil if not in list
 		Episode       *anime.Episode       `json:"episode"`
-		Media         *anilist.BaheartAnime   `json:"media"`
+		Media         *anilist.BaseAnime   `json:"media"`
 
 		MkvMetadataParser mo.Option[*mkvparser.MetadataParser] `json:"-"`
 	}

@@ -1,5 +1,5 @@
 import { Anime_UnmatchedGroup } from "@/api/generated/types"
-import { uheartAnimeEntryManualMatch, useFetchAnimeEntrySuggestions } from "@/api/hooks/anime_entries.hooks"
+import { useAnimeEntryManualMatch, useFetchAnimeEntrySuggestions } from "@/api/hooks/anime_entries.hooks"
 import { useOpenInExplorer } from "@/api/hooks/explorer.hooks"
 import { useUpdateLocalFiles } from "@/api/hooks/localfiles.hooks"
 import { SeaLink } from "@/components/shared/sea-link"
@@ -52,7 +52,7 @@ export function UnmatchedFileManager(props: UnmatchedFileManagerProps) {
 
     const { mutate: updateLocalFiles, isPending: isUpdatingFile } = useUpdateLocalFiles()
 
-    const { mutate: manualMatch, isPending: isMatching } = uheartAnimeEntryManualMatch()
+    const { mutate: manualMatch, isPending: isMatching } = useAnimeEntryManualMatch()
 
     const isUpdating = isUpdatingFile || isMatching
 

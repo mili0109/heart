@@ -62,7 +62,7 @@ func (pm *PlaybackManager) StartManualProgressTracking(opts *StartManualProgress
 		return err
 	}
 
-	var media *anilist.BaheartAnime
+	var media *anilist.BaseAnime
 	var currentProgress int
 	var totalEpisodes int
 

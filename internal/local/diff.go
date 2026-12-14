@@ -255,7 +255,7 @@ func (d *Diff) GetMangaDiffs(opts GetMangaDiffOptions) map[int]*MangaDiffResult 
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-func GetAnimeReferenceKey(bAnime *anilist.BaheartAnime, lfs []*anime.LocalFile) string {
+func GetAnimeReferenceKey(bAnime *anilist.BaseAnime, lfs []*anime.LocalFile) string {
 	// Reference key is used to compare the snapshot with the current data.
 	// If the reference key is different, the snapshot is outdated.
 	animeLfs := lo.Filter(lfs, func(lf *anime.LocalFile, _ int) bool {

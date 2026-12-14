@@ -19,7 +19,7 @@ type StreamPlaybackRequestedEvent struct {
 	hook_resolver.Event
 	WindowTitle  string             `json:"windowTitle"`
 	Payload      string             `json:"payload"`
-	Media        *anilist.BaheartAnime `json:"media"`
+	Media        *anilist.BaseAnime `json:"media"`
 	AniDbEpisode string             `json:"aniDbEpisode"`
 }
 

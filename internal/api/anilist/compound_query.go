@@ -7,9 +7,9 @@ import (
 	"strconv"
 )
 
-func FetchBaheartAnimeMap(ids []int) (ret map[int]*BaheartAnime, err error) {
+func FetchBaseAnimeMap(ids []int) (ret map[int]*BaseAnime, err error) {
 
-	query := fmt.Sprintf(CompoundBaheartAnimeDocument, newCompoundQuery(ids))
+	query := fmt.Sprintf(CompoundBaseAnimeDocument, newCompoundQuery(ids))
 
 	requestBody, err := json.Marshal(map[string]interface{}{
 		"query":     query,
@@ -24,7 +24,7 @@ func FetchBaheartAnimeMap(ids []int) (ret map[int]*BaheartAnime, err error) {
 		return nil, err
 	}
 
-	var res map[string]*BaheartAnime
+	var res map[string]*BaseAnime
 
 	dataB, err := json.Marshal(data)
 	if err != nil {
@@ -36,7 +36,7 @@ func FetchBaheartAnimeMap(ids []int) (ret map[int]*BaheartAnime, err error) {
 		return nil, err
 	}
 
-	ret = make(map[int]*BaheartAnime)
+	ret = make(map[int]*BaseAnime)
 	for k, v := range res {
 		id, err := strconv.Atoi(k[1:])
 		if err != nil {
@@ -53,17 +53,17 @@ func newCompoundQuery(ids []int) string {
 	for _, id := range ids {
 		query += fmt.Sprintf(`
 		t%d: Media(id: %d) {
-			...baheartAnime
+			...baseAnime
 		}
 		`, id, id)
 	}
 	return query
 }
 
-const CompoundBaheartAnimeDocument = `query CompoundQueryTest {
+const CompoundBaseAnimeDocument = `query CompoundQueryTest {
 %s
 }
-fragment baheartAnime on Media {
+fragment baseAnime on Media {
 	id
 	idMal
 	siteUrl

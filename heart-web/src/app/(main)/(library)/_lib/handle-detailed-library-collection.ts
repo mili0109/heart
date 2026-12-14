@@ -89,7 +89,7 @@ export function useHandleDetailedLibraryCollection() {
         if (!data?.continueWatchingList) return []
 
         if (!serverStatus?.settings?.anilist?.enableAdultContent || serverStatus?.settings?.anilist?.blurAdultContent) {
-            return data.continueWatchingList.filter(entry => entry.baheartAnime?.isAdult === false)
+            return data.continueWatchingList.filter(entry => entry.baseAnime?.isAdult === false)
         }
 
         return data.continueWatchingList

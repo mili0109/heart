@@ -264,7 +264,7 @@ func (m *Manager) PlayLocalFile(ctx context.Context, opts PlayLocalFileOptions) 
 	}
 
 	mId := lf.MediaId
-	var media *anilist.BaheartAnime
+	var media *anilist.BaseAnime
 	listEntry, ok := animeCollection.GetListEntryFromAnimeId(mId)
 	if ok {
 		media = listEntry.Media

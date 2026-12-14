@@ -13,7 +13,7 @@ func ListMissedSequels(
 	animeCollectionWithRelations *AnimeCollectionWithRelations,
 	logger *zerolog.Logger,
 	token string,
-) (ret []*BaheartAnime, err error) {
+) (ret []*BaseAnime, err error) {
 	defer func() {
 		if r := recover(); r != nil {
 			err = fmt.Errorf("panic: %v", r)
@@ -32,7 +32,7 @@ func ListMissedSequels(
 		for _, entry := range list.Entries {
 			if _, ok := ids[entry.GetMedia().GetID()]; !ok {
 				edges := entry.GetMedia().GetRelations().GetEdges()
-				var sequel *BaheartAnime
+				var sequel *BaseAnime
 				for _, edge := range edges {
 					if edge.GetRelationType() != nil && *edge.GetRelationType() == MediaRelationSequel {
 						sequel = edge.GetNode()
@@ -64,7 +64,7 @@ func ListMissedSequels(
 	}
 
 	if len(idsSlice) == 0 {
-		return []*BaheartAnime{}, nil
+		return []*BaseAnime{}, nil
 	}
 
 	if len(idsSlice) > 10 {
@@ -79,8 +79,8 @@ func ListMissedSequels(
 	reqEvent := &ListMissedSequelsRequestedEvent{
 		AnimeCollectionWithRelations: animeCollectionWithRelations,
 		Variables:                    variables,
-		List:                         make([]*BaheartAnime, 0),
-		Query:                        SearchBaheartAnimeByIdsDocument,
+		List:                         make([]*BaseAnime, 0),
+		Query:                        SearchBaseAnimeByIdsDocument,
 	}
 	err = hook.GlobalHookManager.OnListMissedSequelsRequested().Trigger(reqEvent)
 	if err != nil {
@@ -109,7 +109,7 @@ func ListMissedSequels(
 	if err != nil {
 		return nil, err
 	}
-	var searchRes *SearchBaheartAnimeByIds
+	var searchRes *SearchBaseAnimeByIds
 	if err := json.Unmarshal(m, &searchRes); err != nil {
 		return nil, err
 	}
@@ -471,12 +471,12 @@ const ListRecentAiringAnimeQuery = `query ListRecentAnime ($page: Int, $perPage:
 			episode
 			timeUntilAiring
 			media {
-				... baheartAnime
+				... baseAnime
 			}
 		}
 	}
 }
-fragment baheartAnime on Media {
+fragment baseAnime on Media {
 	id
 	idMal
 	siteUrl

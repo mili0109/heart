@@ -73,16 +73,16 @@ export function CustomThemeProvider(props: CustomColorProviderProps) {
 
         if (!ts.enableColorSettings) return
 
-        setColor(r, "--color-brand-200", "212 208 255", colord(ts.accentColor).lighten(0.35).desaturate(0.05).toRgb())
-        setColor(r, "--color-brand-300", "199 194 255", colord(ts.accentColor).lighten(0.3).desaturate(0.05).toRgb())
-        setColor(r, "--color-brand-400", "159 146 255", colord(ts.accentColor).lighten(0.1).toRgb())
-        setColor(r, "--color-brand-500", "97 82 223", colord(ts.accentColor).toRgb())
-        setColor(r, "--color-brand-600", "82 67 203", colord(ts.accentColor).darken(0.1).toRgb())
-        setColor(r, "--color-brand-700", "63 46 178", colord(ts.accentColor).darken(0.15).toRgb())
-        setColor(r, "--color-brand-800", "49 40 135", colord(ts.accentColor).darken(0.2).toRgb())
-        setColor(r, "--color-brand-900", "35 28 107", colord(ts.accentColor).darken(0.25).toRgb())
-        setColor(r, "--color-brand-950", "26 20 79", colord(ts.accentColor).darken(0.3).toRgb())
-        setColor(r, "--brand", colord("rgba(199 194 255)").toHex(), colord(ts.accentColor).lighten(0.35).desaturate(0.1).toHex())
+        setColor(r, "--color-brand-200", "255 205 219", colord(ts.accentColor).lighten(0.35).desaturate(0.05).toRgb())
+        setColor(r, "--color-brand-300", "255 176 198", colord(ts.accentColor).lighten(0.3).desaturate(0.05).toRgb())
+        setColor(r, "--color-brand-400", "244 125 160", colord(ts.accentColor).lighten(0.1).toRgb())
+        setColor(r, "--color-brand-500", "224 82 122", colord(ts.accentColor).toRgb())
+        setColor(r, "--color-brand-600", "201 62 104", colord(ts.accentColor).darken(0.1).toRgb())
+        setColor(r, "--color-brand-700", "166 48 85", colord(ts.accentColor).darken(0.15).toRgb())
+        setColor(r, "--color-brand-800", "133 41 71", colord(ts.accentColor).darken(0.2).toRgb())
+        setColor(r, "--color-brand-900", "105 36 60", colord(ts.accentColor).darken(0.25).toRgb())
+        setColor(r, "--color-brand-950", "64 20 36", colord(ts.accentColor).darken(0.3).toRgb())
+        setColor(r, "--brand", colord("rgba(255 176 198)").toHex(), colord(ts.accentColor).lighten(0.35).desaturate(0.1).toHex())
     }, [ts.enableColorSettings, ts.accentColor])
 
     return null

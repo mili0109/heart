@@ -535,7 +535,7 @@
       "\t@summary returns a list of sequels not in the user's list.",
       "\t@desc This is used by the \"Discover\" page to display sequels the user may have missed.",
       "\t@route /api/v1/anilist/list-missed-sequels [GET]",
-      "\t@returns []anilist.BaheartAnime",
+      "\t@returns []anilist.BaseAnime",
       ""
     ],
     "filepath": "internal/handlers/anilist.go",
@@ -551,9 +551,9 @@
       ],
       "params": [],
       "bodyFields": [],
-      "returns": "[]anilist.BaheartAnime",
-      "returnGoType": "anilist.BaheartAnime",
-      "returnTypescriptType": "Array\u003cAL_BaheartAnime\u003e"
+      "returns": "[]anilist.BaseAnime",
+      "returnGoType": "anilist.BaseAnime",
+      "returnTypescriptType": "Array\u003cAL_BaseAnime\u003e"
     }
   },
   {
@@ -888,7 +888,7 @@
       "\t@desc This is used by the \"Resolve unmatched media\" feature to suggest media entries for the local files in the given directory.",
       "\t@desc If some matches files are found in the directory, it will ignore them and base the suggestions on the remaining files.",
       "\t@route /api/v1/library/anime-entry/suggestions [POST]",
-      "\t@returns []anilist.BaheartAnime",
+      "\t@returns []anilist.BaseAnime",
       ""
     ],
     "filepath": "internal/handlers/anime_entries.go",
@@ -915,9 +915,9 @@
           "descriptions": []
         }
       ],
-      "returns": "[]anilist.BaheartAnime",
-      "returnGoType": "anilist.BaheartAnime",
-      "returnTypescriptType": "Array\u003cAL_BaheartAnime\u003e"
+      "returns": "[]anilist.BaseAnime",
+      "returnGoType": "anilist.BaseAnime",
+      "returnTypescriptType": "Array\u003cAL_BaseAnime\u003e"
     }
   },
   {
@@ -1947,9 +1947,9 @@
         {
           "name": "Media",
           "jsonName": "media",
-          "goType": "anilist.BaheartAnime",
-          "usedStructType": "anilist.BaheartAnime",
-          "typescriptType": "AL_BaheartAnime",
+          "goType": "anilist.BaseAnime",
+          "usedStructType": "anilist.BaseAnime",
+          "typescriptType": "AL_BaseAnime",
           "required": false,
           "descriptions": []
         },
@@ -2210,9 +2210,9 @@
         {
           "name": "Media",
           "jsonName": "media",
-          "goType": "anilist.BaheartAnime",
-          "usedStructType": "anilist.BaheartAnime",
-          "typescriptType": "AL_BaheartAnime",
+          "goType": "anilist.BaseAnime",
+          "usedStructType": "anilist.BaseAnime",
+          "typescriptType": "AL_BaseAnime",
           "required": false,
           "descriptions": []
         }
@@ -2874,9 +2874,9 @@
         {
           "name": "Media",
           "jsonName": "media",
-          "goType": "anilist.BaheartAnime",
-          "usedStructType": "anilist.BaheartAnime",
-          "typescriptType": "AL_BaheartAnime",
+          "goType": "anilist.BaseAnime",
+          "usedStructType": "anilist.BaseAnime",
+          "typescriptType": "AL_BaseAnime",
           "required": false,
           "descriptions": []
         }
@@ -9051,9 +9051,9 @@
         {
           "name": "Media",
           "jsonName": "media",
-          "goType": "anilist.BaheartAnime",
-          "usedStructType": "anilist.BaheartAnime",
-          "typescriptType": "AL_BaheartAnime",
+          "goType": "anilist.BaseAnime",
+          "usedStructType": "anilist.BaseAnime",
+          "typescriptType": "AL_BaseAnime",
           "required": false,
           "descriptions": []
         }
@@ -9204,9 +9204,9 @@
         {
           "name": "Media",
           "jsonName": "media",
-          "goType": "anilist.BaheartAnime",
-          "usedStructType": "anilist.BaheartAnime",
-          "typescriptType": "AL_BaheartAnime",
+          "goType": "anilist.BaseAnime",
+          "usedStructType": "anilist.BaseAnime",
+          "typescriptType": "AL_BaseAnime",
           "required": false,
           "descriptions": []
         },
@@ -9361,9 +9361,9 @@
         {
           "name": "Media",
           "jsonName": "media",
-          "goType": "anilist.BaheartAnime",
-          "usedStructType": "anilist.BaheartAnime",
-          "typescriptType": "AL_BaheartAnime",
+          "goType": "anilist.BaseAnime",
+          "usedStructType": "anilist.BaseAnime",
+          "typescriptType": "AL_BaseAnime",
           "required": false,
           "descriptions": []
         }

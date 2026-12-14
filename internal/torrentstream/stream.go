@@ -149,7 +149,7 @@ func (r *Repository) StartStream(ctx context.Context, opts *StartStreamOptions) 
 				ClientId:      opts.ClientId,
 				EpisodeNumber: opts.EpisodeNumber,
 				AnidbEpisode:  opts.AniDBEpisode,
-				Media:         media.ToBaheartAnime(),
+				Media:         media.ToBaseAnime(),
 				Torrent:       r.client.currentTorrent.MustGet(),
 				File:          r.client.currentFile.MustGet(),
 			})
@@ -189,7 +189,7 @@ func (r *Repository) StartStream(ctx context.Context, opts *StartStreamOptions) 
 // It blocks until the some pieces have been downloaded before sending the stream for faster playback.
 func (r *Repository) sendStreamToExternalPlayer(opts *StartStreamOptions, completeAnime *anilist.CompleteAnime, aniDbEpisode string) {
 
-	baheartAnime := completeAnime.ToBaheartAnime()
+	baseAnime := completeAnime.ToBaseAnime()
 
 	r.wsEventManager.SendEvent(events.ShowIndefiniteLoader, "torrentstream")
 	defer func() {
@@ -212,7 +212,7 @@ func (r *Repository) sendStreamToExternalPlayer(opts *StartStreamOptions, comple
 	event := &TorrentStreamSendStreamToMediaPlayerEvent{
 		WindowTitle:  "",
 		StreamURL:    r.client.GetStreamingUrl(),
-		Media:        baheartAnime,
+		Media:        baseAnime,
 		AniDbEpisode: aniDbEpisode,
 		PlaybackType: string(opts.PlaybackType),
 	}
@@ -223,7 +223,7 @@ func (r *Repository) sendStreamToExternalPlayer(opts *StartStreamOptions, comple
 	}
 	windowTitle := event.WindowTitle
 	streamURL := event.StreamURL
-	baheartAnime = event.Media
+	baseAnime = event.Media
 	aniDbEpisode = event.AniDbEpisode
 	playbackType := PlaybackType(event.PlaybackType)
 
@@ -242,7 +242,7 @@ func (r *Repository) sendStreamToExternalPlayer(opts *StartStreamOptions, comple
 			Payload:   streamURL,
 			UserAgent: opts.UserAgent,
 			ClientId:  opts.ClientId,
-		}, baheartAnime, aniDbEpisode)
+		}, baseAnime, aniDbEpisode)
 		if err != nil {
 			// Failed to start the stream, we'll drop the torrents and stop the server
 			r.sendStateEvent(eventLoadingFailed)
@@ -279,7 +279,7 @@ func (r *Repository) sendStreamToExternalPlayer(opts *StartStreamOptions, comple
 			Url:           r.client.GetExternalPlayerStreamingUrl(),
 			MediaId:       opts.MediaId,
 			EpisodeNumber: opts.EpisodeNumber,
-			MediaTitle:    baheartAnime.GetPreferredTitle(),
+			MediaTitle:    baseAnime.GetPreferredTitle(),
 		})
 
 		// Signal to the client that the torrent has started playing (remove loading status)

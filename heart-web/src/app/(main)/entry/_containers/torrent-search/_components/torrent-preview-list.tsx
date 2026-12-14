@@ -93,12 +93,12 @@ export const TorrentPreviewList = React.memo((
                             link={item.torrent?.link}
                             confirmed={item.torrent?.confirmed}
                             key={item.torrent.link}
-                            title={item.episode?.displayTitle || item.episode?.baheartAnime?.title?.userPreferred || ""}
+                            title={item.episode?.displayTitle || item.episode?.baseAnime?.title?.userPreferred || ""}
                             releaseGroup={item.torrent.releaseGroup || ""}
                             subtitle={item.torrent.name}
                             isBatch={item.torrent.isBatch ?? false}
                             isBestRelease={item.torrent.isBestRelease}
-                            image={item.episode?.episodeMetadata?.image || item.episode?.baheartAnime?.coverImage?.large ||
+                            image={item.episode?.episodeMetadata?.image || item.episode?.baseAnime?.coverImage?.large ||
                                 (item.torrent.confirmed ? (entry.media?.coverImage?.large || entry.media?.bannerImage) : null)}
                             fallbackImage={entry.media?.coverImage?.large || entry.media?.bannerImage}
                             isSelected={selectedTorrents.findIndex(n => n.link === item.torrent!.link) !== -1}

@@ -2,7 +2,7 @@
 
 import type {
     AL_AiringSort,
-    AL_BaheartAnime,
+    AL_BaseAnime,
     AL_FuzzyDateInput,
     AL_MediaFormat,
     AL_MediaListStatus,
@@ -444,7 +444,7 @@ export type SaveDebridSettings_Variables = {
  */
 export type DebridAddTorrents_Variables = {
     torrents: Array<HibikeTorrent_AnimeTorrent>
-    media?: AL_BaheartAnime
+    media?: AL_BaseAnime
     destination: string
 }
 
@@ -503,7 +503,7 @@ export type DebridGetTorrentInfo_Variables = {
 export type DebridGetTorrentFilePreviews_Variables = {
     torrent?: HibikeTorrent_AnimeTorrent
     episodeNumber: number
-    media?: AL_BaheartAnime
+    media?: AL_BaseAnime
 }
 
 /**
@@ -651,7 +651,7 @@ export type UpdateDiscordAnimeActivityWithProgress_Variables = {
 export type DownloadTorrentFile_Variables = {
     download_urls: Array<string>
     destination: string
-    media?: AL_BaheartAnime
+    media?: AL_BaseAnime
 }
 
 /**
@@ -1708,7 +1708,7 @@ export type TorrentClientDownload_Variables = {
     torrents: Array<HibikeTorrent_AnimeTorrent>
     destination: string
     smartSelect: { enabled: boolean; missingEpisodeNumbers: Array<number>; }
-    media?: AL_BaheartAnime
+    media?: AL_BaseAnime
 }
 
 /**
@@ -1746,7 +1746,7 @@ export type SearchTorrent_Variables = {
     query?: string
     episodeNumber?: number
     batch?: boolean
-    media?: AL_BaheartAnime
+    media?: AL_BaseAnime
     absoluteOffset?: number
     resolution?: string
     bestRelease?: boolean
@@ -1777,7 +1777,7 @@ export type SaveTorrentstreamSettings_Variables = {
 export type GetTorrentstreamTorrentFilePreviews_Variables = {
     torrent?: HibikeTorrent_AnimeTorrent
     episodeNumber: number
-    media?: AL_BaheartAnime
+    media?: AL_BaseAnime
 }
 
 /**

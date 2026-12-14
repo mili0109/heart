@@ -1,4 +1,4 @@
-import { AL_BaheartAnime, AL_BaseManga, Anime_Episode, Onlinestream_Episode } from "@/api/generated/types"
+import { AL_BaseAnime, AL_BaseManga, Anime_Episode, Onlinestream_Episode } from "@/api/generated/types"
 import { Button, ButtonProps, IconButton } from "@/components/ui/button"
 import { ContextMenuItem, ContextMenuSeparator } from "@/components/ui/context-menu"
 import { DropdownMenu, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu"
@@ -35,7 +35,7 @@ type PluginAnimePageButton = {
     id: string
 }
 
-export function PluginAnimePageButtons(props: { media: AL_BaheartAnime }) {
+export function PluginAnimePageButtons(props: { media: AL_BaseAnime }) {
     const [buttons, setButtons] = useState<PluginAnimePageButton[]>([])
 
     const { sendActionRenderAnimePageButtonsEvent } = usePluginSendActionRenderAnimePageButtonsEvent()
@@ -146,7 +146,7 @@ type PluginMediaCardContextMenuItem = {
 
 type PluginMediaCardContextMenuItemsProps = {
     for: "anime" | "manga",
-    media: AL_BaheartAnime | AL_BaseManga
+    media: AL_BaseAnime | AL_BaseManga
 }
 
 export function PluginMediaCardContextMenuItems(props: PluginMediaCardContextMenuItemsProps) {
@@ -368,7 +368,7 @@ type PluginAnimePageDropdownMenuItem = {
     style: React.CSSProperties
 }
 
-export function PluginAnimePageDropdownItems(props: { media: AL_BaheartAnime }) {
+export function PluginAnimePageDropdownItems(props: { media: AL_BaseAnime }) {
     const [items, setItems] = useState<PluginAnimePageDropdownMenuItem[]>([])
 
     const { sendActionRenderAnimePageDropdownItemsEvent } = usePluginSendActionRenderAnimePageDropdownItemsEvent()

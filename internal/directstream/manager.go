@@ -55,7 +55,7 @@ type (
 
 		isOffline       *bool
 		animeCollection mo.Option[*anilist.AnimeCollection]
-		animeCache      *result.Cache[int, *anilist.BaheartAnime]
+		animeCache      *result.Cache[int, *anilist.BaseAnime]
 
 		parserCache *result.Cache[string, *mkvparser.MetadataParser]
 		//playbackStatusSubscribers *result.Map[string, *PlaybackStatusSubscriber]
@@ -111,7 +111,7 @@ func (m *Manager) SetSettings(s *Settings) {
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-func (m *Manager) getAnime(ctx context.Context, mediaId int) (*anilist.BaheartAnime, error) {
+func (m *Manager) getAnime(ctx context.Context, mediaId int) (*anilist.BaseAnime, error) {
 	media, ok := m.animeCache.Get(mediaId)
 	if ok {
 		return media, nil

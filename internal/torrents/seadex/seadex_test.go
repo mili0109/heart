@@ -28,7 +28,7 @@ func TestSeaDex(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 
-			mediaF, err := anilistClient.BaheartAnimeByID(context.Background(), &tt.mediaId)
+			mediaF, err := anilistClient.BaseAnimeByID(context.Background(), &tt.mediaId)
 			if assert.NoErrorf(t, err, "error getting media: %v", tt.mediaId) {
 
 				media := mediaF.GetMedia()

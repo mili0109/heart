@@ -31,7 +31,7 @@ func TestStreamCollection(t *testing.T) {
 
 	repo := NewRepository(&NewRepositoryOptions{
 		Logger:             logger,
-		BaheartAnimeCache:     anilist.NewBaheartAnimeCache(),
+		BaseAnimeCache:     anilist.NewBaseAnimeCache(),
 		CompleteAnimeCache: anilist.NewCompleteAnimeCache(),
 		Platform:           anilistPlatform,
 		MetadataProvider:   metadataProvider,

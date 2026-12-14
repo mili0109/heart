@@ -17,7 +17,7 @@ type OfflineMetadataProvider struct {
 }
 
 type OfflineAnimeMetadataWrapper struct {
-	anime    *anilist.BaheartAnime
+	anime    *anilist.BaseAnime
 	metadata *metadata.AnimeMetadata
 }
 
@@ -75,7 +75,7 @@ func (mp *OfflineMetadataProvider) GetCache() *result.BoundedCache[string, *meta
 	return mp.animeMetadataCache
 }
 
-func (mp *OfflineMetadataProvider) GetAnimeMetadataWrapper(anime *anilist.BaheartAnime, metadata *metadata.AnimeMetadata) metadata.AnimeMetadataWrapper {
+func (mp *OfflineMetadataProvider) GetAnimeMetadataWrapper(anime *anilist.BaseAnime, metadata *metadata.AnimeMetadata) metadata.AnimeMetadataWrapper {
 	return &OfflineAnimeMetadataWrapper{
 		anime:    anime,
 		metadata: metadata,

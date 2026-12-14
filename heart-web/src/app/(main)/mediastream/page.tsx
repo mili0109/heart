@@ -263,9 +263,9 @@ export default function Page() {
                         <EpisodeGridItem
                             key={episode.localFile?.path || ""}
                             id={`episode-${String(episode.episodeNumber)}`}
-                            media={episode?.baheartAnime as any}
-                            title={episode?.displayTitle || episode?.baheartAnime?.title?.userPreferred || ""}
-                            image={episode?.episodeMetadata?.image || episode?.baheartAnime?.coverImage?.large}
+                            media={episode?.baseAnime as any}
+                            title={episode?.displayTitle || episode?.baseAnime?.title?.userPreferred || ""}
+                            image={episode?.episodeMetadata?.image || episode?.baseAnime?.coverImage?.large}
                             episodeTitle={episode?.episodeTitle}
                             fileName={episode?.localFile?.parsedInfo?.original}
                             onClick={() => {

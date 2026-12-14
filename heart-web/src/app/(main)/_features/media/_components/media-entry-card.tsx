@@ -1,5 +1,5 @@
 import {
-    AL_BaheartAnime,
+    AL_BaseAnime,
     AL_BaseManga,
     Anime_EntryLibraryData,
     Anime_EntryListData,
@@ -56,7 +56,7 @@ type MediaEntryCardBaseProps = {
 
 type MediaEntryCardProps<T extends "anime" | "manga"> = {
     type: T
-    media: T extends "anime" ? AL_BaheartAnime : T extends "manga" ? AL_BaseManga : never
+    media: T extends "anime" ? AL_BaseAnime : T extends "manga" ? AL_BaseManga : never
     // Anime-only
     listData?: T extends "anime" ? Anime_EntryListData : T extends "manga" ? Manga_EntryListData : never
     showLibraryBadge?: T extends "anime" ? boolean : never
@@ -98,7 +98,7 @@ export function MediaEntryCard<T extends "anime" | "manga">(props: MediaEntryCar
 
     const showProgressBar = React.useMemo(() => {
         return !!listData?.progress
-        && type === "anime" ? !!(media as AL_BaheartAnime)?.episodes : !!(media as AL_BaseManga)?.chapters
+        && type === "anime" ? !!(media as AL_BaseAnime)?.episodes : !!(media as AL_BaseManga)?.chapters
             && listData?.status !== "COMPLETED"
     }, [listData?.progress, media, listData?.status])
 
@@ -111,7 +111,7 @@ export function MediaEntryCard<T extends "anime" | "manga">(props: MediaEntryCar
         return type === "anime" ? ANIME_LINK : MANGA_LINK
     }, [serverStatus?.isOffline, type])
 
-    const progressTotal = type === "anime" ? (media as AL_BaheartAnime)?.episodes : (media as AL_BaseManga)?.chapters
+    const progressTotal = type === "anime" ? (media as AL_BaseAnime)?.episodes : (media as AL_BaseManga)?.chapters
 
     const pathname = usePathname()
     //
@@ -225,14 +225,14 @@ export function MediaEntryCard<T extends "anime" | "manga">(props: MediaEntryCar
 
                             <MediaEntryCardHoverPopupTitleSection
                                 title={media.title?.userPreferred || ""}
-                                year={(media as AL_BaheartAnime).seasonYear ?? media.startDate?.year}
+                                year={(media as AL_BaseAnime).seasonYear ?? media.startDate?.year}
                                 season={media.season}
                                 format={media.format}
                                 link={link}
                             />
 
                             {type === "anime" && (
-                                <AnimeEntryCardNextAiring nextAiring={(media as AL_BaheartAnime).nextAiringEpisode} />
+                                <AnimeEntryCardNextAiring nextAiring={(media as AL_BaseAnime).nextAiringEpisode} />
                             )}
 
                             {type === "anime" && <div className="py-1">
@@ -333,7 +333,7 @@ export function MediaEntryCard<T extends "anime" | "manga">(props: MediaEntryCar
                         score={listData?.score}
                     />
                 </div>
-                {(type === "anime" && !!libraryData && missingEpisodes.find(n => n.baheartAnime?.id === media.id)) && (
+                {(type === "anime" && !!libraryData && missingEpisodes.find(n => n.baseAnime?.id === media.id)) && (
                     <div
                         data-media-entry-card-body-missing-episodes-badge-container
                         className="absolute z-[10] w-full flex justify-center left-1 bottom-0"
@@ -350,7 +350,7 @@ export function MediaEntryCard<T extends "anime" | "manga">(props: MediaEntryCar
 
             <MediaEntryCardTitleSection
                 title={media.title?.userPreferred || ""}
-                year={(media as AL_BaheartAnime).seasonYear ?? media.startDate?.year}
+                year={(media as AL_BaseAnime).seasonYear ?? media.startDate?.year}
                 season={media.season}
                 format={media.format}
             />

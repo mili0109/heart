@@ -134,7 +134,7 @@ func (m *Manager) getBaseServerURL() string {
 	return ret
 }
 
-func (m *Manager) PlayHostAnimeLibraryFile(path string, userAgent string, media *anilist.BaheartAnime, aniDBEpisode string) error {
+func (m *Manager) PlayHostAnimeLibraryFile(path string, userAgent string, media *anilist.BaseAnime, aniDBEpisode string) error {
 	if !m.settings.Enabled || !m.IsConnectedToHost() {
 		return errors.New("not connected to host")
 	}
@@ -197,7 +197,7 @@ func (m *Manager) PlayHostAnimeLibraryFile(path string, userAgent string, media 
 	return nil
 }
 
-func (m *Manager) PlayHostAnimeStream(streamType string, userAgent string, media *anilist.BaheartAnime, aniDBEpisode string) error {
+func (m *Manager) PlayHostAnimeStream(streamType string, userAgent string, media *anilist.BaseAnime, aniDBEpisode string) error {
 	if !m.settings.Enabled || !m.IsConnectedToHost() {
 		return errors.New("not connected to host")
 	}

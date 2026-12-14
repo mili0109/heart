@@ -1,4 +1,4 @@
-import { AL_BaheartAnime, AL_BaseManga, AL_MediaStatus, Anime_EntryListData, Manga_EntryListData, Nullish } from "@/api/generated/types"
+import { AL_BaseAnime, AL_BaseManga, AL_MediaStatus, Anime_EntryListData, Manga_EntryListData, Nullish } from "@/api/generated/types"
 import { TRANSPARENT_SIDEBAR_BANNER_IMG_STYLE } from "@/app/(main)/_features/custom-ui/styles"
 import { AnilistMediaEntryModal } from "@/app/(main)/_features/media/_containers/anilist-media-entry-modal"
 import { imageShimmer } from "@/components/shared/image-helpers"
@@ -303,7 +303,7 @@ type MediaPageHeaderEntryDetailsProps = {
     smallerTitle?: boolean
 
     listData?: Anime_EntryListData | Manga_EntryListData
-    media: AL_BaheartAnime | AL_BaseManga
+    media: AL_BaseAnime | AL_BaseManga
     type: "anime" | "manga"
     offlineAnilistAnimeEntryModal?: React.ReactNode
 }

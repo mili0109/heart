@@ -7,7 +7,7 @@ import React from "react"
  * @description
  * - Fetches the library collection and sets it in the atom
  */
-export function uheartAnimeLibraryCollectionLoader() {
+export function useAnimeLibraryCollectionLoader() {
 
     const setter = useSetAtom(animeLibraryCollectionAtom)
 

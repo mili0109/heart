@@ -196,10 +196,10 @@ func (p *ProviderImpl) fetchAnimeMetadata(platform Platform, mId int) (*AnimeMet
 //
 //	metadataProvider.GetAnimeMetadataWrapper(media, metadata)
 //	metadataProvider.GetAnimeMetadataWrapper(media, nil)
-func (p *ProviderImpl) GetAnimeMetadataWrapper(media *anilist.BaheartAnime, metadata *AnimeMetadata) AnimeMetadataWrapper {
+func (p *ProviderImpl) GetAnimeMetadataWrapper(media *anilist.BaseAnime, metadata *AnimeMetadata) AnimeMetadataWrapper {
 	aw := &AnimeWrapperImpl{
 		metadata:   mo.None[*AnimeMetadata](),
-		baheartAnime:  media,
+		baseAnime:  media,
 		fileCacher: p.fileCacher,
 		logger:     p.logger,
 	}

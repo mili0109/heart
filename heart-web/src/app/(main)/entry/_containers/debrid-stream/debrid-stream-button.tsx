@@ -1,7 +1,7 @@
 import { Anime_Entry } from "@/api/generated/types"
 import { useServerStatus } from "@/app/(main)/_hooks/use-server-status"
 import { AnimeMetaActionButton } from "@/app/(main)/entry/_components/meta-section"
-import { uheartAnimeEntryPageView } from "@/app/(main)/entry/_containers/anime-entry-page"
+import { useAnimeEntryPageView } from "@/app/(main)/entry/_containers/anime-entry-page"
 import React from "react"
 import { AiOutlineArrowLeft } from "react-icons/ai"
 import { HiOutlineServerStack } from "react-icons/hi2"
@@ -21,7 +21,7 @@ export function DebridStreamButton(props: DebridStreamButtonProps) {
 
     const serverStatus = useServerStatus()
 
-    const { isLibraryView, isDebridStreamingView, toggleDebridStreamingView } = uheartAnimeEntryPageView()
+    const { isLibraryView, isDebridStreamingView, toggleDebridStreamingView } = useAnimeEntryPageView()
 
     if (
         !entry ||

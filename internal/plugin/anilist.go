@@ -57,7 +57,7 @@ func (a *AppContextImpl) BindAnilist(vm *goja.Runtime, logger *zerolog.Logger, e
 		_ = anilistObj.Set("getRawMangaCollection", func(bypassCache bool) (*anilist.MangaCollection, error) {
 			return anilistPlatform.GetRawMangaCollection(context.Background(), bypassCache)
 		})
-		_ = anilistObj.Set("getAnime", func(mediaID int) (*anilist.BaheartAnime, error) {
+		_ = anilistObj.Set("getAnime", func(mediaID int) (*anilist.BaseAnime, error) {
 			return anilistPlatform.GetAnime(context.Background(), mediaID)
 		})
 		_ = anilistObj.Set("getManga", func(mediaID int) (*anilist.BaseManga, error) {

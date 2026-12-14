@@ -1,6 +1,6 @@
 import {
     AL_AnimeCollection_MediaListCollection_Lists_Entries,
-    AL_BaheartAnime,
+    AL_BaseAnime,
     AL_BaseManga,
     AL_MangaCollection_MediaListCollection_Lists_Entries,
     AL_MediaFormat,
@@ -162,7 +162,7 @@ function getParamValue<T extends any>(value: T | ""): any {
 }
 
 
-export function filterEntriesByTitle<T extends { media?: AL_BaheartAnime | AL_BaseManga }[] | null | undefined>(arr: T, input: string): T {
+export function filterEntriesByTitle<T extends { media?: AL_BaseAnime | AL_BaseManga }[] | null | undefined>(arr: T, input: string): T {
     // @ts-expect-error
     if (!arr) return []
     if (arr.length > 0 && input.length > 0) {
@@ -203,8 +203,8 @@ export function filterListEntries<T extends AL_MangaCollection_MediaListCollecti
     if (!!arr && !!params.status) arr = arr.filter(n => n.media?.status === params.status)
 
     // Filter by year
-    if (!!arr && !!params.year) arr = arr.filter(n => (n.media as AL_BaheartAnime)?.seasonYear ?
-        ((n.media as AL_BaheartAnime)?.seasonYear === Number(params.year) || n.media?.startDate?.year === Number(params.year))
+    if (!!arr && !!params.year) arr = arr.filter(n => (n.media as AL_BaseAnime)?.seasonYear ?
+        ((n.media as AL_BaseAnime)?.seasonYear === Number(params.year) || n.media?.startDate?.year === Number(params.year))
         : n.media?.startDate?.year === Number(params.year))
 
     // Filter by genre
@@ -367,17 +367,17 @@ export function filterAnimeCollectionEntries<T extends Anime_LibraryCollectionEn
     let arr = filterCollectionEntries("anime", entries, params, showAdultContent)
 
     if (params.continueWatchingOnly) {
-        arr = arr.filter(n => continueWatchingList?.findIndex(e => e.baheartAnime?.id === n.media?.id) !== -1)
+        arr = arr.filter(n => continueWatchingList?.findIndex(e => e.baseAnime?.id === n.media?.id) !== -1)
     }
 
     // Sort by airdate
     if (getParamValue(params.sorting) === "AIRDATE") {
         arr = sortBy(arr,
-            n => continueWatchingList?.find(c => c.baheartAnime?.id === n.media?.id)?.episodeMetadata?.airDate || new Date(9999, 1, 1).toISOString())
+            n => continueWatchingList?.find(c => c.baseAnime?.id === n.media?.id)?.episodeMetadata?.airDate || new Date(9999, 1, 1).toISOString())
     }
     if (getParamValue(params.sorting) === "AIRDATE_DESC") {
         arr = sortBy(arr,
-            n => continueWatchingList?.find(c => c.baheartAnime?.id === n.media?.id)?.episodeMetadata?.airDate || new Date(1000, 1, 1).toISOString())
+            n => continueWatchingList?.find(c => c.baseAnime?.id === n.media?.id)?.episodeMetadata?.airDate || new Date(1000, 1, 1).toISOString())
             .reverse()
     }
 
@@ -485,33 +485,33 @@ export function sortContinueWatchingEntries(
     // Sort by unwatched episodes
     if (sorting === "UNWATCHED_EPISODES")
         arr = sortBy(arr,
-            n => libraryEntries?.find(e => e.media?.id === n.baheartAnime?.id)?.libraryData?.unwatchedCount ?? (anilist_getUnwatchedCount(n.baheartAnime,
-                libraryEntries?.find(e => e.media?.id === n.baheartAnime?.id)?.listData?.progress) || 99999))
+            n => libraryEntries?.find(e => e.media?.id === n.baseAnime?.id)?.libraryData?.unwatchedCount ?? (anilist_getUnwatchedCount(n.baseAnime,
+                libraryEntries?.find(e => e.media?.id === n.baseAnime?.id)?.listData?.progress) || 99999))
     if (sorting === "UNWATCHED_EPISODES_DESC")
         arr = sortBy(arr,
-            n => libraryEntries?.find(e => e.media?.id === n.baheartAnime?.id)?.libraryData?.unwatchedCount ?? anilist_getUnwatchedCount(n.baheartAnime,
-                libraryEntries?.find(e => e.media?.id === n.baheartAnime?.id)?.listData?.progress))
+            n => libraryEntries?.find(e => e.media?.id === n.baseAnime?.id)?.libraryData?.unwatchedCount ?? anilist_getUnwatchedCount(n.baseAnime,
+                libraryEntries?.find(e => e.media?.id === n.baseAnime?.id)?.listData?.progress))
             .reverse()
 
     // Sort by score
     if (sorting === "SCORE")
-        arr = sortBy(arr, n => libraryEntries?.find(e => e.media?.id === n.baheartAnime?.id)?.listData?.score || 999999)
+        arr = sortBy(arr, n => libraryEntries?.find(e => e.media?.id === n.baseAnime?.id)?.listData?.score || 999999)
     if (sorting === "SCORE_DESC")
-        arr = sortBy(arr, n => libraryEntries?.find(e => e.media?.id === n.baheartAnime?.id)?.listData?.score || 0).reverse()
+        arr = sortBy(arr, n => libraryEntries?.find(e => e.media?.id === n.baseAnime?.id)?.listData?.score || 0).reverse()
 
     // Sort by start date
     if (sorting === "START_DATE")
-        arr = sortBy(arr, n => libraryEntries?.find(e => e.media?.id === n.baheartAnime?.id)?.listData?.startedAt || new Date(9999, 1, 1).toISOString())
+        arr = sortBy(arr, n => libraryEntries?.find(e => e.media?.id === n.baseAnime?.id)?.listData?.startedAt || new Date(9999, 1, 1).toISOString())
     if (sorting === "START_DATE_DESC")
-        arr = sortBy(arr, n => libraryEntries?.find(e => e.media?.id === n.baheartAnime?.id)?.listData?.startedAt || new Date(1000, 1, 1).toISOString())
+        arr = sortBy(arr, n => libraryEntries?.find(e => e.media?.id === n.baseAnime?.id)?.listData?.startedAt || new Date(1000, 1, 1).toISOString())
             .reverse()
 
 
     // Sort by last watched
     if (sorting === "LAST_WATCHED")
-        arr = sortBy(arr, n => watchHistory?.[n.baheartAnime?.id!]?.timeUpdated || new Date(9999, 1, 1).toISOString())
+        arr = sortBy(arr, n => watchHistory?.[n.baseAnime?.id!]?.timeUpdated || new Date(9999, 1, 1).toISOString())
     if (sorting === "LAST_WATCHED_DESC")
-        arr = sortBy(arr, n => watchHistory?.[n.baheartAnime?.id!]?.timeUpdated || new Date(1000, 1, 1).toISOString())
+        arr = sortBy(arr, n => watchHistory?.[n.baseAnime?.id!]?.timeUpdated || new Date(1000, 1, 1).toISOString())
             .reverse()
 
     return arr

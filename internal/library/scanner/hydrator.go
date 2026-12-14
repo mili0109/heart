@@ -35,7 +35,7 @@ type FileHydrator struct {
 	ForceMediaId       int                        // optional - force all local files to have this media ID
 }
 
-// HydrateMetadata will hydrate the metadata of each LocalFile with the metadata of the matched anilist.BaheartAnime.
+// HydrateMetadata will hydrate the metadata of each LocalFile with the metadata of the matched anilist.BaseAnime.
 // It will divide the LocalFiles into groups based on their media ID and process each group in parallel.
 func (fh *FileHydrator) HydrateMetadata() {
 	start := time.Now()

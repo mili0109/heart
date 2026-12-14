@@ -6,7 +6,7 @@ import (
 )
 
 const (
-	BaheartAnimeFields string = "id,title,main_picture,alternative_titles,start_date,end_date,start_season,nsfw,synopsis,num_episodes,mean,rank,popularity,media_type,status"
+	BaseAnimeFields string = "id,title,main_picture,alternative_titles,start_date,end_date,start_season,nsfw,synopsis,num_episodes,mean,rank,popularity,media_type,status"
 )
 
 type (
@@ -59,7 +59,7 @@ type (
 func (w *Wrapper) GetAnimeDetails(mId int) (*BasicAnime, error) {
 	w.logger.Debug().Int("mId", mId).Msg("mal: Getting anime details")
 
-	reqUrl := fmt.Sprintf("%s/anime/%d?fields=%s", ApiBaseURL, mId, BaheartAnimeFields)
+	reqUrl := fmt.Sprintf("%s/anime/%d?fields=%s", ApiBaseURL, mId, BaseAnimeFields)
 
 	if w.AccessToken == "" {
 		return nil, fmt.Errorf("access token is empty")

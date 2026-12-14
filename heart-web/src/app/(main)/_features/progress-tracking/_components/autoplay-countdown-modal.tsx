@@ -46,7 +46,7 @@ export function AutoplayCountdownModal({
             return {
                 title: nextEpisode.displayTitle,
                 episodeTitle: nextEpisode.episodeTitle,
-                image: nextEpisode.episodeMetadata?.image || nextEpisode.baheartAnime?.coverImage?.large,
+                image: nextEpisode.episodeMetadata?.image || nextEpisode.baseAnime?.coverImage?.large,
             }
         }
 

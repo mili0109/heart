@@ -168,7 +168,7 @@ type PlayTorrentStreamOptions struct {
 	ClientId      string
 	EpisodeNumber int
 	AnidbEpisode  string
-	Media         *anilist.BaheartAnime
+	Media         *anilist.BaseAnime
 	Torrent       *torrent.Torrent
 	File          *torrent.File
 }

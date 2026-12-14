@@ -23,7 +23,7 @@ query AnimeCollection ($userName: String) {
           day
         }
         media {
-          ...baheartAnime
+          ...baseAnime
         }
       }
     }
@@ -62,25 +62,25 @@ query AnimeCollectionWithRelations ($userName: String) {
   }
 }
 
-query BaheartAnimeByMalId ($id: Int) {
+query BaseAnimeByMalId ($id: Int) {
   Media(idMal: $id, type: ANIME) {
-    ...baheartAnime
+    ...baseAnime
   }
 }
 
-query BaheartAnimeById ($id: Int) {
+query BaseAnimeById ($id: Int) {
   Media(id: $id, type: ANIME) {
-    ...baheartAnime
+    ...baseAnime
   }
 }
 
-query SearchBaheartAnimeByIds ($ids: [Int], $page: Int, $perPage: Int, $status: [MediaStatus], $inCollection: Boolean, $sort: [MediaSort], $season: MediaSeason, $year: Int, $genre: String, $format: MediaFormat) {
+query SearchBaseAnimeByIds ($ids: [Int], $page: Int, $perPage: Int, $status: [MediaStatus], $inCollection: Boolean, $sort: [MediaSort], $season: MediaSeason, $year: Int, $genre: String, $format: MediaFormat) {
   Page(page: $page, perPage: $perPage) {
     pageInfo {
       hasNextPage
     },
     media(id_in: $ids, type: ANIME, status_in: $status, onList: $inCollection, sort: $sort, season: $season, seasonYear: $year, genre: $genre, format: $format) {
-      ...baheartAnime
+      ...baseAnime
     }
   }
 }
@@ -199,7 +199,7 @@ query AnimeDetailsById ($id: Int) {
       edges {
         relationType(version: 2)
         node {
-          ...baheartAnime
+          ...baseAnime
         }
       }
     }
@@ -240,7 +240,7 @@ query ListAnime(
       seasonYear: $seasonYear
       format_not: MUSIC
     ) {
-      ...baheartAnime
+      ...baseAnime
     }
   }
 }
@@ -260,13 +260,13 @@ query ListRecentAnime ($page: Int, $perPage: Int, $airingAt_greater: Int, $airin
       episode
       timeUntilAiring
       media {
-        ... baheartAnime
+        ... baseAnime
       }
     }
   }
 }
 
-fragment baheartAnime on Media {
+fragment baseAnime on Media {
   id
   idMal
   siteUrl
@@ -372,7 +372,7 @@ fragment completeAnime on Media {
     edges {
       relationType(version: 2)
       node {
-        ...baheartAnime
+        ...baseAnime
       }
     }
   }

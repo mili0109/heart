@@ -6,6 +6,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ( cd "$ROOT/heart-web" && npm install && npm run build )
 rm -rf "$ROOT/web" && cp -r "$ROOT/heart-web/out" "$ROOT/web"
 # 2) Servidor Go para Android ARM64 (sin CGO: SQLite es puro Go)
+mkdir -p "$ROOT/heart-android/app/src/main/jniLibs/arm64-v8a"
 ( cd "$ROOT" && go get golang.org/x/crypto/x509roots/fallback && \
   GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -tags "androidapp nosystray" -trimpath -ldflags="-s -w" \
   -o "$ROOT/heart-android/app/src/main/jniLibs/arm64-v8a/libheart.so" . )

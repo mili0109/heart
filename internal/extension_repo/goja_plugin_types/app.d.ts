@@ -21,7 +21,7 @@ declare namespace $app {
         animeCollectionWithRelations?: AL_AnimeCollectionWithRelations;
         variables?: Record<string, any>;
         query: string;
-        list?: Array<AL_BaheartAnime>;
+        list?: Array<AL_BaseAnime>;
     }
 
     /**
@@ -33,7 +33,7 @@ declare namespace $app {
     interface ListMissedSequelsEvent {
         next(): void;
 
-        list?: Array<AL_BaheartAnime>;
+        list?: Array<AL_BaseAnime>;
     }
 
 
@@ -50,7 +50,7 @@ declare namespace $app {
     interface GetAnimeEvent {
         next(): void;
 
-        anime?: AL_BaheartAnime;
+        anime?: AL_BaseAnime;
     }
 
     /**
@@ -554,7 +554,7 @@ declare namespace $app {
 
         localFiles?: Array<Anime_LocalFile>;
         AnimeMetadata?: Metadata_AnimeMetadata;
-        Media?: AL_BaheartAnime;
+        Media?: AL_BaseAnime;
         Progress?: number;
         Status?: AL_MediaListStatus;
         entryDownloadInfo?: Anime_EntryDownloadInfo;
@@ -588,7 +588,7 @@ declare namespace $app {
 
         preventDefault(): void;
 
-        media?: AL_BaheartAnime;
+        media?: AL_BaseAnime;
         metadata?: Metadata_AnimeMetadata;
         episodeCollection?: Anime_EpisodeCollection;
     }
@@ -891,7 +891,7 @@ declare namespace $app {
 
         windowTitle: string;
         streamURL: string;
-        media?: AL_BaheartAnime;
+        media?: AL_BaseAnime;
         aniDbEpisode: string;
         playbackType: string;
     }
@@ -1405,7 +1405,7 @@ declare namespace $app {
 
         windowTitle: string;
         payload: string;
-        media?: AL_BaheartAnime;
+        media?: AL_BaseAnime;
         aniDbEpisode: string;
     }
 
@@ -1723,7 +1723,7 @@ declare namespace $app {
 
         windowTitle: string;
         streamURL: string;
-        media?: AL_BaheartAnime;
+        media?: AL_BaseAnime;
         aniDbEpisode: string;
         playbackType: string;
     }
@@ -1827,7 +1827,7 @@ declare namespace $app {
         private?: boolean;
         startedAt?: AL_AnimeCollection_MediaListCollection_Lists_Entries_StartedAt;
         completedAt?: AL_AnimeCollection_MediaListCollection_Lists_Entries_CompletedAt;
-        media?: AL_BaheartAnime;
+        media?: AL_BaseAnime;
     }
 
     /**
@@ -2003,7 +2003,7 @@ declare namespace $app {
      */
     interface AL_AnimeDetailsById_Media_Relations_Edges {
         relationType?: AL_MediaRelation;
-        node?: AL_BaheartAnime;
+        node?: AL_BaseAnime;
     }
 
     /**
@@ -2077,7 +2077,7 @@ declare namespace $app {
     /**
      * - Filepath: internal/api/anilist/client_gen.go
      */
-    interface AL_BaheartAnime {
+    interface AL_BaseAnime {
         id: number;
         idMal?: number;
         siteUrl?: string;
@@ -2095,18 +2095,18 @@ declare namespace $app {
         description?: string;
         genres?: Array<string>;
         duration?: number;
-        trailer?: AL_BaheartAnime_Trailer;
-        title?: AL_BaheartAnime_Title;
-        coverImage?: AL_BaheartAnime_CoverImage;
-        startDate?: AL_BaheartAnime_StartDate;
-        endDate?: AL_BaheartAnime_EndDate;
-        nextAiringEpisode?: AL_BaheartAnime_NextAiringEpisode;
+        trailer?: AL_BaseAnime_Trailer;
+        title?: AL_BaseAnime_Title;
+        coverImage?: AL_BaseAnime_CoverImage;
+        startDate?: AL_BaseAnime_StartDate;
+        endDate?: AL_BaseAnime_EndDate;
+        nextAiringEpisode?: AL_BaseAnime_NextAiringEpisode;
     }
 
     /**
      * - Filepath: internal/api/anilist/client_gen.go
      */
-    interface AL_BaheartAnime_CoverImage {
+    interface AL_BaseAnime_CoverImage {
         extraLarge?: string;
         large?: string;
         medium?: string;
@@ -2116,7 +2116,7 @@ declare namespace $app {
     /**
      * - Filepath: internal/api/anilist/client_gen.go
      */
-    interface AL_BaheartAnime_EndDate {
+    interface AL_BaseAnime_EndDate {
         year?: number;
         month?: number;
         day?: number;
@@ -2125,7 +2125,7 @@ declare namespace $app {
     /**
      * - Filepath: internal/api/anilist/client_gen.go
      */
-    interface AL_BaheartAnime_NextAiringEpisode {
+    interface AL_BaseAnime_NextAiringEpisode {
         airingAt: number;
         timeUntilAiring: number;
         episode: number;
@@ -2134,7 +2134,7 @@ declare namespace $app {
     /**
      * - Filepath: internal/api/anilist/client_gen.go
      */
-    interface AL_BaheartAnime_StartDate {
+    interface AL_BaseAnime_StartDate {
         year?: number;
         month?: number;
         day?: number;
@@ -2143,7 +2143,7 @@ declare namespace $app {
     /**
      * - Filepath: internal/api/anilist/client_gen.go
      */
-    interface AL_BaheartAnime_Title {
+    interface AL_BaseAnime_Title {
         userPreferred?: string;
         romaji?: string;
         english?: string;
@@ -2153,7 +2153,7 @@ declare namespace $app {
     /**
      * - Filepath: internal/api/anilist/client_gen.go
      */
-    interface AL_BaheartAnime_Trailer {
+    interface AL_BaseAnime_Trailer {
         id?: string;
         site?: string;
         thumbnail?: string;
@@ -2340,7 +2340,7 @@ declare namespace $app {
      */
     interface AL_CompleteAnime_Relations_Edges {
         relationType?: AL_MediaRelation;
-        node?: AL_BaheartAnime;
+        node?: AL_BaseAnime;
     }
 
     /**
@@ -2394,7 +2394,7 @@ declare namespace $app {
      */
     interface AL_ListAnime_Page {
         pageInfo?: AL_ListAnime_Page_PageInfo;
-        media?: Array<AL_BaheartAnime>;
+        media?: Array<AL_BaseAnime>;
     }
 
     /**
@@ -2457,7 +2457,7 @@ declare namespace $app {
         airingAt: number;
         episode: number;
         timeUntilAiring: number;
-        media?: AL_BaheartAnime;
+        media?: AL_BaseAnime;
     }
 
     /**
@@ -2809,7 +2809,7 @@ declare namespace $app {
      * - Filepath: internal/api/anilist/client_gen.go
      */
     interface AL_StudioDetails_Studio_Media {
-        nodes?: Array<AL_BaheartAnime>;
+        nodes?: Array<AL_BaseAnime>;
     }
 
     /**
@@ -2937,7 +2937,7 @@ declare namespace $app {
      */
     interface Anime_Entry {
         mediaId: number;
-        media?: AL_BaheartAnime;
+        media?: AL_BaseAnime;
         listData?: Anime_EntryListData;
         libraryData?: Anime_EntryLibraryData;
         downloadInfo?: Anime_EntryDownloadInfo;
@@ -3037,7 +3037,7 @@ declare namespace $app {
          * Alerts the user that there is a discrepancy between AniList and AniDB
          */
         metadataIssue?: string;
-        baheartAnime?: AL_BaheartAnime;
+        baseAnime?: AL_BaseAnime;
         _isNakamaEpisode: boolean;
     }
 
@@ -3088,7 +3088,7 @@ declare namespace $app {
      * - Filepath: internal/library/anime/collection.go
      */
     interface Anime_LibraryCollectionEntry {
-        media?: AL_BaheartAnime;
+        media?: AL_BaseAnime;
         mediaId: number;
         /**
          * Library data
@@ -3218,12 +3218,12 @@ declare namespace $app {
         description?: string;
         genres?: Array<string>;
         duration?: number;
-        trailer?: AL_BaheartAnime_Trailer;
-        title?: AL_BaheartAnime_Title;
-        coverImage?: AL_BaheartAnime_CoverImage;
-        startDate?: AL_BaheartAnime_StartDate;
-        endDate?: AL_BaheartAnime_EndDate;
-        nextAiringEpisode?: AL_BaheartAnime_NextAiringEpisode;
+        trailer?: AL_BaseAnime_Trailer;
+        title?: AL_BaseAnime_Title;
+        coverImage?: AL_BaseAnime_CoverImage;
+        startDate?: AL_BaseAnime_StartDate;
+        endDate?: AL_BaseAnime_EndDate;
+        nextAiringEpisode?: AL_BaseAnime_NextAiringEpisode;
     }
 
     /**
@@ -3245,7 +3245,7 @@ declare namespace $app {
      */
     interface Anime_StreamCollection {
         continueWatchingList?: Array<Anime_Episode>;
-        anime?: Array<AL_BaheartAnime>;
+        anime?: Array<AL_BaseAnime>;
         listData?: Record<number, Anime_EntryListData>;
     }
 
@@ -3263,7 +3263,7 @@ declare namespace $app {
     interface Anime_UnmatchedGroup {
         dir: string;
         localFiles?: Array<Anime_LocalFile>;
-        suggestions?: Array<AL_BaheartAnime>;
+        suggestions?: Array<AL_BaseAnime>;
     }
 
     /**

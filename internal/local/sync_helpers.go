@@ -13,14 +13,14 @@ import (
 	"github.com/rs/zerolog"
 )
 
-// BaheartAnimeDeepCopy creates a deep copy of the given base anime struct.
-func BaheartAnimeDeepCopy(animeCollection *anilist.BaheartAnime) *anilist.BaheartAnime {
+// BaseAnimeDeepCopy creates a deep copy of the given base anime struct.
+func BaseAnimeDeepCopy(animeCollection *anilist.BaseAnime) *anilist.BaseAnime {
 	bytes, err := json.Marshal(animeCollection)
 	if err != nil {
 		return nil
 	}
 
-	deepCopy := &anilist.BaheartAnime{}
+	deepCopy := &anilist.BaseAnime{}
 	err = json.Unmarshal(bytes, deepCopy)
 	if err != nil {
 		return nil

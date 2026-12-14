@@ -1,4 +1,4 @@
-import { AL_AnimeDetailsById_Media, AL_BaheartAnime, AL_MangaDetailsById_Media, Anime_Entry, Manga_Entry, Nullish } from "@/api/generated/types"
+import { AL_AnimeDetailsById_Media, AL_BaseAnime, AL_MangaDetailsById_Media, Anime_Entry, Manga_Entry, Nullish } from "@/api/generated/types"
 import { useGetAnilistAnimeDetails } from "@/api/hooks/anilist.hooks"
 import { useGetAnimeEntry } from "@/api/hooks/anime_entries.hooks"
 import { useGetMangaEntry, useGetMangaEntryDetails } from "@/api/hooks/manga.hooks"
@@ -225,7 +225,7 @@ function Content({ entry, entryLoading, detailsLoading, details, type }: {
                         romajiTitle={entry.media?.title?.romaji}
                         startDate={entry.media?.startDate}
                         season={entry.media?.season}
-                        progressTotal={(entry.media as AL_BaheartAnime)?.episodes}
+                        progressTotal={(entry.media as AL_BaseAnime)?.episodes}
                         status={entry.media?.status}
                         description={entry.media?.description}
                         listData={entry.listData}
@@ -264,8 +264,8 @@ function Content({ entry, entryLoading, detailsLoading, details, type }: {
                             </Button>
                         </SeaLink>
 
-                        {type === "anime" && !!(entry?.media as AL_BaheartAnime)?.trailer?.id && <TrailerModal
-                            trailerId={(entry?.media as AL_BaheartAnime)?.trailer?.id} trigger={
+                        {type === "anime" && !!(entry?.media as AL_BaseAnime)?.trailer?.id && <TrailerModal
+                            trailerId={(entry?.media as AL_BaseAnime)?.trailer?.id} trigger={
                             <Button intent="gray-link" className="px-0">
                                 Trailer
                             </Button>}

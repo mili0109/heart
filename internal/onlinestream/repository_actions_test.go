@@ -82,7 +82,7 @@ func TestOnlineStream_GetEpisodes(t *testing.T) {
 
 		t.Run(tt.name, func(t *testing.T) {
 
-			mediaF, err := anilistClient.BaheartAnimeByID(context.Background(), &tt.mediaId)
+			mediaF, err := anilistClient.BaseAnimeByID(context.Background(), &tt.mediaId)
 			if err != nil {
 				t.Fatalf("couldn't get media: %s", err)
 			}

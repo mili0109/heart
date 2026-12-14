@@ -29,12 +29,12 @@ func NewCompleteAnimeRelationTree() *CompleteAnimeRelationTree {
 	return &CompleteAnimeRelationTree{result.NewResultMap[int, *CompleteAnime]()}
 }
 
-func (m *BaheartAnime) FetchMediaTree(rel FetchMediaTreeRelation, anilistClient AnilistClient, rl *limiter.Limiter, tree *CompleteAnimeRelationTree, cache *CompleteAnimeCache) (err error) {
+func (m *BaseAnime) FetchMediaTree(rel FetchMediaTreeRelation, anilistClient AnilistClient, rl *limiter.Limiter, tree *CompleteAnimeRelationTree, cache *CompleteAnimeCache) (err error) {
 	if m == nil {
 		return nil
 	}
 
-	defer util.HandlePanicInModuleWithError("anilist/BaheartAnime.FetchMediaTree", &err)
+	defer util.HandlePanicInModuleWithError("anilist/BaseAnime.FetchMediaTree", &err)
 
 	rl.Wait()
 	res, err := anilistClient.CompleteAnimeByID(context.Background(), &m.ID)

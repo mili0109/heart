@@ -31,7 +31,7 @@ type (
 	PlaygroundRepository struct {
 		logger             *zerolog.Logger
 		platform           platform.Platform
-		baheartAnimeCache     *result.Cache[int, *anilist.BaheartAnime]
+		baseAnimeCache     *result.Cache[int, *anilist.BaseAnime]
 		baseMangaCache     *result.Cache[int, *anilist.BaseManga]
 		metadataProvider   metadata.Provider
 		gojaRuntimeManager *goja_runtime.Manager
@@ -56,7 +56,7 @@ func NewPlaygroundRepository(logger *zerolog.Logger, platform platform.Platform,
 		logger:             logger,
 		platform:           platform,
 		metadataProvider:   metadataProvider,
-		baheartAnimeCache:     result.NewCache[int, *anilist.BaheartAnime](),
+		baseAnimeCache:     result.NewCache[int, *anilist.BaseAnime](),
 		baseMangaCache:     result.NewCache[int, *anilist.BaseManga](),
 		gojaRuntimeManager: goja_runtime.NewManager(logger),
 	}
@@ -153,15 +153,15 @@ func newPlaygroundResponse(playgroundLogger *PlaygroundDebugLogger, value interf
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-func (r *PlaygroundRepository) getAnime(mediaId int) (anime *anilist.BaheartAnime, am *metadata.AnimeMetadata, err error) {
+func (r *PlaygroundRepository) getAnime(mediaId int) (anime *anilist.BaseAnime, am *metadata.AnimeMetadata, err error) {
 	var ok bool
-	anime, ok = r.baheartAnimeCache.Get(mediaId)
+	anime, ok = r.baseAnimeCache.Get(mediaId)
 	if !ok {
 		anime, err = r.platform.GetAnime(context.Background(), mediaId)
 		if err != nil {
 			return nil, nil, err
 		}
-		r.baheartAnimeCache.SetT(mediaId, anime, 24*time.Hour)
+		r.baseAnimeCache.SetT(mediaId, anime, 24*time.Hour)
 	}
 
 	am, _ = r.metadataProvider.GetAnimeMetadata(metadata.AnilistPlatform, mediaId)

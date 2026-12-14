@@ -1,6 +1,7 @@
 import { ElectronManager } from "@/app/(main)/_electron/electron-manager"
 import { TauriManager } from "@/app/(main)/_tauri/tauri-manager"
 import { ClientProviders } from "@/app/client-providers"
+import { HeartTranslator } from "@/lib/i18n/translator"
 import { __isElectronDesktop__, __isTauriDesktop__ } from "@/types/constants"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
@@ -38,7 +39,7 @@ export default function RootLayout({ children }: {
     children: React.ReactNode
 }) {
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang="es" suppressHydrationWarning>
         {process.env.NODE_ENV === "development" && <head>
             <script src="https://unpkg.com/react-scan/dist/auto.global.js" async></script>
         </head>}
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: {
             {__isTauriDesktop__ && <TauriManager />}
             {__isElectronDesktop__ && <ElectronManager />}
             {children}
+            <HeartTranslator />
         </ClientProviders>
         </body>
         </html>

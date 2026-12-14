@@ -20,7 +20,7 @@ import (
 	lop "github.com/samber/lo/parallel"
 )
 
-// MediaFetcher holds all anilist.BaheartAnime that will be used for the comparison process
+// MediaFetcher holds all anilist.BaseAnime that will be used for the comparison process
 type MediaFetcher struct {
 	AllMedia                     []*anilist.CompleteAnime
 	CollectionMediaIds           []int
@@ -43,8 +43,8 @@ type MediaFetcherOptions struct {
 
 // NewMediaFetcher
 // Calling this method will kickstart the fetch process
-// When enhancing is false, MediaFetcher.AllMedia will be all anilist.BaheartAnime from the user's AniList collection.
-// When enhancing is true, MediaFetcher.AllMedia will be anilist.BaheartAnime for each unique, parsed anime title and their relations.
+// When enhancing is false, MediaFetcher.AllMedia will be all anilist.BaseAnime from the user's AniList collection.
+// When enhancing is true, MediaFetcher.AllMedia will be anilist.BaseAnime for each unique, parsed anime title and their relations.
 func NewMediaFetcher(ctx context.Context, opts *MediaFetcherOptions) (ret *MediaFetcher, retErr error) {
 	defer util.HandlePanicInModuleWithError("library/scanner/NewMediaFetcher", &retErr)
 
@@ -186,7 +186,7 @@ func NewMediaFetcher(ctx context.Context, opts *MediaFetcherOptions) (ret *Media
 // It retrieves unique titles from local files,
 // fetches mal.SearchResultAnime from MAL,
 // uses these search results to get AniList IDs using metadata.AnimeMetadata mappings,
-// queries AniList to retrieve all anilist.BaheartAnime using anilist.GetBaheartAnimeById and their relations using anilist.FetchMediaTree.
+// queries AniList to retrieve all anilist.BaseAnime using anilist.GetBaseAnimeById and their relations using anilist.FetchMediaTree.
 // It does not return an error if one of the steps fails.
 // It returns the scanned media and a boolean indicating whether the process was successful.
 func FetchMediaFromLocalFiles(

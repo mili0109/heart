@@ -400,14 +400,14 @@ func (h *Handler) HandleAnilistListRecentAiringAnime(c echo.Context) error {
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-var anilistMissedSequelsCache = result.NewCache[int, []*anilist.BaheartAnime]()
+var anilistMissedSequelsCache = result.NewCache[int, []*anilist.BaseAnime]()
 
 // HandleAnilistListMissedSequels
 //
 //	@summary returns a list of sequels not in the user's list.
 //	@desc This is used by the "Discover" page to display sequels the user may have missed.
 //	@route /api/v1/anilist/list-missed-sequels [GET]
-//	@returns []anilist.BaheartAnime
+//	@returns []anilist.BaseAnime
 func (h *Handler) HandleAnilistListMissedSequels(c echo.Context) error {
 
 	cached, ok := anilistMissedSequelsCache.Get(1)

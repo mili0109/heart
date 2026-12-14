@@ -146,7 +146,7 @@ export class VideoCorePipManager {
             // Set up media session metadata
             navigator.mediaSession.metadata = new MediaMetadata({
                 title: this.playbackInfo?.episode?.displayTitle ?? "Heart",
-                artist: this.playbackInfo?.episode?.baheartAnime?.title?.userPreferred ?? "Video Player",
+                artist: this.playbackInfo?.episode?.baseAnime?.title?.userPreferred ?? "Video Player",
                 artwork: [
                     {
                         src: this.playbackInfo?.episode?.episodeMetadata?.image ?? "",

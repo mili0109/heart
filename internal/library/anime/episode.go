@@ -23,7 +23,7 @@ type (
 		FileMetadata          *LocalFileMetadata `json:"fileMetadata"`            // (episode, aniDBEpisode, type...)
 		IsInvalid             bool               `json:"isInvalid"`               // No AniDB data
 		MetadataIssue         string             `json:"metadataIssue,omitempty"` // Alerts the user that there is a discrepancy between AniList and AniDB
-		BaheartAnime             *anilist.BaheartAnime `json:"baheartAnime,omitempty"`
+		BaseAnime             *anilist.BaseAnime `json:"baseAnime,omitempty"`
 		// IsNakamaEpisode indicates that this episode is from the Nakama host's anime library.
 		IsNakamaEpisode bool `json:"_isNakamaEpisode"`
 	}
@@ -47,7 +47,7 @@ type (
 	NewEpisodeOptions struct {
 		LocalFile            *LocalFile
 		AnimeMetadata        *metadata.AnimeMetadata // optional
-		Media                *anilist.BaheartAnime
+		Media                *anilist.BaseAnime
 		OptionalAniDBEpisode string
 		// ProgressOffset will offset the ProgressNumber for a specific MAIN file
 		// This is used when there is a discrepancy between AniList and AniDB
@@ -61,7 +61,7 @@ type (
 	// Unlike NewEpisodeOptions, this struct does not require Animap data. It is used to list episodes without AniDB metadata.
 	NewSimpleEpisodeOptions struct {
 		LocalFile    *LocalFile
-		Media        *anilist.BaheartAnime
+		Media        *anilist.BaseAnime
 		IsDownloaded bool
 	}
 )
@@ -75,7 +75,7 @@ type (
 // `LocalFile` is optional.
 func NewEpisode(opts *NewEpisodeOptions) *Episode {
 	entryEp := new(Episode)
-	entryEp.BaheartAnime = opts.Media
+	entryEp.BaseAnime = opts.Media
 	entryEp.DisplayTitle = ""
 	entryEp.EpisodeTitle = ""
 
@@ -253,7 +253,7 @@ func NewEpisode(opts *NewEpisodeOptions) *Episode {
 func NewEpisodeMetadata(
 	animeMetadata *metadata.AnimeMetadata,
 	episode *metadata.EpisodeMetadata,
-	media *anilist.BaheartAnime,
+	media *anilist.BaseAnime,
 	metadataProvider metadata.Provider,
 ) *EpisodeMetadata {
 	md := new(EpisodeMetadata)
@@ -288,7 +288,7 @@ func NewEpisodeMetadata(
 // NewSimpleEpisode creates a Episode without AniDB metadata.
 func NewSimpleEpisode(opts *NewSimpleEpisodeOptions) *Episode {
 	entryEp := new(Episode)
-	entryEp.BaheartAnime = opts.Media
+	entryEp.BaseAnime = opts.Media
 	entryEp.DisplayTitle = ""
 	entryEp.EpisodeTitle = ""
 	entryEp.EpisodeMetadata = new(EpisodeMetadata)

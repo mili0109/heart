@@ -1,10 +1,10 @@
-import { AL_BaheartAnime } from "@/api/generated/types"
+import { AL_BaseAnime } from "@/api/generated/types"
 import { atom } from "jotai"
 import { ScopeProvider } from "jotai-scope"
 import React, { createContext, useContext } from "react"
 
 type MediaPlayerProviderProps = {
-    media: AL_BaheartAnime | null
+    media: AL_BaseAnime | null
     progress: {
         currentProgress: number | null
         currentEpisodeNumber: number | null

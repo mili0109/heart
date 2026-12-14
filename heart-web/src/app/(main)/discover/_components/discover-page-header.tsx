@@ -1,4 +1,4 @@
-import { AL_BaheartAnime } from "@/api/generated/types"
+import { AL_BaseAnime } from "@/api/generated/types"
 import { TRANSPARENT_SIDEBAR_BANNER_IMG_STYLE } from "@/app/(main)/_features/custom-ui/styles"
 import { MediaEntryAudienceScore } from "@/app/(main)/_features/media/_components/media-entry-metadata-components"
 import { useMediaPreviewModal } from "@/app/(main)/_features/media/_containers/media-preview-modal"
@@ -117,7 +117,7 @@ export function DiscoverPageHeader() {
 
     // Handle hover with timer
     React.useEffect(() => {
-        if (isHoveringHeader && !showTrailer && (randomTrending as AL_BaheartAnime)?.trailer?.id) {
+        if (isHoveringHeader && !showTrailer && (randomTrending as AL_BaseAnime)?.trailer?.id) {
             hoverTimerRef.current = setTimeout(() => {
                 setShowTrailer(true)
             }, 1000) // 1 second delay before showing trailer
@@ -139,8 +139,8 @@ export function DiscoverPageHeader() {
     }, [isHoveringHeader, showTrailer, randomTrending])
 
     const bannerImage = randomTrending?.bannerImage || randomTrending?.coverImage?.extraLarge
-    const trailerId = (randomTrending as AL_BaheartAnime)?.trailer?.id
-    const trailerSite = (randomTrending as AL_BaheartAnime)?.trailer?.site || "youtube"
+    const trailerId = (randomTrending as AL_BaseAnime)?.trailer?.id
+    const trailerSite = (randomTrending as AL_BaseAnime)?.trailer?.site || "youtube"
 
     const shouldBlurBanner = (ts.mediaPageBannerType === ThemeMediaPageBannerType.BlurWhenUnavailable && !randomTrending?.bannerImage)
 
@@ -367,21 +367,21 @@ export function DiscoverPageHeader() {
                                                 meanScore={randomTrending.meanScore}
                                             />
                                         </div>}
-                                    {!!(randomTrending as AL_BaheartAnime)?.nextAiringEpisode?.airingAt &&
+                                    {!!(randomTrending as AL_BaseAnime)?.nextAiringEpisode?.airingAt &&
                                         <p
                                             className="text-base text-brand-200 inline-flex items-center gap-1.5"
                                             data-discover-page-header-metadata-media-airing-now
                                         >
                                             <RiSignalTowerLine /> Releasing now
                                         </p>}
-                                    {((!!(randomTrending as AL_BaheartAnime)?.nextAiringEpisode || !!(randomTrending as AL_BaheartAnime).episodes) && (randomTrending as AL_BaheartAnime)?.format !== "MOVIE") && (
+                                    {((!!(randomTrending as AL_BaseAnime)?.nextAiringEpisode || !!(randomTrending as AL_BaseAnime).episodes) && (randomTrending as AL_BaseAnime)?.format !== "MOVIE") && (
                                         <p className="text-base font-medium" data-discover-page-header-metadata-media-episodes>
-                                            {!!(randomTrending as AL_BaheartAnime).nextAiringEpisode?.episode ?
-                                                <span>{(randomTrending as AL_BaheartAnime).nextAiringEpisode?.episode! - 1} episode{(randomTrending as AL_BaheartAnime).nextAiringEpisode?.episode! - 1 === 1
+                                            {!!(randomTrending as AL_BaseAnime).nextAiringEpisode?.episode ?
+                                                <span>{(randomTrending as AL_BaseAnime).nextAiringEpisode?.episode! - 1} episode{(randomTrending as AL_BaseAnime).nextAiringEpisode?.episode! - 1 === 1
                                                     ? ""
                                                     : "s"} released</span> :
-                                                <span>{(randomTrending as AL_BaheartAnime).episodes} total
-                                                                                                  episode{(randomTrending as AL_BaheartAnime).episodes === 1
+                                                <span>{(randomTrending as AL_BaseAnime).episodes} total
+                                                                                                  episode{(randomTrending as AL_BaseAnime).episodes === 1
                                                         ? ""
                                                         : "s"}</span>}
                                         </p>

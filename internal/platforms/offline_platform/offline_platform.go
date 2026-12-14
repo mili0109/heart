@@ -311,7 +311,7 @@ func (lp *OfflinePlatform) DeleteEntry(ctx context.Context, mediaID int) error {
 	return ErrActionNotSupported
 }
 
-func (lp *OfflinePlatform) GetAnime(ctx context.Context, mediaID int) (*anilist.BaheartAnime, error) {
+func (lp *OfflinePlatform) GetAnime(ctx context.Context, mediaID int) (*anilist.BaseAnime, error) {
 	if lp.localManager.GetLocalAnimeCollection().IsPresent() {
 		animeCollection := lp.localManager.GetLocalAnimeCollection().MustGet()
 
@@ -328,7 +328,7 @@ func (lp *OfflinePlatform) GetAnime(ctx context.Context, mediaID int) (*anilist.
 	return nil, ErrMediaNotFound
 }
 
-func (lp *OfflinePlatform) GetAnimeByMalID(ctx context.Context, malID int) (*anilist.BaheartAnime, error) {
+func (lp *OfflinePlatform) GetAnimeByMalID(ctx context.Context, malID int) (*anilist.BaseAnime, error) {
 	if lp.localManager.GetLocalAnimeCollection().IsPresent() {
 		animeCollection := lp.localManager.GetLocalAnimeCollection().MustGet()
 

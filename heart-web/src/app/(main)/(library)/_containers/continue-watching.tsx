@@ -87,7 +87,7 @@ export function ContinueWatching({ episodes, isLoading, linkTemplate }: {
         let candidateIndices = debouncedInViewEpisodes
         // Exclude previously selected episode if possible
         if (prevSelectedEpisodeRef.current && debouncedInViewEpisodes.length > 1) {
-            candidateIndices = debouncedInViewEpisodes.filter(idx => episodes[idx]?.baheartAnime?.id !== prevSelectedEpisodeRef.current?.baheartAnime?.id)
+            candidateIndices = debouncedInViewEpisodes.filter(idx => episodes[idx]?.baseAnime?.id !== prevSelectedEpisodeRef.current?.baseAnime?.id)
         }
         if (candidateIndices.length === 0) candidateIndices = debouncedInViewEpisodes
 
@@ -96,8 +96,8 @@ export function ContinueWatching({ episodes, isLoading, linkTemplate }: {
 
         if (selectedEpisode) {
             setHeaderImage({
-                bannerImage: selectedEpisode.baheartAnime?.bannerImage || null,
-                episodeImage: selectedEpisode.baheartAnime?.bannerImage || selectedEpisode.baheartAnime?.coverImage?.extraLarge || null,
+                bannerImage: selectedEpisode.baseAnime?.bannerImage || null,
+                episodeImage: selectedEpisode.baseAnime?.bannerImage || selectedEpisode.baseAnime?.coverImage?.extraLarge || null,
             })
             prevSelectedEpisodeRef.current = selectedEpisode
         }
@@ -111,7 +111,7 @@ export function ContinueWatching({ episodes, isLoading, linkTemplate }: {
         inject("continue-watching", {
             items: episodes.map(episode => ({
                 data: episode,
-                id: `${episode.localFile?.path || episode.baheartAnime?.title?.userPreferred || ""}-${episode.episodeNumber || 1}`,
+                id: `${episode.localFile?.path || episode.baseAnime?.title?.userPreferred || ""}-${episode.episodeNumber || 1}`,
                 value: `${episode.episodeNumber || 1}`,
                 heading: "Continue Watching",
                 priority: 100,
@@ -126,8 +126,8 @@ export function ContinueWatching({ episodes, isLoading, linkTemplate }: {
                             />
                         </div>
                         <div className="flex gap-1 items-center w-full">
-                            <p className="max-w-[70%] truncate">{episode.baheartAnime?.title?.userPreferred || ""}</p>&nbsp;-&nbsp;
-                            {!anilist_animeIsMovie(episode.baheartAnime) ? <>
+                            <p className="max-w-[70%] truncate">{episode.baseAnime?.title?.userPreferred || ""}</p>&nbsp;-&nbsp;
+                            {!anilist_animeIsMovie(episode.baseAnime) ? <>
                                 <p className="text-[--muted]">Ep</p><span>{episode.episodeNumber}</span>
                             </> : <>
                                 <p className="text-[--muted]">Movie</p>
@@ -136,14 +136,14 @@ export function ContinueWatching({ episodes, isLoading, linkTemplate }: {
                         </div>
                     </>
                 ),
-                onSelect: () => setPlayNext(episode.baheartAnime?.id, () => {
-                    router.push(`/entry?id=${episode.baheartAnime?.id}`)
+                onSelect: () => setPlayNext(episode.baseAnime?.id, () => {
+                    router.push(`/entry?id=${episode.baseAnime?.id}`)
                 }),
             })),
             filter: ({ item, input }) => {
                 if (!input) return true
                 return item.value.toLowerCase().includes(input.toLowerCase()) ||
-                    seaCommand_compareMediaTitles(item.data.baheartAnime?.title, input)
+                    seaCommand_compareMediaTitles(item.data.baseAnime?.title, input)
             },
             priority: 100,
         })
@@ -154,9 +154,9 @@ export function ContinueWatching({ episodes, isLoading, linkTemplate }: {
     if (episodes.length > 0) return (
         <PageWrapper className="space-y-3 lg:space-y-6 p-4 relative z-[4]" data-continue-watching-container>
             <h2 data-continue-watching-title>Continue watching</h2>
-            {(ts.libraryScreenBannerType === ThemeLibraryScreenBannerType.Dynamic && headerEpisode?.baheartAnime) && <TextGenerateEffect
+            {(ts.libraryScreenBannerType === ThemeLibraryScreenBannerType.Dynamic && headerEpisode?.baseAnime) && <TextGenerateEffect
                 data-continue-watching-media-title
-                words={headerEpisode?.baheartAnime?.title?.userPreferred || ""}
+                words={headerEpisode?.baseAnime?.title?.userPreferred || ""}
                 className="w-full text-xl lg:text-5xl lg:max-w-[50%] h-[3.2rem] !mt-1 line-clamp-1 truncate text-ellipsis hidden lg:block pb-1"
             />}
             <Carousel
@@ -206,8 +206,8 @@ const _EpisodeCard = React.memo(({ episode, mRef, overrideLink, watchHistory }: 
         setHeaderImage(prev => {
             if (prev?.episodeImage === null) {
                 return {
-                    bannerImage: episode.baheartAnime?.bannerImage || null,
-                    episodeImage: episode.baheartAnime?.bannerImage || episode.baheartAnime?.coverImage?.extraLarge || null,
+                    bannerImage: episode.baseAnime?.bannerImage || null,
+                    episodeImage: episode.baseAnime?.bannerImage || episode.baseAnime?.coverImage?.extraLarge || null,
                 }
             }
             return prev
@@ -226,43 +226,43 @@ const _EpisodeCard = React.memo(({ episode, mRef, overrideLink, watchHistory }: 
         <EpisodeCard
             key={episode.localFile?.path || ""}
             episode={episode}
-            image={episode.episodeMetadata?.image || episode.baheartAnime?.bannerImage || episode.baheartAnime?.coverImage?.extraLarge}
-            topTitle={episode.episodeTitle || episode?.baheartAnime?.title?.userPreferred}
+            image={episode.episodeMetadata?.image || episode.baseAnime?.bannerImage || episode.baseAnime?.coverImage?.extraLarge}
+            topTitle={episode.episodeTitle || episode?.baseAnime?.title?.userPreferred}
             title={episode.displayTitle}
             isInvalid={episode.isInvalid}
-            progressTotal={episode.baheartAnime?.episodes}
+            progressTotal={episode.baseAnime?.episodes}
             progressNumber={episode.progressNumber}
             episodeNumber={episode.episodeNumber}
             length={episode.episodeMetadata?.length}
             hasDiscrepancy={episode.episodeNumber !== episode.progressNumber}
-            percentageComplete={getEpisodePercentageComplete(watchHistory, episode.baheartAnime?.id || 0, episode.episodeNumber)}
-            minutesRemaining={getEpisodeMinutesRemaining(watchHistory, episode.baheartAnime?.id || 0, episode.episodeNumber)}
+            percentageComplete={getEpisodePercentageComplete(watchHistory, episode.baseAnime?.id || 0, episode.episodeNumber)}
+            minutesRemaining={getEpisodeMinutesRemaining(watchHistory, episode.baseAnime?.id || 0, episode.episodeNumber)}
             anime={{
-                id: episode?.baheartAnime?.id || 0,
-                image: episode?.baheartAnime?.coverImage?.medium,
-                title: episode?.baheartAnime?.title?.userPreferred,
+                id: episode?.baseAnime?.id || 0,
+                image: episode?.baseAnime?.coverImage?.medium,
+                title: episode?.baseAnime?.title?.userPreferred,
             }}
             onMouseEnter={() => {
                 React.startTransition(() => {
                     setHeaderImage({
-                        bannerImage: episode.baheartAnime?.bannerImage || null,
-                        episodeImage: episode.baheartAnime?.bannerImage || episode.baheartAnime?.coverImage?.extraLarge || null,
+                        bannerImage: episode.baseAnime?.bannerImage || null,
+                        episodeImage: episode.baseAnime?.bannerImage || episode.baseAnime?.coverImage?.extraLarge || null,
                     })
                 })
             }}
             mRef={mRef}
             onClick={() => {
                 if (!overrideLink) {
-                    setPlayNext(episode.baheartAnime?.id, () => {
+                    setPlayNext(episode.baseAnime?.id, () => {
                         if (!serverStatus?.isOffline) {
-                            router.push(`/entry?id=${episode.baheartAnime?.id}`)
+                            router.push(`/entry?id=${episode.baseAnime?.id}`)
                         } else {
-                            router.push(`/offline/entry/anime?id=${episode.baheartAnime?.id}`)
+                            router.push(`/offline/entry/anime?id=${episode.baseAnime?.id}`)
                         }
                     })
                 } else {
-                    setPlayNext(episode.baheartAnime?.id, () => {
-                        router.push(overrideLink.replace("{id}", episode.baheartAnime?.id ? String(episode.baheartAnime.id) : ""))
+                    setPlayNext(episode.baseAnime?.id, () => {
+                        router.push(overrideLink.replace("{id}", episode.baseAnime?.id ? String(episode.baseAnime.id) : ""))
                     })
                 }
             }}

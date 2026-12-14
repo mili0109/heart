@@ -96,7 +96,7 @@ func (p *Playback) playUsingMediaPlayer(payload string) error {
 }
 
 // streamUsingMediaPlayer starts streaming a video using the media player specified in the settings.
-func (p *Playback) streamUsingMediaPlayer(windowTitle string, payload string, media *anilist.BaheartAnime, aniDbEpisode string) error {
+func (p *Playback) streamUsingMediaPlayer(windowTitle string, payload string, media *anilist.BaseAnime, aniDbEpisode string) error {
 	playbackManager, ok := p.ctx.PlaybackManager().Get()
 	if !ok {
 		return errors.New("playback manager not found")

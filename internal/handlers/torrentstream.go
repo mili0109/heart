@@ -81,7 +81,7 @@ func (h *Handler) HandleGetTorrentstreamTorrentFilePreviews(c echo.Context) erro
 	type body struct {
 		Torrent       *hibiketorrent.AnimeTorrent `json:"torrent"`
 		EpisodeNumber int                         `json:"episodeNumber"`
-		Media         *anilist.BaheartAnime          `json:"media"`
+		Media         *anilist.BaseAnime          `json:"media"`
 	}
 	var b body
 	if err := c.Bind(&b); err != nil {

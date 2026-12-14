@@ -27,7 +27,7 @@ type (
 		rawMangaCollection     mo.Option[*anilist.MangaCollection]
 		isOffline              bool
 		offlinePlatformEnabled bool
-		baheartAnimeCache         *result.BoundedCache[int, *anilist.BaheartAnime]
+		baseAnimeCache         *result.BoundedCache[int, *anilist.BaseAnime]
 	}
 )
 
@@ -40,14 +40,14 @@ func NewAnilistPlatform(anilistClient anilist.AnilistClient, logger *zerolog.Log
 		rawAnimeCollection: mo.None[*anilist.AnimeCollection](),
 		mangaCollection:    mo.None[*anilist.MangaCollection](),
 		rawMangaCollection: mo.None[*anilist.MangaCollection](),
-		baheartAnimeCache:     result.NewBoundedCache[int, *anilist.BaheartAnime](50),
+		baseAnimeCache:     result.NewBoundedCache[int, *anilist.BaseAnime](50),
 	}
 
 	return ap
 }
 
 func (ap *AnilistPlatform) clearCache() {
-	ap.baheartAnimeCache.Clear()
+	ap.baseAnimeCache.Clear()
 }
 
 func (ap *AnilistPlatform) SetUsername(username string) {
@@ -208,10 +208,10 @@ func (ap *AnilistPlatform) DeleteEntry(ctx context.Context, mediaID int) error {
 	return nil
 }
 
-func (ap *AnilistPlatform) GetAnime(ctx context.Context, mediaID int) (*anilist.BaheartAnime, error) {
+func (ap *AnilistPlatform) GetAnime(ctx context.Context, mediaID int) (*anilist.BaseAnime, error) {
 	ap.logger.Trace().Msg("anilist platform: Fetching anime")
 
-	//if cachedAnime, ok := ap.baheartAnimeCache.Get(mediaID); ok {
+	//if cachedAnime, ok := ap.baseAnimeCache.Get(mediaID); ok {
 	//	ap.logger.Trace().Msg("anilist platform: Returning anime from cache")
 	//	event := new(GetAnimeEvent)
 	//	event.Anime = cachedAnime
@@ -222,7 +222,7 @@ func (ap *AnilistPlatform) GetAnime(ctx context.Context, mediaID int) (*anilist.
 	//	return event.Anime, nil
 	//}
 
-	ret, err := ap.anilistClient.BaheartAnimeByID(ctx, &mediaID)
+	ret, err := ap.anilistClient.BaseAnimeByID(ctx, &mediaID)
 	if err != nil {
 
 		return nil, err
@@ -238,14 +238,14 @@ func (ap *AnilistPlatform) GetAnime(ctx context.Context, mediaID int) (*anilist.
 		return nil, err
 	}
 
-	//ap.baheartAnimeCache.SetT(mediaID, event.Anime, time.Minute*30)
+	//ap.baseAnimeCache.SetT(mediaID, event.Anime, time.Minute*30)
 
 	return event.Anime, nil
 }
 
-func (ap *AnilistPlatform) GetAnimeByMalID(ctx context.Context, malID int) (*anilist.BaheartAnime, error) {
+func (ap *AnilistPlatform) GetAnimeByMalID(ctx context.Context, malID int) (*anilist.BaseAnime, error) {
 	ap.logger.Trace().Msg("anilist platform: Fetching anime by MAL ID")
-	ret, err := ap.anilistClient.BaheartAnimeByMalID(ctx, &malID)
+	ret, err := ap.anilistClient.BaseAnimeByMalID(ctx, &malID)
 	if err != nil {
 		return nil, err
 	}

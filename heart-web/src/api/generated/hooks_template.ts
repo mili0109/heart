@@ -105,7 +105,7 @@
 // }
 
 // export function useAnilistListMissedSequels() {
-//     return useServerQuery<Array<AL_BaheartAnime>>({
+//     return useServerQuery<Array<AL_BaseAnime>>({
 //         endpoint: API_ENDPOINTS.ANILIST.AnilistListMissedSequels.endpoint,
 //         method: API_ENDPOINTS.ANILIST.AnilistListMissedSequels.methods[0],
 //         queryKey: [API_ENDPOINTS.ANILIST.AnilistListMissedSequels.key],
@@ -192,7 +192,7 @@
 //     })
 // }
 
-// export function uheartAnimeEntryBulkAction() {
+// export function useAnimeEntryBulkAction() {
 //     return useServerMutation<Array<Anime_LocalFile>, AnimeEntryBulkAction_Variables>({
 //         endpoint: API_ENDPOINTS.ANIME_ENTRIES.AnimeEntryBulkAction.endpoint,
 //         method: API_ENDPOINTS.ANIME_ENTRIES.AnimeEntryBulkAction.methods[0],
@@ -215,7 +215,7 @@
 // }
 
 // export function useFetchAnimeEntrySuggestions() {
-//     return useServerMutation<Array<AL_BaheartAnime>, FetchAnimeEntrySuggestions_Variables>({
+//     return useServerMutation<Array<AL_BaseAnime>, FetchAnimeEntrySuggestions_Variables>({
 //         endpoint: API_ENDPOINTS.ANIME_ENTRIES.FetchAnimeEntrySuggestions.endpoint,
 //         method: API_ENDPOINTS.ANIME_ENTRIES.FetchAnimeEntrySuggestions.methods[0],
 //         mutationKey: [API_ENDPOINTS.ANIME_ENTRIES.FetchAnimeEntrySuggestions.key],
@@ -225,7 +225,7 @@
 //     })
 // }
 
-// export function uheartAnimeEntryManualMatch() {
+// export function useAnimeEntryManualMatch() {
 //     return useServerMutation<Array<Anime_LocalFile>, AnimeEntryManualMatch_Variables>({
 //         endpoint: API_ENDPOINTS.ANIME_ENTRIES.AnimeEntryManualMatch.endpoint,
 //         method: API_ENDPOINTS.ANIME_ENTRIES.AnimeEntryManualMatch.methods[0],

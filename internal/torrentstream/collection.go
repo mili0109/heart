@@ -17,7 +17,7 @@ type (
 	// to include torrent streams in the library view.
 	StreamCollection struct {
 		ContinueWatchingList []*anime.Episode             `json:"continueWatchingList"`
-		Anime                []*anilist.BaheartAnime         `json:"anime"`
+		Anime                []*anilist.BaseAnime         `json:"anime"`
 		ListData             map[int]*anime.EntryListData `json:"listData"`
 	}
 
@@ -80,7 +80,7 @@ func (r *Repository) HydrateStreamCollection(opts *HydrateStreamCollectionOption
 
 	ret := &StreamCollection{
 		ContinueWatchingList: make([]*anime.Episode, 0),
-		Anime:                make([]*anilist.BaheartAnime, 0),
+		Anime:                make([]*anilist.BaseAnime, 0),
 		ListData:             make(map[int]*anime.EntryListData),
 	}
 
@@ -114,7 +114,7 @@ func (r *Repository) HydrateStreamCollection(opts *HydrateStreamCollectionOption
 			// Check if the anime's "next episode to watch" is already in the library collection
 			// If it is, we don't need to add it to the stream collection
 			for _, libraryEp := range opts.LibraryCollection.ContinueWatchingList {
-				if libraryEp.BaheartAnime.ID == mediaId && libraryEp.GetProgressNumber() == nextEpisodeToWatch {
+				if libraryEp.BaseAnime.ID == mediaId && libraryEp.GetProgressNumber() == nextEpisodeToWatch {
 					return
 				}
 			}

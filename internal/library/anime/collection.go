@@ -39,7 +39,7 @@ type (
 
 	StreamCollection struct {
 		ContinueWatchingList []*Episode             `json:"continueWatchingList"`
-		Anime                []*anilist.BaheartAnime   `json:"anime"`
+		Anime                []*anilist.BaseAnime   `json:"anime"`
 		ListData             map[int]*EntryListData `json:"listData"`
 	}
 
@@ -63,7 +63,7 @@ type (
 	// LibraryCollectionEntry holds the data for a single entry in a LibraryCollectionList.
 	// It is a slimmed down version of Entry. It holds the media, media id, library data, and list data.
 	LibraryCollectionEntry struct {
-		Media                  *anilist.BaheartAnime      `json:"media"`
+		Media                  *anilist.BaseAnime      `json:"media"`
 		MediaId                int                     `json:"mediaId"`
 		EntryLibraryData       *EntryLibraryData       `json:"libraryData"`                 // Library data
 		NakamaEntryLibraryData *NakamaEntryLibraryData `json:"nakamaLibraryData,omitempty"` // Library data from Nakama
@@ -74,7 +74,7 @@ type (
 	UnmatchedGroup struct {
 		Dir         string               `json:"dir"`
 		LocalFiles  []*LocalFile         `json:"localFiles"`
-		Suggestions []*anilist.BaheartAnime `json:"suggestions"`
+		Suggestions []*anilist.BaseAnime `json:"suggestions"`
 	}
 	// UnknownGroup holds the data for a group of local files whose media is not in the user's AniList.
 	// The client will use this data to suggest media to the user, so they can add it to their AniList.
@@ -443,7 +443,7 @@ func (lc *LibraryCollection) hydrateUnmatchedGroups() {
 		groups = append(groups, &UnmatchedGroup{
 			Dir:         key,
 			LocalFiles:  value,
-			Suggestions: make([]*anilist.BaheartAnime, 0),
+			Suggestions: make([]*anilist.BaseAnime, 0),
 		})
 	}
 

@@ -1,4 +1,4 @@
-import { uheartAnimeEntryBulkAction } from "@/api/hooks/anime_entries.hooks"
+import { useAnimeEntryBulkAction } from "@/api/hooks/anime_entries.hooks"
 import { IconButton, IconButtonProps } from "@/components/ui/button"
 import { Tooltip } from "@/components/ui/tooltip"
 import React, { memo } from "react"
@@ -14,7 +14,7 @@ type ToggleLockFilesButtonProps = {
 export const ToggleLockFilesButton = memo((props: ToggleLockFilesButtonProps) => {
     const { mediaId, allFilesLocked, size = "sm" } = props
     const [isLocked, setIsLocked] = React.useState(allFilesLocked)
-    const { mutate: performBulkAction, isPending } = uheartAnimeEntryBulkAction(mediaId)
+    const { mutate: performBulkAction, isPending } = useAnimeEntryBulkAction(mediaId)
 
     React.useLayoutEffect(() => {
         setIsLocked(allFilesLocked)

@@ -151,7 +151,7 @@ export function useListOnlinestreamProviderExtensions() {
     })
 }
 
-export function uheartAnimeListTorrentProviderExtensions() {
+export function useAnimeListTorrentProviderExtensions() {
     return useServerQuery<Array<ExtensionRepo_AnimeTorrentProviderExtensionItem>>({
         endpoint: API_ENDPOINTS.EXTENSIONS.ListAnimeTorrentProviderExtensions.endpoint,
         method: API_ENDPOINTS.EXTENSIONS.ListAnimeTorrentProviderExtensions.methods[0],

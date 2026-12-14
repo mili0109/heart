@@ -1,6 +1,6 @@
 "use client"
 import { useOpenInExplorer } from "@/api/hooks/explorer.hooks"
-import { uheartAnimeListTorrentProviderExtensions } from "@/api/hooks/extensions.hooks"
+import { useAnimeListTorrentProviderExtensions } from "@/api/hooks/extensions.hooks"
 import { useSaveSettings } from "@/api/hooks/settings.hooks"
 import { useGetTorrentstreamSettings } from "@/api/hooks/torrentstream.hooks"
 import { CustomLibraryBanner } from "@/app/(main)/(library)/_containers/custom-library-banner"
@@ -83,7 +83,7 @@ export default function Page() {
     const [tab, setTab] = useAtom(__settings_tabAtom)
     const formRef = React.useRef<UseFormReturn<any>>(null)
 
-    const { data: torrentProviderExtensions } = uheartAnimeListTorrentProviderExtensions()
+    const { data: torrentProviderExtensions } = useAnimeListTorrentProviderExtensions()
 
     const { data: torrentstreamSettings } = useGetTorrentstreamSettings()
 

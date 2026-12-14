@@ -104,7 +104,7 @@ func (h *Handler) HandleTorrentClientDownload(c echo.Context) error {
 			Enabled               bool  `json:"enabled"`
 			MissingEpisodeNumbers []int `json:"missingEpisodeNumbers"`
 		} `json:"smartSelect"`
-		Media *anilist.BaheartAnime `json:"media"`
+		Media *anilist.BaseAnime `json:"media"`
 	}
 
 	var b body

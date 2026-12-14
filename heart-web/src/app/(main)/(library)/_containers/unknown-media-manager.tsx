@@ -1,6 +1,6 @@
 import { Anime_UnknownGroup } from "@/api/generated/types"
 import { useAddUnknownMedia } from "@/api/hooks/anime_collection.hooks"
-import { uheartAnimeEntryBulkAction } from "@/api/hooks/anime_entries.hooks"
+import { useAnimeEntryBulkAction } from "@/api/hooks/anime_entries.hooks"
 import { SeaLink } from "@/components/shared/sea-link"
 import { AppLayoutStack } from "@/components/ui/app-layout"
 import { Button } from "@/components/ui/button"
@@ -25,7 +25,7 @@ export function UnknownMediaManager(props: UnknownMediaManagerProps) {
     const [isOpen, setIsOpen] = useAtom(__unknownMedia_drawerIsOpen)
 
     const { mutate: addUnknownMedia, isPending: isAdding } = useAddUnknownMedia()
-    const { mutate: performBulkAction, isPending: isUnmatching } = uheartAnimeEntryBulkAction()
+    const { mutate: performBulkAction, isPending: isUnmatching } = useAnimeEntryBulkAction()
 
     /**
      * Add all unknown media to AniList

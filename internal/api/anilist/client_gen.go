@@ -12,9 +12,9 @@ import (
 type GithubGraphQLClient interface {
 	AnimeCollection(ctx context.Context, userName *string, interceptors ...clientv2.RequestInterceptor) (*AnimeCollection, error)
 	AnimeCollectionWithRelations(ctx context.Context, userName *string, interceptors ...clientv2.RequestInterceptor) (*AnimeCollectionWithRelations, error)
-	BaheartAnimeByMalID(ctx context.Context, id *int, interceptors ...clientv2.RequestInterceptor) (*BaheartAnimeByMalID, error)
-	BaheartAnimeByID(ctx context.Context, id *int, interceptors ...clientv2.RequestInterceptor) (*BaheartAnimeByID, error)
-	SearchBaheartAnimeByIds(ctx context.Context, ids []*int, page *int, perPage *int, status []*MediaStatus, inCollection *bool, sort []*MediaSort, season *MediaSeason, year *int, genre *string, format *MediaFormat, interceptors ...clientv2.RequestInterceptor) (*SearchBaheartAnimeByIds, error)
+	BaseAnimeByMalID(ctx context.Context, id *int, interceptors ...clientv2.RequestInterceptor) (*BaseAnimeByMalID, error)
+	BaseAnimeByID(ctx context.Context, id *int, interceptors ...clientv2.RequestInterceptor) (*BaseAnimeByID, error)
+	SearchBaseAnimeByIds(ctx context.Context, ids []*int, page *int, perPage *int, status []*MediaStatus, inCollection *bool, sort []*MediaSort, season *MediaSeason, year *int, genre *string, format *MediaFormat, interceptors ...clientv2.RequestInterceptor) (*SearchBaseAnimeByIds, error)
 	CompleteAnimeByID(ctx context.Context, id *int, interceptors ...clientv2.RequestInterceptor) (*CompleteAnimeByID, error)
 	AnimeDetailsByID(ctx context.Context, id *int, interceptors ...clientv2.RequestInterceptor) (*AnimeDetailsByID, error)
 	ListAnime(ctx context.Context, page *int, search *string, perPage *int, sort []*MediaSort, status []*MediaStatus, genres []*string, averageScoreGreater *int, season *MediaSeason, seasonYear *int, format *MediaFormat, isAdult *bool, interceptors ...clientv2.RequestInterceptor) (*ListAnime, error)
@@ -43,7 +43,7 @@ func NewClient(cli *http.Client, baseURL string, options *clientv2.Options, inte
 	return &Client{Client: clientv2.NewClient(cli, baseURL, options, interceptors...)}
 }
 
-type BaheartAnime struct {
+type BaseAnime struct {
 	ID                int                          "json:\"id\" graphql:\"id\""
 	IDMal             *int                         "json:\"idMal,omitempty\" graphql:\"idMal\""
 	SiteURL           *string                      "json:\"siteUrl,omitempty\" graphql:\"siteUrl\""
@@ -61,149 +61,149 @@ type BaheartAnime struct {
 	Description       *string                      "json:\"description,omitempty\" graphql:\"description\""
 	Genres            []*string                    "json:\"genres,omitempty\" graphql:\"genres\""
 	Duration          *int                         "json:\"duration,omitempty\" graphql:\"duration\""
-	Trailer           *BaheartAnime_Trailer           "json:\"trailer,omitempty\" graphql:\"trailer\""
-	Title             *BaheartAnime_Title             "json:\"title,omitempty\" graphql:\"title\""
-	CoverImage        *BaheartAnime_CoverImage        "json:\"coverImage,omitempty\" graphql:\"coverImage\""
-	StartDate         *BaheartAnime_StartDate         "json:\"startDate,omitempty\" graphql:\"startDate\""
-	EndDate           *BaheartAnime_EndDate           "json:\"endDate,omitempty\" graphql:\"endDate\""
-	NextAiringEpisode *BaheartAnime_NextAiringEpisode "json:\"nextAiringEpisode,omitempty\" graphql:\"nextAiringEpisode\""
+	Trailer           *BaseAnime_Trailer           "json:\"trailer,omitempty\" graphql:\"trailer\""
+	Title             *BaseAnime_Title             "json:\"title,omitempty\" graphql:\"title\""
+	CoverImage        *BaseAnime_CoverImage        "json:\"coverImage,omitempty\" graphql:\"coverImage\""
+	StartDate         *BaseAnime_StartDate         "json:\"startDate,omitempty\" graphql:\"startDate\""
+	EndDate           *BaseAnime_EndDate           "json:\"endDate,omitempty\" graphql:\"endDate\""
+	NextAiringEpisode *BaseAnime_NextAiringEpisode "json:\"nextAiringEpisode,omitempty\" graphql:\"nextAiringEpisode\""
 }
 
-func (t *BaheartAnime) GetID() int {
+func (t *BaseAnime) GetID() int {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.ID
 }
-func (t *BaheartAnime) GetIDMal() *int {
+func (t *BaseAnime) GetIDMal() *int {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.IDMal
 }
-func (t *BaheartAnime) GetSiteURL() *string {
+func (t *BaseAnime) GetSiteURL() *string {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.SiteURL
 }
-func (t *BaheartAnime) GetStatus() *MediaStatus {
+func (t *BaseAnime) GetStatus() *MediaStatus {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.Status
 }
-func (t *BaheartAnime) GetSeason() *MediaSeason {
+func (t *BaseAnime) GetSeason() *MediaSeason {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.Season
 }
-func (t *BaheartAnime) GetType() *MediaType {
+func (t *BaseAnime) GetType() *MediaType {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.Type
 }
-func (t *BaheartAnime) GetFormat() *MediaFormat {
+func (t *BaseAnime) GetFormat() *MediaFormat {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.Format
 }
-func (t *BaheartAnime) GetSeasonYear() *int {
+func (t *BaseAnime) GetSeasonYear() *int {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.SeasonYear
 }
-func (t *BaheartAnime) GetBannerImage() *string {
+func (t *BaseAnime) GetBannerImage() *string {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.BannerImage
 }
-func (t *BaheartAnime) GetEpisodes() *int {
+func (t *BaseAnime) GetEpisodes() *int {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.Episodes
 }
-func (t *BaheartAnime) GetSynonyms() []*string {
+func (t *BaseAnime) GetSynonyms() []*string {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.Synonyms
 }
-func (t *BaheartAnime) GetIsAdult() *bool {
+func (t *BaseAnime) GetIsAdult() *bool {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.IsAdult
 }
-func (t *BaheartAnime) GetCountryOfOrigin() *string {
+func (t *BaseAnime) GetCountryOfOrigin() *string {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.CountryOfOrigin
 }
-func (t *BaheartAnime) GetMeanScore() *int {
+func (t *BaseAnime) GetMeanScore() *int {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.MeanScore
 }
-func (t *BaheartAnime) GetDescription() *string {
+func (t *BaseAnime) GetDescription() *string {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.Description
 }
-func (t *BaheartAnime) GetGenres() []*string {
+func (t *BaseAnime) GetGenres() []*string {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.Genres
 }
-func (t *BaheartAnime) GetDuration() *int {
+func (t *BaseAnime) GetDuration() *int {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.Duration
 }
-func (t *BaheartAnime) GetTrailer() *BaheartAnime_Trailer {
+func (t *BaseAnime) GetTrailer() *BaseAnime_Trailer {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.Trailer
 }
-func (t *BaheartAnime) GetTitle() *BaheartAnime_Title {
+func (t *BaseAnime) GetTitle() *BaseAnime_Title {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.Title
 }
-func (t *BaheartAnime) GetCoverImage() *BaheartAnime_CoverImage {
+func (t *BaseAnime) GetCoverImage() *BaseAnime_CoverImage {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.CoverImage
 }
-func (t *BaheartAnime) GetStartDate() *BaheartAnime_StartDate {
+func (t *BaseAnime) GetStartDate() *BaseAnime_StartDate {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.StartDate
 }
-func (t *BaheartAnime) GetEndDate() *BaheartAnime_EndDate {
+func (t *BaseAnime) GetEndDate() *BaseAnime_EndDate {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.EndDate
 }
-func (t *BaheartAnime) GetNextAiringEpisode() *BaheartAnime_NextAiringEpisode {
+func (t *BaseAnime) GetNextAiringEpisode() *BaseAnime_NextAiringEpisode {
 	if t == nil {
-		t = &BaheartAnime{}
+		t = &BaseAnime{}
 	}
 	return t.NextAiringEpisode
 }
@@ -945,166 +945,166 @@ func (t *UserReleaseYearStats) GetChaptersRead() int {
 	return t.ChaptersRead
 }
 
-type BaheartAnime_Trailer struct {
+type BaseAnime_Trailer struct {
 	ID        *string "json:\"id,omitempty\" graphql:\"id\""
 	Site      *string "json:\"site,omitempty\" graphql:\"site\""
 	Thumbnail *string "json:\"thumbnail,omitempty\" graphql:\"thumbnail\""
 }
 
-func (t *BaheartAnime_Trailer) GetID() *string {
+func (t *BaseAnime_Trailer) GetID() *string {
 	if t == nil {
-		t = &BaheartAnime_Trailer{}
+		t = &BaseAnime_Trailer{}
 	}
 	return t.ID
 }
-func (t *BaheartAnime_Trailer) GetSite() *string {
+func (t *BaseAnime_Trailer) GetSite() *string {
 	if t == nil {
-		t = &BaheartAnime_Trailer{}
+		t = &BaseAnime_Trailer{}
 	}
 	return t.Site
 }
-func (t *BaheartAnime_Trailer) GetThumbnail() *string {
+func (t *BaseAnime_Trailer) GetThumbnail() *string {
 	if t == nil {
-		t = &BaheartAnime_Trailer{}
+		t = &BaseAnime_Trailer{}
 	}
 	return t.Thumbnail
 }
 
-type BaheartAnime_Title struct {
+type BaseAnime_Title struct {
 	UserPreferred *string "json:\"userPreferred,omitempty\" graphql:\"userPreferred\""
 	Romaji        *string "json:\"romaji,omitempty\" graphql:\"romaji\""
 	English       *string "json:\"english,omitempty\" graphql:\"english\""
 	Native        *string "json:\"native,omitempty\" graphql:\"native\""
 }
 
-func (t *BaheartAnime_Title) GetUserPreferred() *string {
+func (t *BaseAnime_Title) GetUserPreferred() *string {
 	if t == nil {
-		t = &BaheartAnime_Title{}
+		t = &BaseAnime_Title{}
 	}
 	return t.UserPreferred
 }
-func (t *BaheartAnime_Title) GetRomaji() *string {
+func (t *BaseAnime_Title) GetRomaji() *string {
 	if t == nil {
-		t = &BaheartAnime_Title{}
+		t = &BaseAnime_Title{}
 	}
 	return t.Romaji
 }
-func (t *BaheartAnime_Title) GetEnglish() *string {
+func (t *BaseAnime_Title) GetEnglish() *string {
 	if t == nil {
-		t = &BaheartAnime_Title{}
+		t = &BaseAnime_Title{}
 	}
 	return t.English
 }
-func (t *BaheartAnime_Title) GetNative() *string {
+func (t *BaseAnime_Title) GetNative() *string {
 	if t == nil {
-		t = &BaheartAnime_Title{}
+		t = &BaseAnime_Title{}
 	}
 	return t.Native
 }
 
-type BaheartAnime_CoverImage struct {
+type BaseAnime_CoverImage struct {
 	ExtraLarge *string "json:\"extraLarge,omitempty\" graphql:\"extraLarge\""
 	Large      *string "json:\"large,omitempty\" graphql:\"large\""
 	Medium     *string "json:\"medium,omitempty\" graphql:\"medium\""
 	Color      *string "json:\"color,omitempty\" graphql:\"color\""
 }
 
-func (t *BaheartAnime_CoverImage) GetExtraLarge() *string {
+func (t *BaseAnime_CoverImage) GetExtraLarge() *string {
 	if t == nil {
-		t = &BaheartAnime_CoverImage{}
+		t = &BaseAnime_CoverImage{}
 	}
 	return t.ExtraLarge
 }
-func (t *BaheartAnime_CoverImage) GetLarge() *string {
+func (t *BaseAnime_CoverImage) GetLarge() *string {
 	if t == nil {
-		t = &BaheartAnime_CoverImage{}
+		t = &BaseAnime_CoverImage{}
 	}
 	return t.Large
 }
-func (t *BaheartAnime_CoverImage) GetMedium() *string {
+func (t *BaseAnime_CoverImage) GetMedium() *string {
 	if t == nil {
-		t = &BaheartAnime_CoverImage{}
+		t = &BaseAnime_CoverImage{}
 	}
 	return t.Medium
 }
-func (t *BaheartAnime_CoverImage) GetColor() *string {
+func (t *BaseAnime_CoverImage) GetColor() *string {
 	if t == nil {
-		t = &BaheartAnime_CoverImage{}
+		t = &BaseAnime_CoverImage{}
 	}
 	return t.Color
 }
 
-type BaheartAnime_StartDate struct {
+type BaseAnime_StartDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *BaheartAnime_StartDate) GetYear() *int {
+func (t *BaseAnime_StartDate) GetYear() *int {
 	if t == nil {
-		t = &BaheartAnime_StartDate{}
+		t = &BaseAnime_StartDate{}
 	}
 	return t.Year
 }
-func (t *BaheartAnime_StartDate) GetMonth() *int {
+func (t *BaseAnime_StartDate) GetMonth() *int {
 	if t == nil {
-		t = &BaheartAnime_StartDate{}
+		t = &BaseAnime_StartDate{}
 	}
 	return t.Month
 }
-func (t *BaheartAnime_StartDate) GetDay() *int {
+func (t *BaseAnime_StartDate) GetDay() *int {
 	if t == nil {
-		t = &BaheartAnime_StartDate{}
+		t = &BaseAnime_StartDate{}
 	}
 	return t.Day
 }
 
-type BaheartAnime_EndDate struct {
+type BaseAnime_EndDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *BaheartAnime_EndDate) GetYear() *int {
+func (t *BaseAnime_EndDate) GetYear() *int {
 	if t == nil {
-		t = &BaheartAnime_EndDate{}
+		t = &BaseAnime_EndDate{}
 	}
 	return t.Year
 }
-func (t *BaheartAnime_EndDate) GetMonth() *int {
+func (t *BaseAnime_EndDate) GetMonth() *int {
 	if t == nil {
-		t = &BaheartAnime_EndDate{}
+		t = &BaseAnime_EndDate{}
 	}
 	return t.Month
 }
-func (t *BaheartAnime_EndDate) GetDay() *int {
+func (t *BaseAnime_EndDate) GetDay() *int {
 	if t == nil {
-		t = &BaheartAnime_EndDate{}
+		t = &BaseAnime_EndDate{}
 	}
 	return t.Day
 }
 
-type BaheartAnime_NextAiringEpisode struct {
+type BaseAnime_NextAiringEpisode struct {
 	AiringAt        int "json:\"airingAt\" graphql:\"airingAt\""
 	TimeUntilAiring int "json:\"timeUntilAiring\" graphql:\"timeUntilAiring\""
 	Episode         int "json:\"episode\" graphql:\"episode\""
 }
 
-func (t *BaheartAnime_NextAiringEpisode) GetAiringAt() int {
+func (t *BaseAnime_NextAiringEpisode) GetAiringAt() int {
 	if t == nil {
-		t = &BaheartAnime_NextAiringEpisode{}
+		t = &BaseAnime_NextAiringEpisode{}
 	}
 	return t.AiringAt
 }
-func (t *BaheartAnime_NextAiringEpisode) GetTimeUntilAiring() int {
+func (t *BaseAnime_NextAiringEpisode) GetTimeUntilAiring() int {
 	if t == nil {
-		t = &BaheartAnime_NextAiringEpisode{}
+		t = &BaseAnime_NextAiringEpisode{}
 	}
 	return t.TimeUntilAiring
 }
-func (t *BaheartAnime_NextAiringEpisode) GetEpisode() int {
+func (t *BaseAnime_NextAiringEpisode) GetEpisode() int {
 	if t == nil {
-		t = &BaheartAnime_NextAiringEpisode{}
+		t = &BaseAnime_NextAiringEpisode{}
 	}
 	return t.Episode
 }
@@ -1273,173 +1273,173 @@ func (t *CompleteAnime_NextAiringEpisode) GetEpisode() int {
 	return t.Episode
 }
 
-type CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer struct {
+type CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer struct {
 	ID        *string "json:\"id,omitempty\" graphql:\"id\""
 	Site      *string "json:\"site,omitempty\" graphql:\"site\""
 	Thumbnail *string "json:\"thumbnail,omitempty\" graphql:\"thumbnail\""
 }
 
-func (t *CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer) GetID() *string {
+func (t *CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer) GetID() *string {
 	if t == nil {
-		t = &CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer{}
+		t = &CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer{}
 	}
 	return t.ID
 }
-func (t *CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer) GetSite() *string {
+func (t *CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer) GetSite() *string {
 	if t == nil {
-		t = &CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer{}
+		t = &CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer{}
 	}
 	return t.Site
 }
-func (t *CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer) GetThumbnail() *string {
+func (t *CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer) GetThumbnail() *string {
 	if t == nil {
-		t = &CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer{}
+		t = &CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer{}
 	}
 	return t.Thumbnail
 }
 
-type CompleteAnime_Relations_Edges_Node_BaheartAnime_Title struct {
+type CompleteAnime_Relations_Edges_Node_BaseAnime_Title struct {
 	UserPreferred *string "json:\"userPreferred,omitempty\" graphql:\"userPreferred\""
 	Romaji        *string "json:\"romaji,omitempty\" graphql:\"romaji\""
 	English       *string "json:\"english,omitempty\" graphql:\"english\""
 	Native        *string "json:\"native,omitempty\" graphql:\"native\""
 }
 
-func (t *CompleteAnime_Relations_Edges_Node_BaheartAnime_Title) GetUserPreferred() *string {
+func (t *CompleteAnime_Relations_Edges_Node_BaseAnime_Title) GetUserPreferred() *string {
 	if t == nil {
-		t = &CompleteAnime_Relations_Edges_Node_BaheartAnime_Title{}
+		t = &CompleteAnime_Relations_Edges_Node_BaseAnime_Title{}
 	}
 	return t.UserPreferred
 }
-func (t *CompleteAnime_Relations_Edges_Node_BaheartAnime_Title) GetRomaji() *string {
+func (t *CompleteAnime_Relations_Edges_Node_BaseAnime_Title) GetRomaji() *string {
 	if t == nil {
-		t = &CompleteAnime_Relations_Edges_Node_BaheartAnime_Title{}
+		t = &CompleteAnime_Relations_Edges_Node_BaseAnime_Title{}
 	}
 	return t.Romaji
 }
-func (t *CompleteAnime_Relations_Edges_Node_BaheartAnime_Title) GetEnglish() *string {
+func (t *CompleteAnime_Relations_Edges_Node_BaseAnime_Title) GetEnglish() *string {
 	if t == nil {
-		t = &CompleteAnime_Relations_Edges_Node_BaheartAnime_Title{}
+		t = &CompleteAnime_Relations_Edges_Node_BaseAnime_Title{}
 	}
 	return t.English
 }
-func (t *CompleteAnime_Relations_Edges_Node_BaheartAnime_Title) GetNative() *string {
+func (t *CompleteAnime_Relations_Edges_Node_BaseAnime_Title) GetNative() *string {
 	if t == nil {
-		t = &CompleteAnime_Relations_Edges_Node_BaheartAnime_Title{}
+		t = &CompleteAnime_Relations_Edges_Node_BaseAnime_Title{}
 	}
 	return t.Native
 }
 
-type CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage struct {
+type CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage struct {
 	ExtraLarge *string "json:\"extraLarge,omitempty\" graphql:\"extraLarge\""
 	Large      *string "json:\"large,omitempty\" graphql:\"large\""
 	Medium     *string "json:\"medium,omitempty\" graphql:\"medium\""
 	Color      *string "json:\"color,omitempty\" graphql:\"color\""
 }
 
-func (t *CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage) GetExtraLarge() *string {
+func (t *CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage) GetExtraLarge() *string {
 	if t == nil {
-		t = &CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage{}
+		t = &CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage{}
 	}
 	return t.ExtraLarge
 }
-func (t *CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage) GetLarge() *string {
+func (t *CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage) GetLarge() *string {
 	if t == nil {
-		t = &CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage{}
+		t = &CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage{}
 	}
 	return t.Large
 }
-func (t *CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage) GetMedium() *string {
+func (t *CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage) GetMedium() *string {
 	if t == nil {
-		t = &CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage{}
+		t = &CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage{}
 	}
 	return t.Medium
 }
-func (t *CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage) GetColor() *string {
+func (t *CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage) GetColor() *string {
 	if t == nil {
-		t = &CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage{}
+		t = &CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage{}
 	}
 	return t.Color
 }
 
-type CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate struct {
+type CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate) GetYear() *int {
+func (t *CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate) GetYear() *int {
 	if t == nil {
-		t = &CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate{}
+		t = &CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate{}
 	}
 	return t.Year
 }
-func (t *CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate) GetMonth() *int {
+func (t *CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate) GetMonth() *int {
 	if t == nil {
-		t = &CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate{}
+		t = &CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate{}
 	}
 	return t.Month
 }
-func (t *CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate) GetDay() *int {
+func (t *CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate) GetDay() *int {
 	if t == nil {
-		t = &CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate{}
+		t = &CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate{}
 	}
 	return t.Day
 }
 
-type CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate struct {
+type CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate) GetYear() *int {
+func (t *CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate) GetYear() *int {
 	if t == nil {
-		t = &CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate{}
+		t = &CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate{}
 	}
 	return t.Year
 }
-func (t *CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate) GetMonth() *int {
+func (t *CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate) GetMonth() *int {
 	if t == nil {
-		t = &CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate{}
+		t = &CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate{}
 	}
 	return t.Month
 }
-func (t *CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate) GetDay() *int {
+func (t *CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate) GetDay() *int {
 	if t == nil {
-		t = &CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate{}
+		t = &CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate{}
 	}
 	return t.Day
 }
 
-type CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode struct {
+type CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode struct {
 	AiringAt        int "json:\"airingAt\" graphql:\"airingAt\""
 	TimeUntilAiring int "json:\"timeUntilAiring\" graphql:\"timeUntilAiring\""
 	Episode         int "json:\"episode\" graphql:\"episode\""
 }
 
-func (t *CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode) GetAiringAt() int {
+func (t *CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode) GetAiringAt() int {
 	if t == nil {
-		t = &CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode{}
+		t = &CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode{}
 	}
 	return t.AiringAt
 }
-func (t *CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode) GetTimeUntilAiring() int {
+func (t *CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode) GetTimeUntilAiring() int {
 	if t == nil {
-		t = &CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode{}
+		t = &CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode{}
 	}
 	return t.TimeUntilAiring
 }
-func (t *CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode) GetEpisode() int {
+func (t *CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode) GetEpisode() int {
 	if t == nil {
-		t = &CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode{}
+		t = &CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode{}
 	}
 	return t.Episode
 }
 
 type CompleteAnime_Relations_Edges struct {
 	RelationType *MediaRelation "json:\"relationType,omitempty\" graphql:\"relationType\""
-	Node         *BaheartAnime     "json:\"node,omitempty\" graphql:\"node\""
+	Node         *BaseAnime     "json:\"node,omitempty\" graphql:\"node\""
 }
 
 func (t *CompleteAnime_Relations_Edges) GetRelationType() *MediaRelation {
@@ -1448,7 +1448,7 @@ func (t *CompleteAnime_Relations_Edges) GetRelationType() *MediaRelation {
 	}
 	return t.RelationType
 }
-func (t *CompleteAnime_Relations_Edges) GetNode() *BaheartAnime {
+func (t *CompleteAnime_Relations_Edges) GetNode() *BaseAnime {
 	if t == nil {
 		t = &CompleteAnime_Relations_Edges{}
 	}
@@ -1788,166 +1788,166 @@ func (t *AnimeCollection_MediaListCollection_Lists_Entries_CompletedAt) GetDay()
 	return t.Day
 }
 
-type AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_Trailer struct {
+type AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_Trailer struct {
 	ID        *string "json:\"id,omitempty\" graphql:\"id\""
 	Site      *string "json:\"site,omitempty\" graphql:\"site\""
 	Thumbnail *string "json:\"thumbnail,omitempty\" graphql:\"thumbnail\""
 }
 
-func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_Trailer) GetID() *string {
+func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_Trailer) GetID() *string {
 	if t == nil {
-		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_Trailer{}
+		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_Trailer{}
 	}
 	return t.ID
 }
-func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_Trailer) GetSite() *string {
+func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_Trailer) GetSite() *string {
 	if t == nil {
-		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_Trailer{}
+		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_Trailer{}
 	}
 	return t.Site
 }
-func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_Trailer) GetThumbnail() *string {
+func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_Trailer) GetThumbnail() *string {
 	if t == nil {
-		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_Trailer{}
+		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_Trailer{}
 	}
 	return t.Thumbnail
 }
 
-type AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_Title struct {
+type AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_Title struct {
 	UserPreferred *string "json:\"userPreferred,omitempty\" graphql:\"userPreferred\""
 	Romaji        *string "json:\"romaji,omitempty\" graphql:\"romaji\""
 	English       *string "json:\"english,omitempty\" graphql:\"english\""
 	Native        *string "json:\"native,omitempty\" graphql:\"native\""
 }
 
-func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_Title) GetUserPreferred() *string {
+func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_Title) GetUserPreferred() *string {
 	if t == nil {
-		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_Title{}
+		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_Title{}
 	}
 	return t.UserPreferred
 }
-func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_Title) GetRomaji() *string {
+func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_Title) GetRomaji() *string {
 	if t == nil {
-		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_Title{}
+		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_Title{}
 	}
 	return t.Romaji
 }
-func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_Title) GetEnglish() *string {
+func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_Title) GetEnglish() *string {
 	if t == nil {
-		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_Title{}
+		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_Title{}
 	}
 	return t.English
 }
-func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_Title) GetNative() *string {
+func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_Title) GetNative() *string {
 	if t == nil {
-		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_Title{}
+		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_Title{}
 	}
 	return t.Native
 }
 
-type AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_CoverImage struct {
+type AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_CoverImage struct {
 	ExtraLarge *string "json:\"extraLarge,omitempty\" graphql:\"extraLarge\""
 	Large      *string "json:\"large,omitempty\" graphql:\"large\""
 	Medium     *string "json:\"medium,omitempty\" graphql:\"medium\""
 	Color      *string "json:\"color,omitempty\" graphql:\"color\""
 }
 
-func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_CoverImage) GetExtraLarge() *string {
+func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_CoverImage) GetExtraLarge() *string {
 	if t == nil {
-		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_CoverImage{}
+		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_CoverImage{}
 	}
 	return t.ExtraLarge
 }
-func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_CoverImage) GetLarge() *string {
+func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_CoverImage) GetLarge() *string {
 	if t == nil {
-		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_CoverImage{}
+		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_CoverImage{}
 	}
 	return t.Large
 }
-func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_CoverImage) GetMedium() *string {
+func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_CoverImage) GetMedium() *string {
 	if t == nil {
-		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_CoverImage{}
+		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_CoverImage{}
 	}
 	return t.Medium
 }
-func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_CoverImage) GetColor() *string {
+func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_CoverImage) GetColor() *string {
 	if t == nil {
-		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_CoverImage{}
+		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_CoverImage{}
 	}
 	return t.Color
 }
 
-type AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_StartDate struct {
+type AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_StartDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_StartDate) GetYear() *int {
+func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_StartDate) GetYear() *int {
 	if t == nil {
-		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_StartDate{}
+		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_StartDate{}
 	}
 	return t.Year
 }
-func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_StartDate) GetMonth() *int {
+func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_StartDate) GetMonth() *int {
 	if t == nil {
-		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_StartDate{}
+		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_StartDate{}
 	}
 	return t.Month
 }
-func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_StartDate) GetDay() *int {
+func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_StartDate) GetDay() *int {
 	if t == nil {
-		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_StartDate{}
+		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_StartDate{}
 	}
 	return t.Day
 }
 
-type AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_EndDate struct {
+type AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_EndDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_EndDate) GetYear() *int {
+func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_EndDate) GetYear() *int {
 	if t == nil {
-		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_EndDate{}
+		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_EndDate{}
 	}
 	return t.Year
 }
-func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_EndDate) GetMonth() *int {
+func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_EndDate) GetMonth() *int {
 	if t == nil {
-		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_EndDate{}
+		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_EndDate{}
 	}
 	return t.Month
 }
-func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_EndDate) GetDay() *int {
+func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_EndDate) GetDay() *int {
 	if t == nil {
-		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_EndDate{}
+		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_EndDate{}
 	}
 	return t.Day
 }
 
-type AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_NextAiringEpisode struct {
+type AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_NextAiringEpisode struct {
 	AiringAt        int "json:\"airingAt\" graphql:\"airingAt\""
 	TimeUntilAiring int "json:\"timeUntilAiring\" graphql:\"timeUntilAiring\""
 	Episode         int "json:\"episode\" graphql:\"episode\""
 }
 
-func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_NextAiringEpisode) GetAiringAt() int {
+func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_NextAiringEpisode) GetAiringAt() int {
 	if t == nil {
-		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_NextAiringEpisode{}
+		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_NextAiringEpisode{}
 	}
 	return t.AiringAt
 }
-func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_NextAiringEpisode) GetTimeUntilAiring() int {
+func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_NextAiringEpisode) GetTimeUntilAiring() int {
 	if t == nil {
-		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_NextAiringEpisode{}
+		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_NextAiringEpisode{}
 	}
 	return t.TimeUntilAiring
 }
-func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_NextAiringEpisode) GetEpisode() int {
+func (t *AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_NextAiringEpisode) GetEpisode() int {
 	if t == nil {
-		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_NextAiringEpisode{}
+		t = &AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_NextAiringEpisode{}
 	}
 	return t.Episode
 }
@@ -1962,7 +1962,7 @@ type AnimeCollection_MediaListCollection_Lists_Entries struct {
 	Private     *bool                                                          "json:\"private,omitempty\" graphql:\"private\""
 	StartedAt   *AnimeCollection_MediaListCollection_Lists_Entries_StartedAt   "json:\"startedAt,omitempty\" graphql:\"startedAt\""
 	CompletedAt *AnimeCollection_MediaListCollection_Lists_Entries_CompletedAt "json:\"completedAt,omitempty\" graphql:\"completedAt\""
-	Media       *BaheartAnime                                                     "json:\"media,omitempty\" graphql:\"media\""
+	Media       *BaseAnime                                                     "json:\"media,omitempty\" graphql:\"media\""
 }
 
 func (t *AnimeCollection_MediaListCollection_Lists_Entries) GetID() int {
@@ -2019,7 +2019,7 @@ func (t *AnimeCollection_MediaListCollection_Lists_Entries) GetCompletedAt() *An
 	}
 	return t.CompletedAt
 }
-func (t *AnimeCollection_MediaListCollection_Lists_Entries) GetMedia() *BaheartAnime {
+func (t *AnimeCollection_MediaListCollection_Lists_Entries) GetMedia() *BaseAnime {
 	if t == nil {
 		t = &AnimeCollection_MediaListCollection_Lists_Entries{}
 	}
@@ -2283,173 +2283,173 @@ func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_Co
 	return t.Episode
 }
 
-type AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer struct {
+type AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer struct {
 	ID        *string "json:\"id,omitempty\" graphql:\"id\""
 	Site      *string "json:\"site,omitempty\" graphql:\"site\""
 	Thumbnail *string "json:\"thumbnail,omitempty\" graphql:\"thumbnail\""
 }
 
-func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer) GetID() *string {
+func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer) GetID() *string {
 	if t == nil {
-		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer{}
+		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer{}
 	}
 	return t.ID
 }
-func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer) GetSite() *string {
+func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer) GetSite() *string {
 	if t == nil {
-		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer{}
+		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer{}
 	}
 	return t.Site
 }
-func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer) GetThumbnail() *string {
+func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer) GetThumbnail() *string {
 	if t == nil {
-		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer{}
+		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer{}
 	}
 	return t.Thumbnail
 }
 
-type AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title struct {
+type AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title struct {
 	UserPreferred *string "json:\"userPreferred,omitempty\" graphql:\"userPreferred\""
 	Romaji        *string "json:\"romaji,omitempty\" graphql:\"romaji\""
 	English       *string "json:\"english,omitempty\" graphql:\"english\""
 	Native        *string "json:\"native,omitempty\" graphql:\"native\""
 }
 
-func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title) GetUserPreferred() *string {
+func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title) GetUserPreferred() *string {
 	if t == nil {
-		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title{}
+		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title{}
 	}
 	return t.UserPreferred
 }
-func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title) GetRomaji() *string {
+func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title) GetRomaji() *string {
 	if t == nil {
-		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title{}
+		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title{}
 	}
 	return t.Romaji
 }
-func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title) GetEnglish() *string {
+func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title) GetEnglish() *string {
 	if t == nil {
-		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title{}
+		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title{}
 	}
 	return t.English
 }
-func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title) GetNative() *string {
+func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title) GetNative() *string {
 	if t == nil {
-		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title{}
+		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title{}
 	}
 	return t.Native
 }
 
-type AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage struct {
+type AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage struct {
 	ExtraLarge *string "json:\"extraLarge,omitempty\" graphql:\"extraLarge\""
 	Large      *string "json:\"large,omitempty\" graphql:\"large\""
 	Medium     *string "json:\"medium,omitempty\" graphql:\"medium\""
 	Color      *string "json:\"color,omitempty\" graphql:\"color\""
 }
 
-func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage) GetExtraLarge() *string {
+func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage) GetExtraLarge() *string {
 	if t == nil {
-		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage{}
+		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage{}
 	}
 	return t.ExtraLarge
 }
-func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage) GetLarge() *string {
+func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage) GetLarge() *string {
 	if t == nil {
-		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage{}
+		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage{}
 	}
 	return t.Large
 }
-func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage) GetMedium() *string {
+func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage) GetMedium() *string {
 	if t == nil {
-		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage{}
+		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage{}
 	}
 	return t.Medium
 }
-func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage) GetColor() *string {
+func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage) GetColor() *string {
 	if t == nil {
-		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage{}
+		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage{}
 	}
 	return t.Color
 }
 
-type AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate struct {
+type AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate) GetYear() *int {
+func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate) GetYear() *int {
 	if t == nil {
-		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate{}
+		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate{}
 	}
 	return t.Year
 }
-func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate) GetMonth() *int {
+func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate) GetMonth() *int {
 	if t == nil {
-		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate{}
+		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate{}
 	}
 	return t.Month
 }
-func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate) GetDay() *int {
+func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate) GetDay() *int {
 	if t == nil {
-		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate{}
+		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate{}
 	}
 	return t.Day
 }
 
-type AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate struct {
+type AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate) GetYear() *int {
+func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate) GetYear() *int {
 	if t == nil {
-		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate{}
+		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate{}
 	}
 	return t.Year
 }
-func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate) GetMonth() *int {
+func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate) GetMonth() *int {
 	if t == nil {
-		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate{}
+		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate{}
 	}
 	return t.Month
 }
-func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate) GetDay() *int {
+func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate) GetDay() *int {
 	if t == nil {
-		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate{}
+		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate{}
 	}
 	return t.Day
 }
 
-type AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode struct {
+type AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode struct {
 	AiringAt        int "json:\"airingAt\" graphql:\"airingAt\""
 	TimeUntilAiring int "json:\"timeUntilAiring\" graphql:\"timeUntilAiring\""
 	Episode         int "json:\"episode\" graphql:\"episode\""
 }
 
-func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode) GetAiringAt() int {
+func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode) GetAiringAt() int {
 	if t == nil {
-		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode{}
+		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode{}
 	}
 	return t.AiringAt
 }
-func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode) GetTimeUntilAiring() int {
+func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode) GetTimeUntilAiring() int {
 	if t == nil {
-		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode{}
+		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode{}
 	}
 	return t.TimeUntilAiring
 }
-func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode) GetEpisode() int {
+func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode) GetEpisode() int {
 	if t == nil {
-		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode{}
+		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode{}
 	}
 	return t.Episode
 }
 
 type AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges struct {
 	RelationType *MediaRelation "json:\"relationType,omitempty\" graphql:\"relationType\""
-	Node         *BaheartAnime     "json:\"node,omitempty\" graphql:\"node\""
+	Node         *BaseAnime     "json:\"node,omitempty\" graphql:\"node\""
 }
 
 func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges) GetRelationType() *MediaRelation {
@@ -2458,7 +2458,7 @@ func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_Co
 	}
 	return t.RelationType
 }
-func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges) GetNode() *BaheartAnime {
+func (t *AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges) GetNode() *BaseAnime {
 	if t == nil {
 		t = &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges{}
 	}
@@ -2593,523 +2593,523 @@ func (t *AnimeCollectionWithRelations_MediaListCollection) GetLists() []*AnimeCo
 	return t.Lists
 }
 
-type BaheartAnimeByMalId_Media_BaheartAnime_Trailer struct {
+type BaseAnimeByMalId_Media_BaseAnime_Trailer struct {
 	ID        *string "json:\"id,omitempty\" graphql:\"id\""
 	Site      *string "json:\"site,omitempty\" graphql:\"site\""
 	Thumbnail *string "json:\"thumbnail,omitempty\" graphql:\"thumbnail\""
 }
 
-func (t *BaheartAnimeByMalId_Media_BaheartAnime_Trailer) GetID() *string {
+func (t *BaseAnimeByMalId_Media_BaseAnime_Trailer) GetID() *string {
 	if t == nil {
-		t = &BaheartAnimeByMalId_Media_BaheartAnime_Trailer{}
+		t = &BaseAnimeByMalId_Media_BaseAnime_Trailer{}
 	}
 	return t.ID
 }
-func (t *BaheartAnimeByMalId_Media_BaheartAnime_Trailer) GetSite() *string {
+func (t *BaseAnimeByMalId_Media_BaseAnime_Trailer) GetSite() *string {
 	if t == nil {
-		t = &BaheartAnimeByMalId_Media_BaheartAnime_Trailer{}
+		t = &BaseAnimeByMalId_Media_BaseAnime_Trailer{}
 	}
 	return t.Site
 }
-func (t *BaheartAnimeByMalId_Media_BaheartAnime_Trailer) GetThumbnail() *string {
+func (t *BaseAnimeByMalId_Media_BaseAnime_Trailer) GetThumbnail() *string {
 	if t == nil {
-		t = &BaheartAnimeByMalId_Media_BaheartAnime_Trailer{}
+		t = &BaseAnimeByMalId_Media_BaseAnime_Trailer{}
 	}
 	return t.Thumbnail
 }
 
-type BaheartAnimeByMalId_Media_BaheartAnime_Title struct {
+type BaseAnimeByMalId_Media_BaseAnime_Title struct {
 	UserPreferred *string "json:\"userPreferred,omitempty\" graphql:\"userPreferred\""
 	Romaji        *string "json:\"romaji,omitempty\" graphql:\"romaji\""
 	English       *string "json:\"english,omitempty\" graphql:\"english\""
 	Native        *string "json:\"native,omitempty\" graphql:\"native\""
 }
 
-func (t *BaheartAnimeByMalId_Media_BaheartAnime_Title) GetUserPreferred() *string {
+func (t *BaseAnimeByMalId_Media_BaseAnime_Title) GetUserPreferred() *string {
 	if t == nil {
-		t = &BaheartAnimeByMalId_Media_BaheartAnime_Title{}
+		t = &BaseAnimeByMalId_Media_BaseAnime_Title{}
 	}
 	return t.UserPreferred
 }
-func (t *BaheartAnimeByMalId_Media_BaheartAnime_Title) GetRomaji() *string {
+func (t *BaseAnimeByMalId_Media_BaseAnime_Title) GetRomaji() *string {
 	if t == nil {
-		t = &BaheartAnimeByMalId_Media_BaheartAnime_Title{}
+		t = &BaseAnimeByMalId_Media_BaseAnime_Title{}
 	}
 	return t.Romaji
 }
-func (t *BaheartAnimeByMalId_Media_BaheartAnime_Title) GetEnglish() *string {
+func (t *BaseAnimeByMalId_Media_BaseAnime_Title) GetEnglish() *string {
 	if t == nil {
-		t = &BaheartAnimeByMalId_Media_BaheartAnime_Title{}
+		t = &BaseAnimeByMalId_Media_BaseAnime_Title{}
 	}
 	return t.English
 }
-func (t *BaheartAnimeByMalId_Media_BaheartAnime_Title) GetNative() *string {
+func (t *BaseAnimeByMalId_Media_BaseAnime_Title) GetNative() *string {
 	if t == nil {
-		t = &BaheartAnimeByMalId_Media_BaheartAnime_Title{}
+		t = &BaseAnimeByMalId_Media_BaseAnime_Title{}
 	}
 	return t.Native
 }
 
-type BaheartAnimeByMalId_Media_BaheartAnime_CoverImage struct {
+type BaseAnimeByMalId_Media_BaseAnime_CoverImage struct {
 	ExtraLarge *string "json:\"extraLarge,omitempty\" graphql:\"extraLarge\""
 	Large      *string "json:\"large,omitempty\" graphql:\"large\""
 	Medium     *string "json:\"medium,omitempty\" graphql:\"medium\""
 	Color      *string "json:\"color,omitempty\" graphql:\"color\""
 }
 
-func (t *BaheartAnimeByMalId_Media_BaheartAnime_CoverImage) GetExtraLarge() *string {
+func (t *BaseAnimeByMalId_Media_BaseAnime_CoverImage) GetExtraLarge() *string {
 	if t == nil {
-		t = &BaheartAnimeByMalId_Media_BaheartAnime_CoverImage{}
+		t = &BaseAnimeByMalId_Media_BaseAnime_CoverImage{}
 	}
 	return t.ExtraLarge
 }
-func (t *BaheartAnimeByMalId_Media_BaheartAnime_CoverImage) GetLarge() *string {
+func (t *BaseAnimeByMalId_Media_BaseAnime_CoverImage) GetLarge() *string {
 	if t == nil {
-		t = &BaheartAnimeByMalId_Media_BaheartAnime_CoverImage{}
+		t = &BaseAnimeByMalId_Media_BaseAnime_CoverImage{}
 	}
 	return t.Large
 }
-func (t *BaheartAnimeByMalId_Media_BaheartAnime_CoverImage) GetMedium() *string {
+func (t *BaseAnimeByMalId_Media_BaseAnime_CoverImage) GetMedium() *string {
 	if t == nil {
-		t = &BaheartAnimeByMalId_Media_BaheartAnime_CoverImage{}
+		t = &BaseAnimeByMalId_Media_BaseAnime_CoverImage{}
 	}
 	return t.Medium
 }
-func (t *BaheartAnimeByMalId_Media_BaheartAnime_CoverImage) GetColor() *string {
+func (t *BaseAnimeByMalId_Media_BaseAnime_CoverImage) GetColor() *string {
 	if t == nil {
-		t = &BaheartAnimeByMalId_Media_BaheartAnime_CoverImage{}
+		t = &BaseAnimeByMalId_Media_BaseAnime_CoverImage{}
 	}
 	return t.Color
 }
 
-type BaheartAnimeByMalId_Media_BaheartAnime_StartDate struct {
+type BaseAnimeByMalId_Media_BaseAnime_StartDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *BaheartAnimeByMalId_Media_BaheartAnime_StartDate) GetYear() *int {
+func (t *BaseAnimeByMalId_Media_BaseAnime_StartDate) GetYear() *int {
 	if t == nil {
-		t = &BaheartAnimeByMalId_Media_BaheartAnime_StartDate{}
+		t = &BaseAnimeByMalId_Media_BaseAnime_StartDate{}
 	}
 	return t.Year
 }
-func (t *BaheartAnimeByMalId_Media_BaheartAnime_StartDate) GetMonth() *int {
+func (t *BaseAnimeByMalId_Media_BaseAnime_StartDate) GetMonth() *int {
 	if t == nil {
-		t = &BaheartAnimeByMalId_Media_BaheartAnime_StartDate{}
+		t = &BaseAnimeByMalId_Media_BaseAnime_StartDate{}
 	}
 	return t.Month
 }
-func (t *BaheartAnimeByMalId_Media_BaheartAnime_StartDate) GetDay() *int {
+func (t *BaseAnimeByMalId_Media_BaseAnime_StartDate) GetDay() *int {
 	if t == nil {
-		t = &BaheartAnimeByMalId_Media_BaheartAnime_StartDate{}
+		t = &BaseAnimeByMalId_Media_BaseAnime_StartDate{}
 	}
 	return t.Day
 }
 
-type BaheartAnimeByMalId_Media_BaheartAnime_EndDate struct {
+type BaseAnimeByMalId_Media_BaseAnime_EndDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *BaheartAnimeByMalId_Media_BaheartAnime_EndDate) GetYear() *int {
+func (t *BaseAnimeByMalId_Media_BaseAnime_EndDate) GetYear() *int {
 	if t == nil {
-		t = &BaheartAnimeByMalId_Media_BaheartAnime_EndDate{}
+		t = &BaseAnimeByMalId_Media_BaseAnime_EndDate{}
 	}
 	return t.Year
 }
-func (t *BaheartAnimeByMalId_Media_BaheartAnime_EndDate) GetMonth() *int {
+func (t *BaseAnimeByMalId_Media_BaseAnime_EndDate) GetMonth() *int {
 	if t == nil {
-		t = &BaheartAnimeByMalId_Media_BaheartAnime_EndDate{}
+		t = &BaseAnimeByMalId_Media_BaseAnime_EndDate{}
 	}
 	return t.Month
 }
-func (t *BaheartAnimeByMalId_Media_BaheartAnime_EndDate) GetDay() *int {
+func (t *BaseAnimeByMalId_Media_BaseAnime_EndDate) GetDay() *int {
 	if t == nil {
-		t = &BaheartAnimeByMalId_Media_BaheartAnime_EndDate{}
+		t = &BaseAnimeByMalId_Media_BaseAnime_EndDate{}
 	}
 	return t.Day
 }
 
-type BaheartAnimeByMalId_Media_BaheartAnime_NextAiringEpisode struct {
+type BaseAnimeByMalId_Media_BaseAnime_NextAiringEpisode struct {
 	AiringAt        int "json:\"airingAt\" graphql:\"airingAt\""
 	TimeUntilAiring int "json:\"timeUntilAiring\" graphql:\"timeUntilAiring\""
 	Episode         int "json:\"episode\" graphql:\"episode\""
 }
 
-func (t *BaheartAnimeByMalId_Media_BaheartAnime_NextAiringEpisode) GetAiringAt() int {
+func (t *BaseAnimeByMalId_Media_BaseAnime_NextAiringEpisode) GetAiringAt() int {
 	if t == nil {
-		t = &BaheartAnimeByMalId_Media_BaheartAnime_NextAiringEpisode{}
+		t = &BaseAnimeByMalId_Media_BaseAnime_NextAiringEpisode{}
 	}
 	return t.AiringAt
 }
-func (t *BaheartAnimeByMalId_Media_BaheartAnime_NextAiringEpisode) GetTimeUntilAiring() int {
+func (t *BaseAnimeByMalId_Media_BaseAnime_NextAiringEpisode) GetTimeUntilAiring() int {
 	if t == nil {
-		t = &BaheartAnimeByMalId_Media_BaheartAnime_NextAiringEpisode{}
+		t = &BaseAnimeByMalId_Media_BaseAnime_NextAiringEpisode{}
 	}
 	return t.TimeUntilAiring
 }
-func (t *BaheartAnimeByMalId_Media_BaheartAnime_NextAiringEpisode) GetEpisode() int {
+func (t *BaseAnimeByMalId_Media_BaseAnime_NextAiringEpisode) GetEpisode() int {
 	if t == nil {
-		t = &BaheartAnimeByMalId_Media_BaheartAnime_NextAiringEpisode{}
+		t = &BaseAnimeByMalId_Media_BaseAnime_NextAiringEpisode{}
 	}
 	return t.Episode
 }
 
-type BaheartAnimeById_Media_BaheartAnime_Trailer struct {
+type BaseAnimeById_Media_BaseAnime_Trailer struct {
 	ID        *string "json:\"id,omitempty\" graphql:\"id\""
 	Site      *string "json:\"site,omitempty\" graphql:\"site\""
 	Thumbnail *string "json:\"thumbnail,omitempty\" graphql:\"thumbnail\""
 }
 
-func (t *BaheartAnimeById_Media_BaheartAnime_Trailer) GetID() *string {
+func (t *BaseAnimeById_Media_BaseAnime_Trailer) GetID() *string {
 	if t == nil {
-		t = &BaheartAnimeById_Media_BaheartAnime_Trailer{}
+		t = &BaseAnimeById_Media_BaseAnime_Trailer{}
 	}
 	return t.ID
 }
-func (t *BaheartAnimeById_Media_BaheartAnime_Trailer) GetSite() *string {
+func (t *BaseAnimeById_Media_BaseAnime_Trailer) GetSite() *string {
 	if t == nil {
-		t = &BaheartAnimeById_Media_BaheartAnime_Trailer{}
+		t = &BaseAnimeById_Media_BaseAnime_Trailer{}
 	}
 	return t.Site
 }
-func (t *BaheartAnimeById_Media_BaheartAnime_Trailer) GetThumbnail() *string {
+func (t *BaseAnimeById_Media_BaseAnime_Trailer) GetThumbnail() *string {
 	if t == nil {
-		t = &BaheartAnimeById_Media_BaheartAnime_Trailer{}
+		t = &BaseAnimeById_Media_BaseAnime_Trailer{}
 	}
 	return t.Thumbnail
 }
 
-type BaheartAnimeById_Media_BaheartAnime_Title struct {
+type BaseAnimeById_Media_BaseAnime_Title struct {
 	UserPreferred *string "json:\"userPreferred,omitempty\" graphql:\"userPreferred\""
 	Romaji        *string "json:\"romaji,omitempty\" graphql:\"romaji\""
 	English       *string "json:\"english,omitempty\" graphql:\"english\""
 	Native        *string "json:\"native,omitempty\" graphql:\"native\""
 }
 
-func (t *BaheartAnimeById_Media_BaheartAnime_Title) GetUserPreferred() *string {
+func (t *BaseAnimeById_Media_BaseAnime_Title) GetUserPreferred() *string {
 	if t == nil {
-		t = &BaheartAnimeById_Media_BaheartAnime_Title{}
+		t = &BaseAnimeById_Media_BaseAnime_Title{}
 	}
 	return t.UserPreferred
 }
-func (t *BaheartAnimeById_Media_BaheartAnime_Title) GetRomaji() *string {
+func (t *BaseAnimeById_Media_BaseAnime_Title) GetRomaji() *string {
 	if t == nil {
-		t = &BaheartAnimeById_Media_BaheartAnime_Title{}
+		t = &BaseAnimeById_Media_BaseAnime_Title{}
 	}
 	return t.Romaji
 }
-func (t *BaheartAnimeById_Media_BaheartAnime_Title) GetEnglish() *string {
+func (t *BaseAnimeById_Media_BaseAnime_Title) GetEnglish() *string {
 	if t == nil {
-		t = &BaheartAnimeById_Media_BaheartAnime_Title{}
+		t = &BaseAnimeById_Media_BaseAnime_Title{}
 	}
 	return t.English
 }
-func (t *BaheartAnimeById_Media_BaheartAnime_Title) GetNative() *string {
+func (t *BaseAnimeById_Media_BaseAnime_Title) GetNative() *string {
 	if t == nil {
-		t = &BaheartAnimeById_Media_BaheartAnime_Title{}
+		t = &BaseAnimeById_Media_BaseAnime_Title{}
 	}
 	return t.Native
 }
 
-type BaheartAnimeById_Media_BaheartAnime_CoverImage struct {
+type BaseAnimeById_Media_BaseAnime_CoverImage struct {
 	ExtraLarge *string "json:\"extraLarge,omitempty\" graphql:\"extraLarge\""
 	Large      *string "json:\"large,omitempty\" graphql:\"large\""
 	Medium     *string "json:\"medium,omitempty\" graphql:\"medium\""
 	Color      *string "json:\"color,omitempty\" graphql:\"color\""
 }
 
-func (t *BaheartAnimeById_Media_BaheartAnime_CoverImage) GetExtraLarge() *string {
+func (t *BaseAnimeById_Media_BaseAnime_CoverImage) GetExtraLarge() *string {
 	if t == nil {
-		t = &BaheartAnimeById_Media_BaheartAnime_CoverImage{}
+		t = &BaseAnimeById_Media_BaseAnime_CoverImage{}
 	}
 	return t.ExtraLarge
 }
-func (t *BaheartAnimeById_Media_BaheartAnime_CoverImage) GetLarge() *string {
+func (t *BaseAnimeById_Media_BaseAnime_CoverImage) GetLarge() *string {
 	if t == nil {
-		t = &BaheartAnimeById_Media_BaheartAnime_CoverImage{}
+		t = &BaseAnimeById_Media_BaseAnime_CoverImage{}
 	}
 	return t.Large
 }
-func (t *BaheartAnimeById_Media_BaheartAnime_CoverImage) GetMedium() *string {
+func (t *BaseAnimeById_Media_BaseAnime_CoverImage) GetMedium() *string {
 	if t == nil {
-		t = &BaheartAnimeById_Media_BaheartAnime_CoverImage{}
+		t = &BaseAnimeById_Media_BaseAnime_CoverImage{}
 	}
 	return t.Medium
 }
-func (t *BaheartAnimeById_Media_BaheartAnime_CoverImage) GetColor() *string {
+func (t *BaseAnimeById_Media_BaseAnime_CoverImage) GetColor() *string {
 	if t == nil {
-		t = &BaheartAnimeById_Media_BaheartAnime_CoverImage{}
+		t = &BaseAnimeById_Media_BaseAnime_CoverImage{}
 	}
 	return t.Color
 }
 
-type BaheartAnimeById_Media_BaheartAnime_StartDate struct {
+type BaseAnimeById_Media_BaseAnime_StartDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *BaheartAnimeById_Media_BaheartAnime_StartDate) GetYear() *int {
+func (t *BaseAnimeById_Media_BaseAnime_StartDate) GetYear() *int {
 	if t == nil {
-		t = &BaheartAnimeById_Media_BaheartAnime_StartDate{}
+		t = &BaseAnimeById_Media_BaseAnime_StartDate{}
 	}
 	return t.Year
 }
-func (t *BaheartAnimeById_Media_BaheartAnime_StartDate) GetMonth() *int {
+func (t *BaseAnimeById_Media_BaseAnime_StartDate) GetMonth() *int {
 	if t == nil {
-		t = &BaheartAnimeById_Media_BaheartAnime_StartDate{}
+		t = &BaseAnimeById_Media_BaseAnime_StartDate{}
 	}
 	return t.Month
 }
-func (t *BaheartAnimeById_Media_BaheartAnime_StartDate) GetDay() *int {
+func (t *BaseAnimeById_Media_BaseAnime_StartDate) GetDay() *int {
 	if t == nil {
-		t = &BaheartAnimeById_Media_BaheartAnime_StartDate{}
+		t = &BaseAnimeById_Media_BaseAnime_StartDate{}
 	}
 	return t.Day
 }
 
-type BaheartAnimeById_Media_BaheartAnime_EndDate struct {
+type BaseAnimeById_Media_BaseAnime_EndDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *BaheartAnimeById_Media_BaheartAnime_EndDate) GetYear() *int {
+func (t *BaseAnimeById_Media_BaseAnime_EndDate) GetYear() *int {
 	if t == nil {
-		t = &BaheartAnimeById_Media_BaheartAnime_EndDate{}
+		t = &BaseAnimeById_Media_BaseAnime_EndDate{}
 	}
 	return t.Year
 }
-func (t *BaheartAnimeById_Media_BaheartAnime_EndDate) GetMonth() *int {
+func (t *BaseAnimeById_Media_BaseAnime_EndDate) GetMonth() *int {
 	if t == nil {
-		t = &BaheartAnimeById_Media_BaheartAnime_EndDate{}
+		t = &BaseAnimeById_Media_BaseAnime_EndDate{}
 	}
 	return t.Month
 }
-func (t *BaheartAnimeById_Media_BaheartAnime_EndDate) GetDay() *int {
+func (t *BaseAnimeById_Media_BaseAnime_EndDate) GetDay() *int {
 	if t == nil {
-		t = &BaheartAnimeById_Media_BaheartAnime_EndDate{}
+		t = &BaseAnimeById_Media_BaseAnime_EndDate{}
 	}
 	return t.Day
 }
 
-type BaheartAnimeById_Media_BaheartAnime_NextAiringEpisode struct {
+type BaseAnimeById_Media_BaseAnime_NextAiringEpisode struct {
 	AiringAt        int "json:\"airingAt\" graphql:\"airingAt\""
 	TimeUntilAiring int "json:\"timeUntilAiring\" graphql:\"timeUntilAiring\""
 	Episode         int "json:\"episode\" graphql:\"episode\""
 }
 
-func (t *BaheartAnimeById_Media_BaheartAnime_NextAiringEpisode) GetAiringAt() int {
+func (t *BaseAnimeById_Media_BaseAnime_NextAiringEpisode) GetAiringAt() int {
 	if t == nil {
-		t = &BaheartAnimeById_Media_BaheartAnime_NextAiringEpisode{}
+		t = &BaseAnimeById_Media_BaseAnime_NextAiringEpisode{}
 	}
 	return t.AiringAt
 }
-func (t *BaheartAnimeById_Media_BaheartAnime_NextAiringEpisode) GetTimeUntilAiring() int {
+func (t *BaseAnimeById_Media_BaseAnime_NextAiringEpisode) GetTimeUntilAiring() int {
 	if t == nil {
-		t = &BaheartAnimeById_Media_BaheartAnime_NextAiringEpisode{}
+		t = &BaseAnimeById_Media_BaseAnime_NextAiringEpisode{}
 	}
 	return t.TimeUntilAiring
 }
-func (t *BaheartAnimeById_Media_BaheartAnime_NextAiringEpisode) GetEpisode() int {
+func (t *BaseAnimeById_Media_BaseAnime_NextAiringEpisode) GetEpisode() int {
 	if t == nil {
-		t = &BaheartAnimeById_Media_BaheartAnime_NextAiringEpisode{}
+		t = &BaseAnimeById_Media_BaseAnime_NextAiringEpisode{}
 	}
 	return t.Episode
 }
 
-type SearchBaheartAnimeByIds_Page_PageInfo struct {
+type SearchBaseAnimeByIds_Page_PageInfo struct {
 	HasNextPage *bool "json:\"hasNextPage,omitempty\" graphql:\"hasNextPage\""
 }
 
-func (t *SearchBaheartAnimeByIds_Page_PageInfo) GetHasNextPage() *bool {
+func (t *SearchBaseAnimeByIds_Page_PageInfo) GetHasNextPage() *bool {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page_PageInfo{}
+		t = &SearchBaseAnimeByIds_Page_PageInfo{}
 	}
 	return t.HasNextPage
 }
 
-type SearchBaheartAnimeByIds_Page_Media_BaheartAnime_Trailer struct {
+type SearchBaseAnimeByIds_Page_Media_BaseAnime_Trailer struct {
 	ID        *string "json:\"id,omitempty\" graphql:\"id\""
 	Site      *string "json:\"site,omitempty\" graphql:\"site\""
 	Thumbnail *string "json:\"thumbnail,omitempty\" graphql:\"thumbnail\""
 }
 
-func (t *SearchBaheartAnimeByIds_Page_Media_BaheartAnime_Trailer) GetID() *string {
+func (t *SearchBaseAnimeByIds_Page_Media_BaseAnime_Trailer) GetID() *string {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page_Media_BaheartAnime_Trailer{}
+		t = &SearchBaseAnimeByIds_Page_Media_BaseAnime_Trailer{}
 	}
 	return t.ID
 }
-func (t *SearchBaheartAnimeByIds_Page_Media_BaheartAnime_Trailer) GetSite() *string {
+func (t *SearchBaseAnimeByIds_Page_Media_BaseAnime_Trailer) GetSite() *string {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page_Media_BaheartAnime_Trailer{}
+		t = &SearchBaseAnimeByIds_Page_Media_BaseAnime_Trailer{}
 	}
 	return t.Site
 }
-func (t *SearchBaheartAnimeByIds_Page_Media_BaheartAnime_Trailer) GetThumbnail() *string {
+func (t *SearchBaseAnimeByIds_Page_Media_BaseAnime_Trailer) GetThumbnail() *string {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page_Media_BaheartAnime_Trailer{}
+		t = &SearchBaseAnimeByIds_Page_Media_BaseAnime_Trailer{}
 	}
 	return t.Thumbnail
 }
 
-type SearchBaheartAnimeByIds_Page_Media_BaheartAnime_Title struct {
+type SearchBaseAnimeByIds_Page_Media_BaseAnime_Title struct {
 	UserPreferred *string "json:\"userPreferred,omitempty\" graphql:\"userPreferred\""
 	Romaji        *string "json:\"romaji,omitempty\" graphql:\"romaji\""
 	English       *string "json:\"english,omitempty\" graphql:\"english\""
 	Native        *string "json:\"native,omitempty\" graphql:\"native\""
 }
 
-func (t *SearchBaheartAnimeByIds_Page_Media_BaheartAnime_Title) GetUserPreferred() *string {
+func (t *SearchBaseAnimeByIds_Page_Media_BaseAnime_Title) GetUserPreferred() *string {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page_Media_BaheartAnime_Title{}
+		t = &SearchBaseAnimeByIds_Page_Media_BaseAnime_Title{}
 	}
 	return t.UserPreferred
 }
-func (t *SearchBaheartAnimeByIds_Page_Media_BaheartAnime_Title) GetRomaji() *string {
+func (t *SearchBaseAnimeByIds_Page_Media_BaseAnime_Title) GetRomaji() *string {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page_Media_BaheartAnime_Title{}
+		t = &SearchBaseAnimeByIds_Page_Media_BaseAnime_Title{}
 	}
 	return t.Romaji
 }
-func (t *SearchBaheartAnimeByIds_Page_Media_BaheartAnime_Title) GetEnglish() *string {
+func (t *SearchBaseAnimeByIds_Page_Media_BaseAnime_Title) GetEnglish() *string {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page_Media_BaheartAnime_Title{}
+		t = &SearchBaseAnimeByIds_Page_Media_BaseAnime_Title{}
 	}
 	return t.English
 }
-func (t *SearchBaheartAnimeByIds_Page_Media_BaheartAnime_Title) GetNative() *string {
+func (t *SearchBaseAnimeByIds_Page_Media_BaseAnime_Title) GetNative() *string {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page_Media_BaheartAnime_Title{}
+		t = &SearchBaseAnimeByIds_Page_Media_BaseAnime_Title{}
 	}
 	return t.Native
 }
 
-type SearchBaheartAnimeByIds_Page_Media_BaheartAnime_CoverImage struct {
+type SearchBaseAnimeByIds_Page_Media_BaseAnime_CoverImage struct {
 	ExtraLarge *string "json:\"extraLarge,omitempty\" graphql:\"extraLarge\""
 	Large      *string "json:\"large,omitempty\" graphql:\"large\""
 	Medium     *string "json:\"medium,omitempty\" graphql:\"medium\""
 	Color      *string "json:\"color,omitempty\" graphql:\"color\""
 }
 
-func (t *SearchBaheartAnimeByIds_Page_Media_BaheartAnime_CoverImage) GetExtraLarge() *string {
+func (t *SearchBaseAnimeByIds_Page_Media_BaseAnime_CoverImage) GetExtraLarge() *string {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page_Media_BaheartAnime_CoverImage{}
+		t = &SearchBaseAnimeByIds_Page_Media_BaseAnime_CoverImage{}
 	}
 	return t.ExtraLarge
 }
-func (t *SearchBaheartAnimeByIds_Page_Media_BaheartAnime_CoverImage) GetLarge() *string {
+func (t *SearchBaseAnimeByIds_Page_Media_BaseAnime_CoverImage) GetLarge() *string {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page_Media_BaheartAnime_CoverImage{}
+		t = &SearchBaseAnimeByIds_Page_Media_BaseAnime_CoverImage{}
 	}
 	return t.Large
 }
-func (t *SearchBaheartAnimeByIds_Page_Media_BaheartAnime_CoverImage) GetMedium() *string {
+func (t *SearchBaseAnimeByIds_Page_Media_BaseAnime_CoverImage) GetMedium() *string {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page_Media_BaheartAnime_CoverImage{}
+		t = &SearchBaseAnimeByIds_Page_Media_BaseAnime_CoverImage{}
 	}
 	return t.Medium
 }
-func (t *SearchBaheartAnimeByIds_Page_Media_BaheartAnime_CoverImage) GetColor() *string {
+func (t *SearchBaseAnimeByIds_Page_Media_BaseAnime_CoverImage) GetColor() *string {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page_Media_BaheartAnime_CoverImage{}
+		t = &SearchBaseAnimeByIds_Page_Media_BaseAnime_CoverImage{}
 	}
 	return t.Color
 }
 
-type SearchBaheartAnimeByIds_Page_Media_BaheartAnime_StartDate struct {
+type SearchBaseAnimeByIds_Page_Media_BaseAnime_StartDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *SearchBaheartAnimeByIds_Page_Media_BaheartAnime_StartDate) GetYear() *int {
+func (t *SearchBaseAnimeByIds_Page_Media_BaseAnime_StartDate) GetYear() *int {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page_Media_BaheartAnime_StartDate{}
+		t = &SearchBaseAnimeByIds_Page_Media_BaseAnime_StartDate{}
 	}
 	return t.Year
 }
-func (t *SearchBaheartAnimeByIds_Page_Media_BaheartAnime_StartDate) GetMonth() *int {
+func (t *SearchBaseAnimeByIds_Page_Media_BaseAnime_StartDate) GetMonth() *int {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page_Media_BaheartAnime_StartDate{}
+		t = &SearchBaseAnimeByIds_Page_Media_BaseAnime_StartDate{}
 	}
 	return t.Month
 }
-func (t *SearchBaheartAnimeByIds_Page_Media_BaheartAnime_StartDate) GetDay() *int {
+func (t *SearchBaseAnimeByIds_Page_Media_BaseAnime_StartDate) GetDay() *int {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page_Media_BaheartAnime_StartDate{}
+		t = &SearchBaseAnimeByIds_Page_Media_BaseAnime_StartDate{}
 	}
 	return t.Day
 }
 
-type SearchBaheartAnimeByIds_Page_Media_BaheartAnime_EndDate struct {
+type SearchBaseAnimeByIds_Page_Media_BaseAnime_EndDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *SearchBaheartAnimeByIds_Page_Media_BaheartAnime_EndDate) GetYear() *int {
+func (t *SearchBaseAnimeByIds_Page_Media_BaseAnime_EndDate) GetYear() *int {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page_Media_BaheartAnime_EndDate{}
+		t = &SearchBaseAnimeByIds_Page_Media_BaseAnime_EndDate{}
 	}
 	return t.Year
 }
-func (t *SearchBaheartAnimeByIds_Page_Media_BaheartAnime_EndDate) GetMonth() *int {
+func (t *SearchBaseAnimeByIds_Page_Media_BaseAnime_EndDate) GetMonth() *int {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page_Media_BaheartAnime_EndDate{}
+		t = &SearchBaseAnimeByIds_Page_Media_BaseAnime_EndDate{}
 	}
 	return t.Month
 }
-func (t *SearchBaheartAnimeByIds_Page_Media_BaheartAnime_EndDate) GetDay() *int {
+func (t *SearchBaseAnimeByIds_Page_Media_BaseAnime_EndDate) GetDay() *int {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page_Media_BaheartAnime_EndDate{}
+		t = &SearchBaseAnimeByIds_Page_Media_BaseAnime_EndDate{}
 	}
 	return t.Day
 }
 
-type SearchBaheartAnimeByIds_Page_Media_BaheartAnime_NextAiringEpisode struct {
+type SearchBaseAnimeByIds_Page_Media_BaseAnime_NextAiringEpisode struct {
 	AiringAt        int "json:\"airingAt\" graphql:\"airingAt\""
 	TimeUntilAiring int "json:\"timeUntilAiring\" graphql:\"timeUntilAiring\""
 	Episode         int "json:\"episode\" graphql:\"episode\""
 }
 
-func (t *SearchBaheartAnimeByIds_Page_Media_BaheartAnime_NextAiringEpisode) GetAiringAt() int {
+func (t *SearchBaseAnimeByIds_Page_Media_BaseAnime_NextAiringEpisode) GetAiringAt() int {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page_Media_BaheartAnime_NextAiringEpisode{}
+		t = &SearchBaseAnimeByIds_Page_Media_BaseAnime_NextAiringEpisode{}
 	}
 	return t.AiringAt
 }
-func (t *SearchBaheartAnimeByIds_Page_Media_BaheartAnime_NextAiringEpisode) GetTimeUntilAiring() int {
+func (t *SearchBaseAnimeByIds_Page_Media_BaseAnime_NextAiringEpisode) GetTimeUntilAiring() int {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page_Media_BaheartAnime_NextAiringEpisode{}
+		t = &SearchBaseAnimeByIds_Page_Media_BaseAnime_NextAiringEpisode{}
 	}
 	return t.TimeUntilAiring
 }
-func (t *SearchBaheartAnimeByIds_Page_Media_BaheartAnime_NextAiringEpisode) GetEpisode() int {
+func (t *SearchBaseAnimeByIds_Page_Media_BaseAnime_NextAiringEpisode) GetEpisode() int {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page_Media_BaheartAnime_NextAiringEpisode{}
+		t = &SearchBaseAnimeByIds_Page_Media_BaseAnime_NextAiringEpisode{}
 	}
 	return t.Episode
 }
 
-type SearchBaheartAnimeByIds_Page struct {
-	PageInfo *SearchBaheartAnimeByIds_Page_PageInfo "json:\"pageInfo,omitempty\" graphql:\"pageInfo\""
-	Media    []*BaheartAnime                        "json:\"media,omitempty\" graphql:\"media\""
+type SearchBaseAnimeByIds_Page struct {
+	PageInfo *SearchBaseAnimeByIds_Page_PageInfo "json:\"pageInfo,omitempty\" graphql:\"pageInfo\""
+	Media    []*BaseAnime                        "json:\"media,omitempty\" graphql:\"media\""
 }
 
-func (t *SearchBaheartAnimeByIds_Page) GetPageInfo() *SearchBaheartAnimeByIds_Page_PageInfo {
+func (t *SearchBaseAnimeByIds_Page) GetPageInfo() *SearchBaseAnimeByIds_Page_PageInfo {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page{}
+		t = &SearchBaseAnimeByIds_Page{}
 	}
 	return t.PageInfo
 }
-func (t *SearchBaheartAnimeByIds_Page) GetMedia() []*BaheartAnime {
+func (t *SearchBaseAnimeByIds_Page) GetMedia() []*BaseAnime {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds_Page{}
+		t = &SearchBaseAnimeByIds_Page{}
 	}
 	return t.Media
 }
@@ -3278,173 +3278,173 @@ func (t *CompleteAnimeById_Media_CompleteAnime_NextAiringEpisode) GetEpisode() i
 	return t.Episode
 }
 
-type CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer struct {
+type CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer struct {
 	ID        *string "json:\"id,omitempty\" graphql:\"id\""
 	Site      *string "json:\"site,omitempty\" graphql:\"site\""
 	Thumbnail *string "json:\"thumbnail,omitempty\" graphql:\"thumbnail\""
 }
 
-func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer) GetID() *string {
+func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer) GetID() *string {
 	if t == nil {
-		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer{}
+		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer{}
 	}
 	return t.ID
 }
-func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer) GetSite() *string {
+func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer) GetSite() *string {
 	if t == nil {
-		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer{}
+		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer{}
 	}
 	return t.Site
 }
-func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer) GetThumbnail() *string {
+func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer) GetThumbnail() *string {
 	if t == nil {
-		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer{}
+		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer{}
 	}
 	return t.Thumbnail
 }
 
-type CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title struct {
+type CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title struct {
 	UserPreferred *string "json:\"userPreferred,omitempty\" graphql:\"userPreferred\""
 	Romaji        *string "json:\"romaji,omitempty\" graphql:\"romaji\""
 	English       *string "json:\"english,omitempty\" graphql:\"english\""
 	Native        *string "json:\"native,omitempty\" graphql:\"native\""
 }
 
-func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title) GetUserPreferred() *string {
+func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title) GetUserPreferred() *string {
 	if t == nil {
-		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title{}
+		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title{}
 	}
 	return t.UserPreferred
 }
-func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title) GetRomaji() *string {
+func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title) GetRomaji() *string {
 	if t == nil {
-		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title{}
+		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title{}
 	}
 	return t.Romaji
 }
-func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title) GetEnglish() *string {
+func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title) GetEnglish() *string {
 	if t == nil {
-		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title{}
+		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title{}
 	}
 	return t.English
 }
-func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title) GetNative() *string {
+func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title) GetNative() *string {
 	if t == nil {
-		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title{}
+		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title{}
 	}
 	return t.Native
 }
 
-type CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage struct {
+type CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage struct {
 	ExtraLarge *string "json:\"extraLarge,omitempty\" graphql:\"extraLarge\""
 	Large      *string "json:\"large,omitempty\" graphql:\"large\""
 	Medium     *string "json:\"medium,omitempty\" graphql:\"medium\""
 	Color      *string "json:\"color,omitempty\" graphql:\"color\""
 }
 
-func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage) GetExtraLarge() *string {
+func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage) GetExtraLarge() *string {
 	if t == nil {
-		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage{}
+		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage{}
 	}
 	return t.ExtraLarge
 }
-func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage) GetLarge() *string {
+func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage) GetLarge() *string {
 	if t == nil {
-		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage{}
+		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage{}
 	}
 	return t.Large
 }
-func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage) GetMedium() *string {
+func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage) GetMedium() *string {
 	if t == nil {
-		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage{}
+		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage{}
 	}
 	return t.Medium
 }
-func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage) GetColor() *string {
+func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage) GetColor() *string {
 	if t == nil {
-		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage{}
+		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage{}
 	}
 	return t.Color
 }
 
-type CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate struct {
+type CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate) GetYear() *int {
+func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate) GetYear() *int {
 	if t == nil {
-		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate{}
+		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate{}
 	}
 	return t.Year
 }
-func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate) GetMonth() *int {
+func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate) GetMonth() *int {
 	if t == nil {
-		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate{}
+		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate{}
 	}
 	return t.Month
 }
-func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate) GetDay() *int {
+func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate) GetDay() *int {
 	if t == nil {
-		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate{}
+		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate{}
 	}
 	return t.Day
 }
 
-type CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate struct {
+type CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate) GetYear() *int {
+func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate) GetYear() *int {
 	if t == nil {
-		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate{}
+		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate{}
 	}
 	return t.Year
 }
-func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate) GetMonth() *int {
+func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate) GetMonth() *int {
 	if t == nil {
-		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate{}
+		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate{}
 	}
 	return t.Month
 }
-func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate) GetDay() *int {
+func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate) GetDay() *int {
 	if t == nil {
-		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate{}
+		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate{}
 	}
 	return t.Day
 }
 
-type CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode struct {
+type CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode struct {
 	AiringAt        int "json:\"airingAt\" graphql:\"airingAt\""
 	TimeUntilAiring int "json:\"timeUntilAiring\" graphql:\"timeUntilAiring\""
 	Episode         int "json:\"episode\" graphql:\"episode\""
 }
 
-func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode) GetAiringAt() int {
+func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode) GetAiringAt() int {
 	if t == nil {
-		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode{}
+		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode{}
 	}
 	return t.AiringAt
 }
-func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode) GetTimeUntilAiring() int {
+func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode) GetTimeUntilAiring() int {
 	if t == nil {
-		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode{}
+		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode{}
 	}
 	return t.TimeUntilAiring
 }
-func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode) GetEpisode() int {
+func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode) GetEpisode() int {
 	if t == nil {
-		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode{}
+		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode{}
 	}
 	return t.Episode
 }
 
 type CompleteAnimeById_Media_CompleteAnime_Relations_Edges struct {
 	RelationType *MediaRelation "json:\"relationType,omitempty\" graphql:\"relationType\""
-	Node         *BaheartAnime     "json:\"node,omitempty\" graphql:\"node\""
+	Node         *BaseAnime     "json:\"node,omitempty\" graphql:\"node\""
 }
 
 func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges) GetRelationType() *MediaRelation {
@@ -3453,7 +3453,7 @@ func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges) GetRelationType(
 	}
 	return t.RelationType
 }
-func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges) GetNode() *BaheartAnime {
+func (t *CompleteAnimeById_Media_CompleteAnime_Relations_Edges) GetNode() *BaseAnime {
 	if t == nil {
 		t = &CompleteAnimeById_Media_CompleteAnime_Relations_Edges{}
 	}
@@ -4053,173 +4053,173 @@ func (t *AnimeDetailsById_Media_Recommendations) GetEdges() []*AnimeDetailsById_
 	return t.Edges
 }
 
-type AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_Trailer struct {
+type AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_Trailer struct {
 	ID        *string "json:\"id,omitempty\" graphql:\"id\""
 	Site      *string "json:\"site,omitempty\" graphql:\"site\""
 	Thumbnail *string "json:\"thumbnail,omitempty\" graphql:\"thumbnail\""
 }
 
-func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_Trailer) GetID() *string {
+func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_Trailer) GetID() *string {
 	if t == nil {
-		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_Trailer{}
+		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_Trailer{}
 	}
 	return t.ID
 }
-func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_Trailer) GetSite() *string {
+func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_Trailer) GetSite() *string {
 	if t == nil {
-		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_Trailer{}
+		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_Trailer{}
 	}
 	return t.Site
 }
-func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_Trailer) GetThumbnail() *string {
+func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_Trailer) GetThumbnail() *string {
 	if t == nil {
-		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_Trailer{}
+		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_Trailer{}
 	}
 	return t.Thumbnail
 }
 
-type AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_Title struct {
+type AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_Title struct {
 	UserPreferred *string "json:\"userPreferred,omitempty\" graphql:\"userPreferred\""
 	Romaji        *string "json:\"romaji,omitempty\" graphql:\"romaji\""
 	English       *string "json:\"english,omitempty\" graphql:\"english\""
 	Native        *string "json:\"native,omitempty\" graphql:\"native\""
 }
 
-func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_Title) GetUserPreferred() *string {
+func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_Title) GetUserPreferred() *string {
 	if t == nil {
-		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_Title{}
+		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_Title{}
 	}
 	return t.UserPreferred
 }
-func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_Title) GetRomaji() *string {
+func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_Title) GetRomaji() *string {
 	if t == nil {
-		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_Title{}
+		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_Title{}
 	}
 	return t.Romaji
 }
-func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_Title) GetEnglish() *string {
+func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_Title) GetEnglish() *string {
 	if t == nil {
-		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_Title{}
+		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_Title{}
 	}
 	return t.English
 }
-func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_Title) GetNative() *string {
+func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_Title) GetNative() *string {
 	if t == nil {
-		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_Title{}
+		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_Title{}
 	}
 	return t.Native
 }
 
-type AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_CoverImage struct {
+type AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_CoverImage struct {
 	ExtraLarge *string "json:\"extraLarge,omitempty\" graphql:\"extraLarge\""
 	Large      *string "json:\"large,omitempty\" graphql:\"large\""
 	Medium     *string "json:\"medium,omitempty\" graphql:\"medium\""
 	Color      *string "json:\"color,omitempty\" graphql:\"color\""
 }
 
-func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_CoverImage) GetExtraLarge() *string {
+func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_CoverImage) GetExtraLarge() *string {
 	if t == nil {
-		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_CoverImage{}
+		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_CoverImage{}
 	}
 	return t.ExtraLarge
 }
-func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_CoverImage) GetLarge() *string {
+func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_CoverImage) GetLarge() *string {
 	if t == nil {
-		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_CoverImage{}
+		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_CoverImage{}
 	}
 	return t.Large
 }
-func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_CoverImage) GetMedium() *string {
+func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_CoverImage) GetMedium() *string {
 	if t == nil {
-		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_CoverImage{}
+		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_CoverImage{}
 	}
 	return t.Medium
 }
-func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_CoverImage) GetColor() *string {
+func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_CoverImage) GetColor() *string {
 	if t == nil {
-		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_CoverImage{}
+		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_CoverImage{}
 	}
 	return t.Color
 }
 
-type AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_StartDate struct {
+type AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_StartDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_StartDate) GetYear() *int {
+func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_StartDate) GetYear() *int {
 	if t == nil {
-		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_StartDate{}
+		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_StartDate{}
 	}
 	return t.Year
 }
-func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_StartDate) GetMonth() *int {
+func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_StartDate) GetMonth() *int {
 	if t == nil {
-		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_StartDate{}
+		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_StartDate{}
 	}
 	return t.Month
 }
-func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_StartDate) GetDay() *int {
+func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_StartDate) GetDay() *int {
 	if t == nil {
-		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_StartDate{}
+		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_StartDate{}
 	}
 	return t.Day
 }
 
-type AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_EndDate struct {
+type AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_EndDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_EndDate) GetYear() *int {
+func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_EndDate) GetYear() *int {
 	if t == nil {
-		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_EndDate{}
+		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_EndDate{}
 	}
 	return t.Year
 }
-func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_EndDate) GetMonth() *int {
+func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_EndDate) GetMonth() *int {
 	if t == nil {
-		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_EndDate{}
+		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_EndDate{}
 	}
 	return t.Month
 }
-func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_EndDate) GetDay() *int {
+func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_EndDate) GetDay() *int {
 	if t == nil {
-		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_EndDate{}
+		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_EndDate{}
 	}
 	return t.Day
 }
 
-type AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_NextAiringEpisode struct {
+type AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_NextAiringEpisode struct {
 	AiringAt        int "json:\"airingAt\" graphql:\"airingAt\""
 	TimeUntilAiring int "json:\"timeUntilAiring\" graphql:\"timeUntilAiring\""
 	Episode         int "json:\"episode\" graphql:\"episode\""
 }
 
-func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_NextAiringEpisode) GetAiringAt() int {
+func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_NextAiringEpisode) GetAiringAt() int {
 	if t == nil {
-		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_NextAiringEpisode{}
+		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_NextAiringEpisode{}
 	}
 	return t.AiringAt
 }
-func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_NextAiringEpisode) GetTimeUntilAiring() int {
+func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_NextAiringEpisode) GetTimeUntilAiring() int {
 	if t == nil {
-		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_NextAiringEpisode{}
+		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_NextAiringEpisode{}
 	}
 	return t.TimeUntilAiring
 }
-func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_NextAiringEpisode) GetEpisode() int {
+func (t *AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_NextAiringEpisode) GetEpisode() int {
 	if t == nil {
-		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_NextAiringEpisode{}
+		t = &AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_NextAiringEpisode{}
 	}
 	return t.Episode
 }
 
 type AnimeDetailsById_Media_Relations_Edges struct {
 	RelationType *MediaRelation "json:\"relationType,omitempty\" graphql:\"relationType\""
-	Node         *BaheartAnime     "json:\"node,omitempty\" graphql:\"node\""
+	Node         *BaseAnime     "json:\"node,omitempty\" graphql:\"node\""
 }
 
 func (t *AnimeDetailsById_Media_Relations_Edges) GetRelationType() *MediaRelation {
@@ -4228,7 +4228,7 @@ func (t *AnimeDetailsById_Media_Relations_Edges) GetRelationType() *MediaRelatio
 	}
 	return t.RelationType
 }
-func (t *AnimeDetailsById_Media_Relations_Edges) GetNode() *BaheartAnime {
+func (t *AnimeDetailsById_Media_Relations_Edges) GetNode() *BaseAnime {
 	if t == nil {
 		t = &AnimeDetailsById_Media_Relations_Edges{}
 	}
@@ -4408,173 +4408,173 @@ func (t *ListAnime_Page_PageInfo) GetLastPage() *int {
 	return t.LastPage
 }
 
-type ListAnime_Page_Media_BaheartAnime_Trailer struct {
+type ListAnime_Page_Media_BaseAnime_Trailer struct {
 	ID        *string "json:\"id,omitempty\" graphql:\"id\""
 	Site      *string "json:\"site,omitempty\" graphql:\"site\""
 	Thumbnail *string "json:\"thumbnail,omitempty\" graphql:\"thumbnail\""
 }
 
-func (t *ListAnime_Page_Media_BaheartAnime_Trailer) GetID() *string {
+func (t *ListAnime_Page_Media_BaseAnime_Trailer) GetID() *string {
 	if t == nil {
-		t = &ListAnime_Page_Media_BaheartAnime_Trailer{}
+		t = &ListAnime_Page_Media_BaseAnime_Trailer{}
 	}
 	return t.ID
 }
-func (t *ListAnime_Page_Media_BaheartAnime_Trailer) GetSite() *string {
+func (t *ListAnime_Page_Media_BaseAnime_Trailer) GetSite() *string {
 	if t == nil {
-		t = &ListAnime_Page_Media_BaheartAnime_Trailer{}
+		t = &ListAnime_Page_Media_BaseAnime_Trailer{}
 	}
 	return t.Site
 }
-func (t *ListAnime_Page_Media_BaheartAnime_Trailer) GetThumbnail() *string {
+func (t *ListAnime_Page_Media_BaseAnime_Trailer) GetThumbnail() *string {
 	if t == nil {
-		t = &ListAnime_Page_Media_BaheartAnime_Trailer{}
+		t = &ListAnime_Page_Media_BaseAnime_Trailer{}
 	}
 	return t.Thumbnail
 }
 
-type ListAnime_Page_Media_BaheartAnime_Title struct {
+type ListAnime_Page_Media_BaseAnime_Title struct {
 	UserPreferred *string "json:\"userPreferred,omitempty\" graphql:\"userPreferred\""
 	Romaji        *string "json:\"romaji,omitempty\" graphql:\"romaji\""
 	English       *string "json:\"english,omitempty\" graphql:\"english\""
 	Native        *string "json:\"native,omitempty\" graphql:\"native\""
 }
 
-func (t *ListAnime_Page_Media_BaheartAnime_Title) GetUserPreferred() *string {
+func (t *ListAnime_Page_Media_BaseAnime_Title) GetUserPreferred() *string {
 	if t == nil {
-		t = &ListAnime_Page_Media_BaheartAnime_Title{}
+		t = &ListAnime_Page_Media_BaseAnime_Title{}
 	}
 	return t.UserPreferred
 }
-func (t *ListAnime_Page_Media_BaheartAnime_Title) GetRomaji() *string {
+func (t *ListAnime_Page_Media_BaseAnime_Title) GetRomaji() *string {
 	if t == nil {
-		t = &ListAnime_Page_Media_BaheartAnime_Title{}
+		t = &ListAnime_Page_Media_BaseAnime_Title{}
 	}
 	return t.Romaji
 }
-func (t *ListAnime_Page_Media_BaheartAnime_Title) GetEnglish() *string {
+func (t *ListAnime_Page_Media_BaseAnime_Title) GetEnglish() *string {
 	if t == nil {
-		t = &ListAnime_Page_Media_BaheartAnime_Title{}
+		t = &ListAnime_Page_Media_BaseAnime_Title{}
 	}
 	return t.English
 }
-func (t *ListAnime_Page_Media_BaheartAnime_Title) GetNative() *string {
+func (t *ListAnime_Page_Media_BaseAnime_Title) GetNative() *string {
 	if t == nil {
-		t = &ListAnime_Page_Media_BaheartAnime_Title{}
+		t = &ListAnime_Page_Media_BaseAnime_Title{}
 	}
 	return t.Native
 }
 
-type ListAnime_Page_Media_BaheartAnime_CoverImage struct {
+type ListAnime_Page_Media_BaseAnime_CoverImage struct {
 	ExtraLarge *string "json:\"extraLarge,omitempty\" graphql:\"extraLarge\""
 	Large      *string "json:\"large,omitempty\" graphql:\"large\""
 	Medium     *string "json:\"medium,omitempty\" graphql:\"medium\""
 	Color      *string "json:\"color,omitempty\" graphql:\"color\""
 }
 
-func (t *ListAnime_Page_Media_BaheartAnime_CoverImage) GetExtraLarge() *string {
+func (t *ListAnime_Page_Media_BaseAnime_CoverImage) GetExtraLarge() *string {
 	if t == nil {
-		t = &ListAnime_Page_Media_BaheartAnime_CoverImage{}
+		t = &ListAnime_Page_Media_BaseAnime_CoverImage{}
 	}
 	return t.ExtraLarge
 }
-func (t *ListAnime_Page_Media_BaheartAnime_CoverImage) GetLarge() *string {
+func (t *ListAnime_Page_Media_BaseAnime_CoverImage) GetLarge() *string {
 	if t == nil {
-		t = &ListAnime_Page_Media_BaheartAnime_CoverImage{}
+		t = &ListAnime_Page_Media_BaseAnime_CoverImage{}
 	}
 	return t.Large
 }
-func (t *ListAnime_Page_Media_BaheartAnime_CoverImage) GetMedium() *string {
+func (t *ListAnime_Page_Media_BaseAnime_CoverImage) GetMedium() *string {
 	if t == nil {
-		t = &ListAnime_Page_Media_BaheartAnime_CoverImage{}
+		t = &ListAnime_Page_Media_BaseAnime_CoverImage{}
 	}
 	return t.Medium
 }
-func (t *ListAnime_Page_Media_BaheartAnime_CoverImage) GetColor() *string {
+func (t *ListAnime_Page_Media_BaseAnime_CoverImage) GetColor() *string {
 	if t == nil {
-		t = &ListAnime_Page_Media_BaheartAnime_CoverImage{}
+		t = &ListAnime_Page_Media_BaseAnime_CoverImage{}
 	}
 	return t.Color
 }
 
-type ListAnime_Page_Media_BaheartAnime_StartDate struct {
+type ListAnime_Page_Media_BaseAnime_StartDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *ListAnime_Page_Media_BaheartAnime_StartDate) GetYear() *int {
+func (t *ListAnime_Page_Media_BaseAnime_StartDate) GetYear() *int {
 	if t == nil {
-		t = &ListAnime_Page_Media_BaheartAnime_StartDate{}
+		t = &ListAnime_Page_Media_BaseAnime_StartDate{}
 	}
 	return t.Year
 }
-func (t *ListAnime_Page_Media_BaheartAnime_StartDate) GetMonth() *int {
+func (t *ListAnime_Page_Media_BaseAnime_StartDate) GetMonth() *int {
 	if t == nil {
-		t = &ListAnime_Page_Media_BaheartAnime_StartDate{}
+		t = &ListAnime_Page_Media_BaseAnime_StartDate{}
 	}
 	return t.Month
 }
-func (t *ListAnime_Page_Media_BaheartAnime_StartDate) GetDay() *int {
+func (t *ListAnime_Page_Media_BaseAnime_StartDate) GetDay() *int {
 	if t == nil {
-		t = &ListAnime_Page_Media_BaheartAnime_StartDate{}
+		t = &ListAnime_Page_Media_BaseAnime_StartDate{}
 	}
 	return t.Day
 }
 
-type ListAnime_Page_Media_BaheartAnime_EndDate struct {
+type ListAnime_Page_Media_BaseAnime_EndDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *ListAnime_Page_Media_BaheartAnime_EndDate) GetYear() *int {
+func (t *ListAnime_Page_Media_BaseAnime_EndDate) GetYear() *int {
 	if t == nil {
-		t = &ListAnime_Page_Media_BaheartAnime_EndDate{}
+		t = &ListAnime_Page_Media_BaseAnime_EndDate{}
 	}
 	return t.Year
 }
-func (t *ListAnime_Page_Media_BaheartAnime_EndDate) GetMonth() *int {
+func (t *ListAnime_Page_Media_BaseAnime_EndDate) GetMonth() *int {
 	if t == nil {
-		t = &ListAnime_Page_Media_BaheartAnime_EndDate{}
+		t = &ListAnime_Page_Media_BaseAnime_EndDate{}
 	}
 	return t.Month
 }
-func (t *ListAnime_Page_Media_BaheartAnime_EndDate) GetDay() *int {
+func (t *ListAnime_Page_Media_BaseAnime_EndDate) GetDay() *int {
 	if t == nil {
-		t = &ListAnime_Page_Media_BaheartAnime_EndDate{}
+		t = &ListAnime_Page_Media_BaseAnime_EndDate{}
 	}
 	return t.Day
 }
 
-type ListAnime_Page_Media_BaheartAnime_NextAiringEpisode struct {
+type ListAnime_Page_Media_BaseAnime_NextAiringEpisode struct {
 	AiringAt        int "json:\"airingAt\" graphql:\"airingAt\""
 	TimeUntilAiring int "json:\"timeUntilAiring\" graphql:\"timeUntilAiring\""
 	Episode         int "json:\"episode\" graphql:\"episode\""
 }
 
-func (t *ListAnime_Page_Media_BaheartAnime_NextAiringEpisode) GetAiringAt() int {
+func (t *ListAnime_Page_Media_BaseAnime_NextAiringEpisode) GetAiringAt() int {
 	if t == nil {
-		t = &ListAnime_Page_Media_BaheartAnime_NextAiringEpisode{}
+		t = &ListAnime_Page_Media_BaseAnime_NextAiringEpisode{}
 	}
 	return t.AiringAt
 }
-func (t *ListAnime_Page_Media_BaheartAnime_NextAiringEpisode) GetTimeUntilAiring() int {
+func (t *ListAnime_Page_Media_BaseAnime_NextAiringEpisode) GetTimeUntilAiring() int {
 	if t == nil {
-		t = &ListAnime_Page_Media_BaheartAnime_NextAiringEpisode{}
+		t = &ListAnime_Page_Media_BaseAnime_NextAiringEpisode{}
 	}
 	return t.TimeUntilAiring
 }
-func (t *ListAnime_Page_Media_BaheartAnime_NextAiringEpisode) GetEpisode() int {
+func (t *ListAnime_Page_Media_BaseAnime_NextAiringEpisode) GetEpisode() int {
 	if t == nil {
-		t = &ListAnime_Page_Media_BaheartAnime_NextAiringEpisode{}
+		t = &ListAnime_Page_Media_BaseAnime_NextAiringEpisode{}
 	}
 	return t.Episode
 }
 
 type ListAnime_Page struct {
 	PageInfo *ListAnime_Page_PageInfo "json:\"pageInfo,omitempty\" graphql:\"pageInfo\""
-	Media    []*BaheartAnime             "json:\"media,omitempty\" graphql:\"media\""
+	Media    []*BaseAnime             "json:\"media,omitempty\" graphql:\"media\""
 }
 
 func (t *ListAnime_Page) GetPageInfo() *ListAnime_Page_PageInfo {
@@ -4583,7 +4583,7 @@ func (t *ListAnime_Page) GetPageInfo() *ListAnime_Page_PageInfo {
 	}
 	return t.PageInfo
 }
-func (t *ListAnime_Page) GetMedia() []*BaheartAnime {
+func (t *ListAnime_Page) GetMedia() []*BaseAnime {
 	if t == nil {
 		t = &ListAnime_Page{}
 	}
@@ -4629,166 +4629,166 @@ func (t *ListRecentAnime_Page_PageInfo) GetLastPage() *int {
 	return t.LastPage
 }
 
-type ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_Trailer struct {
+type ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_Trailer struct {
 	ID        *string "json:\"id,omitempty\" graphql:\"id\""
 	Site      *string "json:\"site,omitempty\" graphql:\"site\""
 	Thumbnail *string "json:\"thumbnail,omitempty\" graphql:\"thumbnail\""
 }
 
-func (t *ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_Trailer) GetID() *string {
+func (t *ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_Trailer) GetID() *string {
 	if t == nil {
-		t = &ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_Trailer{}
+		t = &ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_Trailer{}
 	}
 	return t.ID
 }
-func (t *ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_Trailer) GetSite() *string {
+func (t *ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_Trailer) GetSite() *string {
 	if t == nil {
-		t = &ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_Trailer{}
+		t = &ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_Trailer{}
 	}
 	return t.Site
 }
-func (t *ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_Trailer) GetThumbnail() *string {
+func (t *ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_Trailer) GetThumbnail() *string {
 	if t == nil {
-		t = &ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_Trailer{}
+		t = &ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_Trailer{}
 	}
 	return t.Thumbnail
 }
 
-type ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_Title struct {
+type ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_Title struct {
 	UserPreferred *string "json:\"userPreferred,omitempty\" graphql:\"userPreferred\""
 	Romaji        *string "json:\"romaji,omitempty\" graphql:\"romaji\""
 	English       *string "json:\"english,omitempty\" graphql:\"english\""
 	Native        *string "json:\"native,omitempty\" graphql:\"native\""
 }
 
-func (t *ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_Title) GetUserPreferred() *string {
+func (t *ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_Title) GetUserPreferred() *string {
 	if t == nil {
-		t = &ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_Title{}
+		t = &ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_Title{}
 	}
 	return t.UserPreferred
 }
-func (t *ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_Title) GetRomaji() *string {
+func (t *ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_Title) GetRomaji() *string {
 	if t == nil {
-		t = &ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_Title{}
+		t = &ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_Title{}
 	}
 	return t.Romaji
 }
-func (t *ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_Title) GetEnglish() *string {
+func (t *ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_Title) GetEnglish() *string {
 	if t == nil {
-		t = &ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_Title{}
+		t = &ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_Title{}
 	}
 	return t.English
 }
-func (t *ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_Title) GetNative() *string {
+func (t *ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_Title) GetNative() *string {
 	if t == nil {
-		t = &ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_Title{}
+		t = &ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_Title{}
 	}
 	return t.Native
 }
 
-type ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_CoverImage struct {
+type ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_CoverImage struct {
 	ExtraLarge *string "json:\"extraLarge,omitempty\" graphql:\"extraLarge\""
 	Large      *string "json:\"large,omitempty\" graphql:\"large\""
 	Medium     *string "json:\"medium,omitempty\" graphql:\"medium\""
 	Color      *string "json:\"color,omitempty\" graphql:\"color\""
 }
 
-func (t *ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_CoverImage) GetExtraLarge() *string {
+func (t *ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_CoverImage) GetExtraLarge() *string {
 	if t == nil {
-		t = &ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_CoverImage{}
+		t = &ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_CoverImage{}
 	}
 	return t.ExtraLarge
 }
-func (t *ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_CoverImage) GetLarge() *string {
+func (t *ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_CoverImage) GetLarge() *string {
 	if t == nil {
-		t = &ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_CoverImage{}
+		t = &ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_CoverImage{}
 	}
 	return t.Large
 }
-func (t *ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_CoverImage) GetMedium() *string {
+func (t *ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_CoverImage) GetMedium() *string {
 	if t == nil {
-		t = &ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_CoverImage{}
+		t = &ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_CoverImage{}
 	}
 	return t.Medium
 }
-func (t *ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_CoverImage) GetColor() *string {
+func (t *ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_CoverImage) GetColor() *string {
 	if t == nil {
-		t = &ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_CoverImage{}
+		t = &ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_CoverImage{}
 	}
 	return t.Color
 }
 
-type ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_StartDate struct {
+type ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_StartDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_StartDate) GetYear() *int {
+func (t *ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_StartDate) GetYear() *int {
 	if t == nil {
-		t = &ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_StartDate{}
+		t = &ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_StartDate{}
 	}
 	return t.Year
 }
-func (t *ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_StartDate) GetMonth() *int {
+func (t *ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_StartDate) GetMonth() *int {
 	if t == nil {
-		t = &ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_StartDate{}
+		t = &ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_StartDate{}
 	}
 	return t.Month
 }
-func (t *ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_StartDate) GetDay() *int {
+func (t *ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_StartDate) GetDay() *int {
 	if t == nil {
-		t = &ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_StartDate{}
+		t = &ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_StartDate{}
 	}
 	return t.Day
 }
 
-type ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_EndDate struct {
+type ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_EndDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_EndDate) GetYear() *int {
+func (t *ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_EndDate) GetYear() *int {
 	if t == nil {
-		t = &ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_EndDate{}
+		t = &ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_EndDate{}
 	}
 	return t.Year
 }
-func (t *ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_EndDate) GetMonth() *int {
+func (t *ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_EndDate) GetMonth() *int {
 	if t == nil {
-		t = &ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_EndDate{}
+		t = &ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_EndDate{}
 	}
 	return t.Month
 }
-func (t *ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_EndDate) GetDay() *int {
+func (t *ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_EndDate) GetDay() *int {
 	if t == nil {
-		t = &ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_EndDate{}
+		t = &ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_EndDate{}
 	}
 	return t.Day
 }
 
-type ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_NextAiringEpisode struct {
+type ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_NextAiringEpisode struct {
 	AiringAt        int "json:\"airingAt\" graphql:\"airingAt\""
 	TimeUntilAiring int "json:\"timeUntilAiring\" graphql:\"timeUntilAiring\""
 	Episode         int "json:\"episode\" graphql:\"episode\""
 }
 
-func (t *ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_NextAiringEpisode) GetAiringAt() int {
+func (t *ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_NextAiringEpisode) GetAiringAt() int {
 	if t == nil {
-		t = &ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_NextAiringEpisode{}
+		t = &ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_NextAiringEpisode{}
 	}
 	return t.AiringAt
 }
-func (t *ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_NextAiringEpisode) GetTimeUntilAiring() int {
+func (t *ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_NextAiringEpisode) GetTimeUntilAiring() int {
 	if t == nil {
-		t = &ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_NextAiringEpisode{}
+		t = &ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_NextAiringEpisode{}
 	}
 	return t.TimeUntilAiring
 }
-func (t *ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_NextAiringEpisode) GetEpisode() int {
+func (t *ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_NextAiringEpisode) GetEpisode() int {
 	if t == nil {
-		t = &ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_NextAiringEpisode{}
+		t = &ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_NextAiringEpisode{}
 	}
 	return t.Episode
 }
@@ -4798,7 +4798,7 @@ type ListRecentAnime_Page_AiringSchedules struct {
 	AiringAt        int        "json:\"airingAt\" graphql:\"airingAt\""
 	Episode         int        "json:\"episode\" graphql:\"episode\""
 	TimeUntilAiring int        "json:\"timeUntilAiring\" graphql:\"timeUntilAiring\""
-	Media           *BaheartAnime "json:\"media,omitempty\" graphql:\"media\""
+	Media           *BaseAnime "json:\"media,omitempty\" graphql:\"media\""
 }
 
 func (t *ListRecentAnime_Page_AiringSchedules) GetID() int {
@@ -4825,7 +4825,7 @@ func (t *ListRecentAnime_Page_AiringSchedules) GetTimeUntilAiring() int {
 	}
 	return t.TimeUntilAiring
 }
-func (t *ListRecentAnime_Page_AiringSchedules) GetMedia() *BaheartAnime {
+func (t *ListRecentAnime_Page_AiringSchedules) GetMedia() *BaseAnime {
 	if t == nil {
 		t = &ListRecentAnime_Page_AiringSchedules{}
 	}
@@ -6979,175 +6979,175 @@ func (t *ViewerStats_Viewer) GetStatistics() *ViewerStats_Viewer_Statistics {
 	return t.Statistics
 }
 
-type StudioDetails_Studio_Media_Nodes_BaheartAnime_Trailer struct {
+type StudioDetails_Studio_Media_Nodes_BaseAnime_Trailer struct {
 	ID        *string "json:\"id,omitempty\" graphql:\"id\""
 	Site      *string "json:\"site,omitempty\" graphql:\"site\""
 	Thumbnail *string "json:\"thumbnail,omitempty\" graphql:\"thumbnail\""
 }
 
-func (t *StudioDetails_Studio_Media_Nodes_BaheartAnime_Trailer) GetID() *string {
+func (t *StudioDetails_Studio_Media_Nodes_BaseAnime_Trailer) GetID() *string {
 	if t == nil {
-		t = &StudioDetails_Studio_Media_Nodes_BaheartAnime_Trailer{}
+		t = &StudioDetails_Studio_Media_Nodes_BaseAnime_Trailer{}
 	}
 	return t.ID
 }
-func (t *StudioDetails_Studio_Media_Nodes_BaheartAnime_Trailer) GetSite() *string {
+func (t *StudioDetails_Studio_Media_Nodes_BaseAnime_Trailer) GetSite() *string {
 	if t == nil {
-		t = &StudioDetails_Studio_Media_Nodes_BaheartAnime_Trailer{}
+		t = &StudioDetails_Studio_Media_Nodes_BaseAnime_Trailer{}
 	}
 	return t.Site
 }
-func (t *StudioDetails_Studio_Media_Nodes_BaheartAnime_Trailer) GetThumbnail() *string {
+func (t *StudioDetails_Studio_Media_Nodes_BaseAnime_Trailer) GetThumbnail() *string {
 	if t == nil {
-		t = &StudioDetails_Studio_Media_Nodes_BaheartAnime_Trailer{}
+		t = &StudioDetails_Studio_Media_Nodes_BaseAnime_Trailer{}
 	}
 	return t.Thumbnail
 }
 
-type StudioDetails_Studio_Media_Nodes_BaheartAnime_Title struct {
+type StudioDetails_Studio_Media_Nodes_BaseAnime_Title struct {
 	UserPreferred *string "json:\"userPreferred,omitempty\" graphql:\"userPreferred\""
 	Romaji        *string "json:\"romaji,omitempty\" graphql:\"romaji\""
 	English       *string "json:\"english,omitempty\" graphql:\"english\""
 	Native        *string "json:\"native,omitempty\" graphql:\"native\""
 }
 
-func (t *StudioDetails_Studio_Media_Nodes_BaheartAnime_Title) GetUserPreferred() *string {
+func (t *StudioDetails_Studio_Media_Nodes_BaseAnime_Title) GetUserPreferred() *string {
 	if t == nil {
-		t = &StudioDetails_Studio_Media_Nodes_BaheartAnime_Title{}
+		t = &StudioDetails_Studio_Media_Nodes_BaseAnime_Title{}
 	}
 	return t.UserPreferred
 }
-func (t *StudioDetails_Studio_Media_Nodes_BaheartAnime_Title) GetRomaji() *string {
+func (t *StudioDetails_Studio_Media_Nodes_BaseAnime_Title) GetRomaji() *string {
 	if t == nil {
-		t = &StudioDetails_Studio_Media_Nodes_BaheartAnime_Title{}
+		t = &StudioDetails_Studio_Media_Nodes_BaseAnime_Title{}
 	}
 	return t.Romaji
 }
-func (t *StudioDetails_Studio_Media_Nodes_BaheartAnime_Title) GetEnglish() *string {
+func (t *StudioDetails_Studio_Media_Nodes_BaseAnime_Title) GetEnglish() *string {
 	if t == nil {
-		t = &StudioDetails_Studio_Media_Nodes_BaheartAnime_Title{}
+		t = &StudioDetails_Studio_Media_Nodes_BaseAnime_Title{}
 	}
 	return t.English
 }
-func (t *StudioDetails_Studio_Media_Nodes_BaheartAnime_Title) GetNative() *string {
+func (t *StudioDetails_Studio_Media_Nodes_BaseAnime_Title) GetNative() *string {
 	if t == nil {
-		t = &StudioDetails_Studio_Media_Nodes_BaheartAnime_Title{}
+		t = &StudioDetails_Studio_Media_Nodes_BaseAnime_Title{}
 	}
 	return t.Native
 }
 
-type StudioDetails_Studio_Media_Nodes_BaheartAnime_CoverImage struct {
+type StudioDetails_Studio_Media_Nodes_BaseAnime_CoverImage struct {
 	ExtraLarge *string "json:\"extraLarge,omitempty\" graphql:\"extraLarge\""
 	Large      *string "json:\"large,omitempty\" graphql:\"large\""
 	Medium     *string "json:\"medium,omitempty\" graphql:\"medium\""
 	Color      *string "json:\"color,omitempty\" graphql:\"color\""
 }
 
-func (t *StudioDetails_Studio_Media_Nodes_BaheartAnime_CoverImage) GetExtraLarge() *string {
+func (t *StudioDetails_Studio_Media_Nodes_BaseAnime_CoverImage) GetExtraLarge() *string {
 	if t == nil {
-		t = &StudioDetails_Studio_Media_Nodes_BaheartAnime_CoverImage{}
+		t = &StudioDetails_Studio_Media_Nodes_BaseAnime_CoverImage{}
 	}
 	return t.ExtraLarge
 }
-func (t *StudioDetails_Studio_Media_Nodes_BaheartAnime_CoverImage) GetLarge() *string {
+func (t *StudioDetails_Studio_Media_Nodes_BaseAnime_CoverImage) GetLarge() *string {
 	if t == nil {
-		t = &StudioDetails_Studio_Media_Nodes_BaheartAnime_CoverImage{}
+		t = &StudioDetails_Studio_Media_Nodes_BaseAnime_CoverImage{}
 	}
 	return t.Large
 }
-func (t *StudioDetails_Studio_Media_Nodes_BaheartAnime_CoverImage) GetMedium() *string {
+func (t *StudioDetails_Studio_Media_Nodes_BaseAnime_CoverImage) GetMedium() *string {
 	if t == nil {
-		t = &StudioDetails_Studio_Media_Nodes_BaheartAnime_CoverImage{}
+		t = &StudioDetails_Studio_Media_Nodes_BaseAnime_CoverImage{}
 	}
 	return t.Medium
 }
-func (t *StudioDetails_Studio_Media_Nodes_BaheartAnime_CoverImage) GetColor() *string {
+func (t *StudioDetails_Studio_Media_Nodes_BaseAnime_CoverImage) GetColor() *string {
 	if t == nil {
-		t = &StudioDetails_Studio_Media_Nodes_BaheartAnime_CoverImage{}
+		t = &StudioDetails_Studio_Media_Nodes_BaseAnime_CoverImage{}
 	}
 	return t.Color
 }
 
-type StudioDetails_Studio_Media_Nodes_BaheartAnime_StartDate struct {
+type StudioDetails_Studio_Media_Nodes_BaseAnime_StartDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *StudioDetails_Studio_Media_Nodes_BaheartAnime_StartDate) GetYear() *int {
+func (t *StudioDetails_Studio_Media_Nodes_BaseAnime_StartDate) GetYear() *int {
 	if t == nil {
-		t = &StudioDetails_Studio_Media_Nodes_BaheartAnime_StartDate{}
+		t = &StudioDetails_Studio_Media_Nodes_BaseAnime_StartDate{}
 	}
 	return t.Year
 }
-func (t *StudioDetails_Studio_Media_Nodes_BaheartAnime_StartDate) GetMonth() *int {
+func (t *StudioDetails_Studio_Media_Nodes_BaseAnime_StartDate) GetMonth() *int {
 	if t == nil {
-		t = &StudioDetails_Studio_Media_Nodes_BaheartAnime_StartDate{}
+		t = &StudioDetails_Studio_Media_Nodes_BaseAnime_StartDate{}
 	}
 	return t.Month
 }
-func (t *StudioDetails_Studio_Media_Nodes_BaheartAnime_StartDate) GetDay() *int {
+func (t *StudioDetails_Studio_Media_Nodes_BaseAnime_StartDate) GetDay() *int {
 	if t == nil {
-		t = &StudioDetails_Studio_Media_Nodes_BaheartAnime_StartDate{}
+		t = &StudioDetails_Studio_Media_Nodes_BaseAnime_StartDate{}
 	}
 	return t.Day
 }
 
-type StudioDetails_Studio_Media_Nodes_BaheartAnime_EndDate struct {
+type StudioDetails_Studio_Media_Nodes_BaseAnime_EndDate struct {
 	Year  *int "json:\"year,omitempty\" graphql:\"year\""
 	Month *int "json:\"month,omitempty\" graphql:\"month\""
 	Day   *int "json:\"day,omitempty\" graphql:\"day\""
 }
 
-func (t *StudioDetails_Studio_Media_Nodes_BaheartAnime_EndDate) GetYear() *int {
+func (t *StudioDetails_Studio_Media_Nodes_BaseAnime_EndDate) GetYear() *int {
 	if t == nil {
-		t = &StudioDetails_Studio_Media_Nodes_BaheartAnime_EndDate{}
+		t = &StudioDetails_Studio_Media_Nodes_BaseAnime_EndDate{}
 	}
 	return t.Year
 }
-func (t *StudioDetails_Studio_Media_Nodes_BaheartAnime_EndDate) GetMonth() *int {
+func (t *StudioDetails_Studio_Media_Nodes_BaseAnime_EndDate) GetMonth() *int {
 	if t == nil {
-		t = &StudioDetails_Studio_Media_Nodes_BaheartAnime_EndDate{}
+		t = &StudioDetails_Studio_Media_Nodes_BaseAnime_EndDate{}
 	}
 	return t.Month
 }
-func (t *StudioDetails_Studio_Media_Nodes_BaheartAnime_EndDate) GetDay() *int {
+func (t *StudioDetails_Studio_Media_Nodes_BaseAnime_EndDate) GetDay() *int {
 	if t == nil {
-		t = &StudioDetails_Studio_Media_Nodes_BaheartAnime_EndDate{}
+		t = &StudioDetails_Studio_Media_Nodes_BaseAnime_EndDate{}
 	}
 	return t.Day
 }
 
-type StudioDetails_Studio_Media_Nodes_BaheartAnime_NextAiringEpisode struct {
+type StudioDetails_Studio_Media_Nodes_BaseAnime_NextAiringEpisode struct {
 	AiringAt        int "json:\"airingAt\" graphql:\"airingAt\""
 	TimeUntilAiring int "json:\"timeUntilAiring\" graphql:\"timeUntilAiring\""
 	Episode         int "json:\"episode\" graphql:\"episode\""
 }
 
-func (t *StudioDetails_Studio_Media_Nodes_BaheartAnime_NextAiringEpisode) GetAiringAt() int {
+func (t *StudioDetails_Studio_Media_Nodes_BaseAnime_NextAiringEpisode) GetAiringAt() int {
 	if t == nil {
-		t = &StudioDetails_Studio_Media_Nodes_BaheartAnime_NextAiringEpisode{}
+		t = &StudioDetails_Studio_Media_Nodes_BaseAnime_NextAiringEpisode{}
 	}
 	return t.AiringAt
 }
-func (t *StudioDetails_Studio_Media_Nodes_BaheartAnime_NextAiringEpisode) GetTimeUntilAiring() int {
+func (t *StudioDetails_Studio_Media_Nodes_BaseAnime_NextAiringEpisode) GetTimeUntilAiring() int {
 	if t == nil {
-		t = &StudioDetails_Studio_Media_Nodes_BaheartAnime_NextAiringEpisode{}
+		t = &StudioDetails_Studio_Media_Nodes_BaseAnime_NextAiringEpisode{}
 	}
 	return t.TimeUntilAiring
 }
-func (t *StudioDetails_Studio_Media_Nodes_BaheartAnime_NextAiringEpisode) GetEpisode() int {
+func (t *StudioDetails_Studio_Media_Nodes_BaseAnime_NextAiringEpisode) GetEpisode() int {
 	if t == nil {
-		t = &StudioDetails_Studio_Media_Nodes_BaheartAnime_NextAiringEpisode{}
+		t = &StudioDetails_Studio_Media_Nodes_BaseAnime_NextAiringEpisode{}
 	}
 	return t.Episode
 }
 
 type StudioDetails_Studio_Media struct {
-	Nodes []*BaheartAnime "json:\"nodes,omitempty\" graphql:\"nodes\""
+	Nodes []*BaseAnime "json:\"nodes,omitempty\" graphql:\"nodes\""
 }
 
-func (t *StudioDetails_Studio_Media) GetNodes() []*BaheartAnime {
+func (t *StudioDetails_Studio_Media) GetNodes() []*BaseAnime {
 	if t == nil {
 		t = &StudioDetails_Studio_Media{}
 	}
@@ -7290,35 +7290,35 @@ func (t *AnimeCollectionWithRelations) GetMediaListCollection() *AnimeCollection
 	return t.MediaListCollection
 }
 
-type BaheartAnimeByMalID struct {
-	Media *BaheartAnime "json:\"Media,omitempty\" graphql:\"Media\""
+type BaseAnimeByMalID struct {
+	Media *BaseAnime "json:\"Media,omitempty\" graphql:\"Media\""
 }
 
-func (t *BaheartAnimeByMalID) GetMedia() *BaheartAnime {
+func (t *BaseAnimeByMalID) GetMedia() *BaseAnime {
 	if t == nil {
-		t = &BaheartAnimeByMalID{}
+		t = &BaseAnimeByMalID{}
 	}
 	return t.Media
 }
 
-type BaheartAnimeByID struct {
-	Media *BaheartAnime "json:\"Media,omitempty\" graphql:\"Media\""
+type BaseAnimeByID struct {
+	Media *BaseAnime "json:\"Media,omitempty\" graphql:\"Media\""
 }
 
-func (t *BaheartAnimeByID) GetMedia() *BaheartAnime {
+func (t *BaseAnimeByID) GetMedia() *BaseAnime {
 	if t == nil {
-		t = &BaheartAnimeByID{}
+		t = &BaseAnimeByID{}
 	}
 	return t.Media
 }
 
-type SearchBaheartAnimeByIds struct {
-	Page *SearchBaheartAnimeByIds_Page "json:\"Page,omitempty\" graphql:\"Page\""
+type SearchBaseAnimeByIds struct {
+	Page *SearchBaseAnimeByIds_Page "json:\"Page,omitempty\" graphql:\"Page\""
 }
 
-func (t *SearchBaheartAnimeByIds) GetPage() *SearchBaheartAnimeByIds_Page {
+func (t *SearchBaseAnimeByIds) GetPage() *SearchBaseAnimeByIds_Page {
 	if t == nil {
-		t = &SearchBaheartAnimeByIds{}
+		t = &SearchBaseAnimeByIds{}
 	}
 	return t.Page
 }
@@ -7574,13 +7574,13 @@ const AnimeCollectionDocument = `query AnimeCollection ($userName: String) {
 					day
 				}
 				media {
-					... baheartAnime
+					... baseAnime
 				}
 			}
 		}
 	}
 }
-fragment baheartAnime on Media {
+fragment baseAnime on Media {
 	id
 	idMal
 	siteUrl
@@ -7735,12 +7735,12 @@ fragment completeAnime on Media {
 		edges {
 			relationType(version: 2)
 			node {
-				... baheartAnime
+				... baseAnime
 			}
 		}
 	}
 }
-fragment baheartAnime on Media {
+fragment baseAnime on Media {
 	id
 	idMal
 	siteUrl
@@ -7810,12 +7810,12 @@ func (c *Client) AnimeCollectionWithRelations(ctx context.Context, userName *str
 	return &res, nil
 }
 
-const BaheartAnimeByMalIDDocument = `query BaheartAnimeByMalId ($id: Int) {
+const BaseAnimeByMalIDDocument = `query BaseAnimeByMalId ($id: Int) {
 	Media(idMal: $id, type: ANIME) {
-		... baheartAnime
+		... baseAnime
 	}
 }
-fragment baheartAnime on Media {
+fragment baseAnime on Media {
 	id
 	idMal
 	siteUrl
@@ -7868,13 +7868,13 @@ fragment baheartAnime on Media {
 }
 `
 
-func (c *Client) BaheartAnimeByMalID(ctx context.Context, id *int, interceptors ...clientv2.RequestInterceptor) (*BaheartAnimeByMalID, error) {
+func (c *Client) BaseAnimeByMalID(ctx context.Context, id *int, interceptors ...clientv2.RequestInterceptor) (*BaseAnimeByMalID, error) {
 	vars := map[string]any{
 		"id": id,
 	}
 
-	var res BaheartAnimeByMalID
-	if err := c.Client.Post(ctx, "BaheartAnimeByMalId", BaheartAnimeByMalIDDocument, &res, vars, interceptors...); err != nil {
+	var res BaseAnimeByMalID
+	if err := c.Client.Post(ctx, "BaseAnimeByMalId", BaseAnimeByMalIDDocument, &res, vars, interceptors...); err != nil {
 		if c.Client.ParseDataWhenErrors {
 			return &res, err
 		}
@@ -7885,12 +7885,12 @@ func (c *Client) BaheartAnimeByMalID(ctx context.Context, id *int, interceptors 
 	return &res, nil
 }
 
-const BaheartAnimeByIDDocument = `query BaheartAnimeById ($id: Int) {
+const BaseAnimeByIDDocument = `query BaseAnimeById ($id: Int) {
 	Media(id: $id, type: ANIME) {
-		... baheartAnime
+		... baseAnime
 	}
 }
-fragment baheartAnime on Media {
+fragment baseAnime on Media {
 	id
 	idMal
 	siteUrl
@@ -7943,13 +7943,13 @@ fragment baheartAnime on Media {
 }
 `
 
-func (c *Client) BaheartAnimeByID(ctx context.Context, id *int, interceptors ...clientv2.RequestInterceptor) (*BaheartAnimeByID, error) {
+func (c *Client) BaseAnimeByID(ctx context.Context, id *int, interceptors ...clientv2.RequestInterceptor) (*BaseAnimeByID, error) {
 	vars := map[string]any{
 		"id": id,
 	}
 
-	var res BaheartAnimeByID
-	if err := c.Client.Post(ctx, "BaheartAnimeById", BaheartAnimeByIDDocument, &res, vars, interceptors...); err != nil {
+	var res BaseAnimeByID
+	if err := c.Client.Post(ctx, "BaseAnimeById", BaseAnimeByIDDocument, &res, vars, interceptors...); err != nil {
 		if c.Client.ParseDataWhenErrors {
 			return &res, err
 		}
@@ -7960,17 +7960,17 @@ func (c *Client) BaheartAnimeByID(ctx context.Context, id *int, interceptors ...
 	return &res, nil
 }
 
-const SearchBaheartAnimeByIdsDocument = `query SearchBaheartAnimeByIds ($ids: [Int], $page: Int, $perPage: Int, $status: [MediaStatus], $inCollection: Boolean, $sort: [MediaSort], $season: MediaSeason, $year: Int, $genre: String, $format: MediaFormat) {
+const SearchBaseAnimeByIdsDocument = `query SearchBaseAnimeByIds ($ids: [Int], $page: Int, $perPage: Int, $status: [MediaStatus], $inCollection: Boolean, $sort: [MediaSort], $season: MediaSeason, $year: Int, $genre: String, $format: MediaFormat) {
 	Page(page: $page, perPage: $perPage) {
 		pageInfo {
 			hasNextPage
 		}
 		media(id_in: $ids, type: ANIME, status_in: $status, onList: $inCollection, sort: $sort, season: $season, seasonYear: $year, genre: $genre, format: $format) {
-			... baheartAnime
+			... baseAnime
 		}
 	}
 }
-fragment baheartAnime on Media {
+fragment baseAnime on Media {
 	id
 	idMal
 	siteUrl
@@ -8023,7 +8023,7 @@ fragment baheartAnime on Media {
 }
 `
 
-func (c *Client) SearchBaheartAnimeByIds(ctx context.Context, ids []*int, page *int, perPage *int, status []*MediaStatus, inCollection *bool, sort []*MediaSort, season *MediaSeason, year *int, genre *string, format *MediaFormat, interceptors ...clientv2.RequestInterceptor) (*SearchBaheartAnimeByIds, error) {
+func (c *Client) SearchBaseAnimeByIds(ctx context.Context, ids []*int, page *int, perPage *int, status []*MediaStatus, inCollection *bool, sort []*MediaSort, season *MediaSeason, year *int, genre *string, format *MediaFormat, interceptors ...clientv2.RequestInterceptor) (*SearchBaseAnimeByIds, error) {
 	vars := map[string]any{
 		"ids":          ids,
 		"page":         page,
@@ -8037,8 +8037,8 @@ func (c *Client) SearchBaheartAnimeByIds(ctx context.Context, ids []*int, page *
 		"format":       format,
 	}
 
-	var res SearchBaheartAnimeByIds
-	if err := c.Client.Post(ctx, "SearchBaheartAnimeByIds", SearchBaheartAnimeByIdsDocument, &res, vars, interceptors...); err != nil {
+	var res SearchBaseAnimeByIds
+	if err := c.Client.Post(ctx, "SearchBaseAnimeByIds", SearchBaseAnimeByIdsDocument, &res, vars, interceptors...); err != nil {
 		if c.Client.ParseDataWhenErrors {
 			return &res, err
 		}
@@ -8108,12 +8108,12 @@ fragment completeAnime on Media {
 		edges {
 			relationType(version: 2)
 			node {
-				... baheartAnime
+				... baseAnime
 			}
 		}
 	}
 }
-fragment baheartAnime on Media {
+fragment baseAnime on Media {
 	id
 	idMal
 	siteUrl
@@ -8290,7 +8290,7 @@ const AnimeDetailsByIDDocument = `query AnimeDetailsById ($id: Int) {
 			edges {
 				relationType(version: 2)
 				node {
-					... baheartAnime
+					... baseAnime
 				}
 			}
 		}
@@ -8317,7 +8317,7 @@ fragment baseCharacter on Character {
 	description
 	siteUrl
 }
-fragment baheartAnime on Media {
+fragment baseAnime on Media {
 	id
 	idMal
 	siteUrl
@@ -8397,11 +8397,11 @@ const ListAnimeDocument = `query ListAnime ($page: Int, $search: String, $perPag
 			lastPage
 		}
 		media(type: ANIME, search: $search, sort: $sort, status_in: $status, isAdult: $isAdult, format: $format, genre_in: $genres, averageScore_greater: $averageScore_greater, season: $season, seasonYear: $seasonYear, format_not: MUSIC) {
-			... baheartAnime
+			... baseAnime
 		}
 	}
 }
-fragment baheartAnime on Media {
+fragment baseAnime on Media {
 	id
 	idMal
 	siteUrl
@@ -8496,12 +8496,12 @@ const ListRecentAnimeDocument = `query ListRecentAnime ($page: Int, $perPage: In
 			episode
 			timeUntilAiring
 			media {
-				... baheartAnime
+				... baseAnime
 			}
 		}
 	}
 }
-fragment baheartAnime on Media {
+fragment baseAnime on Media {
 	id
 	idMal
 	siteUrl
@@ -9407,12 +9407,12 @@ const StudioDetailsDocument = `query StudioDetails ($id: Int) {
 		name
 		media(perPage: 80, sort: TRENDING_DESC, isMain: true) {
 			nodes {
-				... baheartAnime
+				... baseAnime
 			}
 		}
 	}
 }
-fragment baheartAnime on Media {
+fragment baseAnime on Media {
 	id
 	idMal
 	siteUrl
@@ -9518,9 +9518,9 @@ func (c *Client) GetViewer(ctx context.Context, interceptors ...clientv2.Request
 var DocumentOperationNames = map[string]string{
 	AnimeCollectionDocument:              "AnimeCollection",
 	AnimeCollectionWithRelationsDocument: "AnimeCollectionWithRelations",
-	BaheartAnimeByMalIDDocument:             "BaheartAnimeByMalId",
-	BaheartAnimeByIDDocument:                "BaheartAnimeById",
-	SearchBaheartAnimeByIdsDocument:         "SearchBaheartAnimeByIds",
+	BaseAnimeByMalIDDocument:             "BaseAnimeByMalId",
+	BaseAnimeByIDDocument:                "BaseAnimeById",
+	SearchBaseAnimeByIdsDocument:         "SearchBaseAnimeByIds",
 	CompleteAnimeByIDDocument:            "CompleteAnimeById",
 	AnimeDetailsByIDDocument:             "AnimeDetailsById",
 	ListAnimeDocument:                    "ListAnime",

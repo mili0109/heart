@@ -21,7 +21,7 @@ type (
 		GetAnimeMetadata(platform Platform, mId int) (*AnimeMetadata, error)
 		GetCache() *result.BoundedCache[string, *AnimeMetadata]
 		// GetAnimeMetadataWrapper creates a wrapper for anime metadata.
-		GetAnimeMetadataWrapper(anime *anilist.BaheartAnime, metadata *AnimeMetadata) AnimeMetadataWrapper
+		GetAnimeMetadataWrapper(anime *anilist.BaseAnime, metadata *AnimeMetadata) AnimeMetadataWrapper
 	}
 
 	// AnimeMetadataWrapper is a container for anime metadata.

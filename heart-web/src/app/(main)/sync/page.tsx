@@ -1,5 +1,5 @@
 "use client"
-import { AL_BaheartAnime, AL_BaseManga, Local_QueueState } from "@/api/generated/types"
+import { AL_BaseAnime, AL_BaseManga, Local_QueueState } from "@/api/generated/types"
 import {
     useLocalGetHasLocalChanges,
     useLocalGetLocalStorageSize,
@@ -62,7 +62,7 @@ export default function Page() {
     const unsavedAnime = React.useMemo(() => {
         const trackedIds = new Set(trackedAnimeItems.map(n => n.mediaId))
         const currentList = animeLibraryCollection?.lists?.find(n => n.type === "CURRENT")
-        let unsavedAnime: AL_BaheartAnime[] = []
+        let unsavedAnime: AL_BaseAnime[] = []
         // only include entries that have local files
         for (const entry of currentList?.entries ?? []) {
             if (!trackedIds.has(entry.mediaId)) {

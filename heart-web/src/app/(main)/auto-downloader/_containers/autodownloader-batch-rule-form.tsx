@@ -1,5 +1,5 @@
 import {
-    AL_BaheartAnime,
+    AL_BaseAnime,
     Anime_AutoDownloaderRuleEpisodeType,
     Anime_AutoDownloaderRuleTitleComparisonType,
     Anime_LibraryCollection,
@@ -118,9 +118,9 @@ export function AutoDownloaderBatchRuleForm(props: AutoDownloaderBatchRuleFormPr
 
 type RuleFormFieldsProps = {
     form: UseFormReturn<InferType<typeof schema>>
-    allMedia: AL_BaheartAnime[]
+    allMedia: AL_BaseAnime[]
     isPending: boolean
-    notFinishedMedia: AL_BaheartAnime[]
+    notFinishedMedia: AL_BaseAnime[]
     libraryCollection?: Anime_LibraryCollection | undefined
 }
 
@@ -260,7 +260,7 @@ function RuleFormFields(props: RuleFormFieldsProps) {
 type MediaArrayFieldProps = {
     name: string
     control: any
-    allMedia: AL_BaheartAnime[]
+    allMedia: AL_BaseAnime[]
     libraryPath: string
     label?: string
     separatorText?: string

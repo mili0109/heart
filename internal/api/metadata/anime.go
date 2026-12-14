@@ -15,14 +15,14 @@ import (
 type (
 	AnimeWrapperImpl struct {
 		metadata   mo.Option[*AnimeMetadata]
-		baheartAnime  *anilist.BaheartAnime
+		baseAnime  *anilist.BaseAnime
 		fileCacher *filecache.Cacher
 		logger     *zerolog.Logger
 	}
 )
 
 func (aw *AnimeWrapperImpl) GetEpisodeMetadata(epNum int) (ret EpisodeMetadata) {
-	if aw == nil || aw.baheartAnime == nil {
+	if aw == nil || aw.baseAnime == nil {
 		return
 	}
 
@@ -45,7 +45,7 @@ func (aw *AnimeWrapperImpl) GetEpisodeMetadata(epNum int) (ret EpisodeMetadata) 
 	defer util.HandlePanicInModuleThen("api/metadata/GetEpisodeMetadata", func() {})
 
 	reqEvent := &AnimeEpisodeMetadataRequestedEvent{}
-	reqEvent.MediaId = aw.baheartAnime.GetID()
+	reqEvent.MediaId = aw.baseAnime.GetID()
 	reqEvent.EpisodeNumber = epNum
 	reqEvent.EpisodeMetadata = &ret
 	_ = hook.GlobalHookManager.OnAnimeEpisodeMetadataRequested().Trigger(reqEvent)
@@ -65,7 +65,7 @@ func (aw *AnimeWrapperImpl) GetEpisodeMetadata(epNum int) (ret EpisodeMetadata) 
 
 	episode := mo.None[*EpisodeMetadata]()
 	if aw.metadata.IsAbsent() {
-		ret.Image = aw.baheartAnime.GetBannerImageSafe()
+		ret.Image = aw.baseAnime.GetBannerImageSafe()
 	} else {
 		episodeF, found := aw.metadata.MustGet().FindEpisode(strconv.Itoa(epNum))
 		if found {
@@ -87,7 +87,7 @@ func (aw *AnimeWrapperImpl) GetEpisodeMetadata(epNum int) (ret EpisodeMetadata) 
 			ret.Image = episode.MustGet().Image
 		} else {
 			// If Animap image is not set, use the base media image
-			ret.Image = aw.baheartAnime.GetBannerImageSafe()
+			ret.Image = aw.baseAnime.GetBannerImageSafe()
 		}
 	}
 
@@ -95,7 +95,7 @@ func (aw *AnimeWrapperImpl) GetEpisodeMetadata(epNum int) (ret EpisodeMetadata) 
 	event := &AnimeEpisodeMetadataEvent{
 		EpisodeMetadata: &ret,
 		EpisodeNumber:   epNum,
-		MediaId:         aw.baheartAnime.GetID(),
+		MediaId:         aw.baseAnime.GetID(),
 	}
 	_ = hook.GlobalHookManager.OnAnimeEpisodeMetadata().Trigger(event)
 	if event.EpisodeMetadata == nil {

@@ -18,9 +18,9 @@ type Platform interface {
 	// DeleteEntry deletes the entry for the given media ID
 	DeleteEntry(context context.Context, mediaID int) error
 	// GetAnime gets the anime for the given media ID
-	GetAnime(context context.Context, mediaID int) (*anilist.BaheartAnime, error)
+	GetAnime(context context.Context, mediaID int) (*anilist.BaseAnime, error)
 	// GetAnimeByMalID gets the anime by MAL ID
-	GetAnimeByMalID(context context.Context, malID int) (*anilist.BaheartAnime, error)
+	GetAnimeByMalID(context context.Context, malID int) (*anilist.BaseAnime, error)
 	// GetAnimeWithRelations gets the anime with relations for the given media ID
 	// This is used for scanning purposes in order to build the relation tree
 	GetAnimeWithRelations(context context.Context, mediaID int) (*anilist.CompleteAnime, error)

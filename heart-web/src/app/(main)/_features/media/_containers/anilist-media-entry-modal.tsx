@@ -1,5 +1,5 @@
 "use client"
-import { AL_BaheartAnime, AL_BaseManga, AL_MediaListStatus, Anime_EntryListData, Manga_EntryListData } from "@/api/generated/types"
+import { AL_BaseAnime, AL_BaseManga, AL_MediaListStatus, Anime_EntryListData, Manga_EntryListData } from "@/api/generated/types"
 import { useDeleteAnilistListEntry, useEditAnilistListEntry } from "@/api/hooks/anilist.hooks"
 import { useUpdateAnimeEntryRepeat } from "@/api/hooks/anime_entries.hooks"
 import { useCurrentUser } from "@/app/(main)/_hooks/use-server-status"
@@ -23,7 +23,7 @@ import { useToggle } from "react-use"
 type AnilistMediaEntryModalProps = {
     children?: React.ReactNode
     listData?: Anime_EntryListData | Manga_EntryListData
-    media?: AL_BaheartAnime | AL_BaseManga
+    media?: AL_BaseAnime | AL_BaseManga
     hideButton?: boolean
     type?: "anime" | "manga"
     forceModal?: boolean
@@ -37,7 +37,7 @@ export const mediaListDataSchema = defineSchema(({ z, presets }) => z.object({
     completedAt: presets.datePicker.nullish(),
 }))
 
-function IsomorphicPopover(props: PopoverProps & ModalProps & { media?: AL_BaheartAnime | AL_BaseManga, forceModal?: boolean }) {
+function IsomorphicPopover(props: PopoverProps & ModalProps & { media?: AL_BaseAnime | AL_BaseManga, forceModal?: boolean }) {
     const { title, children, media, forceModal, ...rest } = props
     const { width } = useWindowSize()
 
@@ -243,10 +243,10 @@ export const AnilistMediaEntryModal = (props: AnilistMediaEntryModalProps) => {
                                 label="Progress"
                                 name="progress"
                                 min={0}
-                                max={type === "anime" ? (!!(media as AL_BaheartAnime)?.nextAiringEpisode?.episode
-                                    ? (media as AL_BaheartAnime)?.nextAiringEpisode?.episode! - 1
-                                    : ((media as AL_BaheartAnime)?.episodes
-                                        ? (media as AL_BaheartAnime).episodes
+                                max={type === "anime" ? (!!(media as AL_BaseAnime)?.nextAiringEpisode?.episode
+                                    ? (media as AL_BaseAnime)?.nextAiringEpisode?.episode! - 1
+                                    : ((media as AL_BaseAnime)?.episodes
+                                        ? (media as AL_BaseAnime).episodes
                                         : undefined)) : (media as AL_BaseManga)?.chapters}
                                 formatOptions={{
                                     maximumFractionDigits: 0,

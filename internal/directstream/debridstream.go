@@ -452,7 +452,7 @@ type PlayDebridStreamOptions struct {
 	MediaId       int
 	EpisodeNumber int    // RELATIVE Episode number to identify the file
 	AnidbEpisode  string // Anizip episode
-	Media         *anilist.BaheartAnime
+	Media         *anilist.BaseAnime
 	Torrent       *hibiketorrent.AnimeTorrent // Selected torrent
 	FileId        string                      // File ID or index
 	UserAgent     string

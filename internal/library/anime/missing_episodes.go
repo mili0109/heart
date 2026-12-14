@@ -131,15 +131,15 @@ func NewMissingEpisodes(opts *NewMissingEpisodesOptions) *MissingEpisodes {
 		return eps[i].GetEpisodeNumber() < eps[j].GetEpisodeNumber()
 	})
 	sort.Slice(eps, func(i, j int) bool {
-		return eps[i].BaheartAnime.ID < eps[j].BaheartAnime.ID
+		return eps[i].BaseAnime.ID < eps[j].BaseAnime.ID
 	})
 
 	missing.Episodes = lo.Filter(eps, func(item *Episode, _ int) bool {
-		return !lo.Contains(opts.SilencedMediaIds, item.BaheartAnime.ID)
+		return !lo.Contains(opts.SilencedMediaIds, item.BaseAnime.ID)
 	})
 
 	missing.SilencedEpisodes = lo.Filter(eps, func(item *Episode, _ int) bool {
-		return lo.Contains(opts.SilencedMediaIds, item.BaheartAnime.ID)
+		return lo.Contains(opts.SilencedMediaIds, item.BaseAnime.ID)
 	})
 
 	// Event

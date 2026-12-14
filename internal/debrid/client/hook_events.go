@@ -29,7 +29,7 @@ type DebridSendStreamToMediaPlayerEvent struct {
 	hook_resolver.Event
 	WindowTitle  string             `json:"windowTitle"`
 	StreamURL    string             `json:"streamURL"`
-	Media        *anilist.BaheartAnime `json:"media"`
+	Media        *anilist.BaseAnime `json:"media"`
 	AniDbEpisode string             `json:"aniDbEpisode"`
 	PlaybackType string             `json:"playbackType"`
 }

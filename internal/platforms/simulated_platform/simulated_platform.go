@@ -86,7 +86,7 @@ func (sp *SimulatedPlatform) UpdateEntry(ctx context.Context, mediaID int, statu
 	}
 
 	// Try to fetch as anime first
-	if _, err := sp.client.BaheartAnimeByID(ctx, &mediaID); err == nil {
+	if _, err := sp.client.BaseAnimeByID(ctx, &mediaID); err == nil {
 		// It's an anime, add it to anime collection
 		sp.logger.Trace().Int("mediaID", mediaID).Msg("simulated platform: Adding new anime entry")
 		if err := animeWrapper.AddEntry(mediaID, defaultStatus); err != nil {
@@ -142,7 +142,7 @@ func (sp *SimulatedPlatform) UpdateEntryProgress(ctx context.Context, mediaID in
 
 	// Entry doesn't exist, determine media type and add it
 	// Try to fetch as anime first
-	if _, err := sp.client.BaheartAnimeByID(ctx, &mediaID); err == nil {
+	if _, err := sp.client.BaseAnimeByID(ctx, &mediaID); err == nil {
 		// It's an anime, add it to anime collection
 		sp.logger.Trace().Int("mediaID", mediaID).Msg("simulated platform: Adding new anime entry for progress update")
 		if err := animeWrapper.AddEntry(mediaID, status); err != nil {
@@ -215,11 +215,11 @@ func (sp *SimulatedPlatform) DeleteEntry(ctx context.Context, entryId int) error
 	return ErrMediaNotFound
 }
 
-func (sp *SimulatedPlatform) GetAnime(ctx context.Context, mediaID int) (*anilist.BaheartAnime, error) {
+func (sp *SimulatedPlatform) GetAnime(ctx context.Context, mediaID int) (*anilist.BaseAnime, error) {
 	sp.logger.Trace().Int("mediaID", mediaID).Msg("simulated platform: Getting anime")
 
 	// Get anime from anilist
-	resp, err := sp.client.BaheartAnimeByID(ctx, &mediaID)
+	resp, err := sp.client.BaseAnimeByID(ctx, &mediaID)
 	if err != nil {
 		return nil, err
 	}
@@ -235,10 +235,10 @@ func (sp *SimulatedPlatform) GetAnime(ctx context.Context, mediaID int) (*anilis
 	return resp.GetMedia(), nil
 }
 
-func (sp *SimulatedPlatform) GetAnimeByMalID(ctx context.Context, malID int) (*anilist.BaheartAnime, error) {
+func (sp *SimulatedPlatform) GetAnimeByMalID(ctx context.Context, malID int) (*anilist.BaseAnime, error) {
 	sp.logger.Trace().Int("malID", malID).Msg("simulated platform: Getting anime by MAL ID")
 
-	resp, err := sp.client.BaheartAnimeByMalID(ctx, &malID)
+	resp, err := sp.client.BaseAnimeByMalID(ctx, &malID)
 	if err != nil {
 		return nil, err
 	}

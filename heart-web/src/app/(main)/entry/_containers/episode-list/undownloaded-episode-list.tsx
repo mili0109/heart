@@ -1,4 +1,4 @@
-import { AL_BaheartAnime, Anime_EntryDownloadInfo } from "@/api/generated/types"
+import { AL_BaseAnime, Anime_EntryDownloadInfo } from "@/api/generated/types"
 import { EpisodeGridItem } from "@/app/(main)/_features/anime/_components/episode-grid-item"
 import { PluginEpisodeGridItemMenuItems } from "@/app/(main)/_features/plugin/actions/plugin-actions"
 import { useHasTorrentProvider } from "@/app/(main)/_hooks/use-server-status"
@@ -14,7 +14,7 @@ import { EpisodeItemInfoModalButton } from "./episode-item"
 
 export function UndownloadedEpisodeList({ downloadInfo, media }: {
     downloadInfo: Anime_EntryDownloadInfo | undefined,
-    media: AL_BaheartAnime
+    media: AL_BaseAnime
 }) {
 
     const episodes = downloadInfo?.episodesToDownload

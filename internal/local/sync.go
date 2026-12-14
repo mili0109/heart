@@ -275,9 +275,9 @@ func (q *Syncer) synchronizeCollections() (err error) {
 						continue
 					}
 
-					editedAnime := BaheartAnimeDeepCopy(_animeEntry.GetMedia())
+					editedAnime := BaseAnimeDeepCopy(_animeEntry.GetMedia())
 					editedAnime.BannerImage = FormatAssetUrl(snapshot.MediaId, snapshot.BannerImagePath)
-					editedAnime.CoverImage = &anilist.BaheartAnime_CoverImage{
+					editedAnime.CoverImage = &anilist.BaseAnime_CoverImage{
 						ExtraLarge: FormatAssetUrl(snapshot.MediaId, snapshot.CoverImagePath),
 						Large:      FormatAssetUrl(snapshot.MediaId, snapshot.CoverImagePath),
 						Medium:     FormatAssetUrl(snapshot.MediaId, snapshot.CoverImagePath),

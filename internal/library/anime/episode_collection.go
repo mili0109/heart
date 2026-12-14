@@ -31,7 +31,7 @@ type (
 type NewEpisodeCollectionOptions struct {
 	// AnimeMetadata can be nil, if not provided, it will be fetched from the metadata provider.
 	AnimeMetadata    *metadata.AnimeMetadata
-	Media            *anilist.BaheartAnime
+	Media            *anilist.BaseAnime
 	MetadataProvider metadata.Provider
 	Logger           *zerolog.Logger
 }
@@ -150,7 +150,7 @@ func NewEpisodeCollection(opts NewEpisodeCollectionOptions) (ec *EpisodeCollecti
 				FileMetadata:  nil,
 				IsInvalid:     false,
 				MetadataIssue: "",
-				BaheartAnime:     opts.Media,
+				BaseAnime:     opts.Media,
 			}
 			ec.Episodes = append(ec.Episodes, episode)
 		}
@@ -193,7 +193,7 @@ func ClearEpisodeCollectionCache() {
 
 type NewEpisodeCollectionFromLocalFilesOptions struct {
 	LocalFiles       []*LocalFile
-	Media            *anilist.BaheartAnime
+	Media            *anilist.BaseAnime
 	AnimeCollection  *anilist.AnimeCollection
 	Platform         platform.Platform
 	MetadataProvider metadata.Provider

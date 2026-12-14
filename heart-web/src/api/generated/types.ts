@@ -67,7 +67,7 @@ export type AL_AnimeCollection_MediaListCollection_Lists_Entries = {
     private?: boolean
     startedAt?: AL_AnimeCollection_MediaListCollection_Lists_Entries_StartedAt
     completedAt?: AL_AnimeCollection_MediaListCollection_Lists_Entries_CompletedAt
-    media?: AL_BaheartAnime
+    media?: AL_BaseAnime
 }
 
 /**
@@ -277,7 +277,7 @@ export type AL_AnimeDetailsById_Media_Relations = {
  */
 export type AL_AnimeDetailsById_Media_Relations_Edges = {
     relationType?: AL_MediaRelation
-    node?: AL_BaheartAnime
+    node?: AL_BaseAnime
 }
 
 /**
@@ -390,7 +390,7 @@ export type AL_AnimeStats = {
  * - Filename: client_gen.go
  * - Package: anilist
  */
-export type AL_BaheartAnime = {
+export type AL_BaseAnime = {
     id: number
     idMal?: number
     siteUrl?: string
@@ -408,12 +408,12 @@ export type AL_BaheartAnime = {
     description?: string
     genres?: Array<string>
     duration?: number
-    trailer?: AL_BaheartAnime_Trailer
-    title?: AL_BaheartAnime_Title
-    coverImage?: AL_BaheartAnime_CoverImage
-    startDate?: AL_BaheartAnime_StartDate
-    endDate?: AL_BaheartAnime_EndDate
-    nextAiringEpisode?: AL_BaheartAnime_NextAiringEpisode
+    trailer?: AL_BaseAnime_Trailer
+    title?: AL_BaseAnime_Title
+    coverImage?: AL_BaseAnime_CoverImage
+    startDate?: AL_BaseAnime_StartDate
+    endDate?: AL_BaseAnime_EndDate
+    nextAiringEpisode?: AL_BaseAnime_NextAiringEpisode
 }
 
 /**
@@ -421,7 +421,7 @@ export type AL_BaheartAnime = {
  * - Filename: client_gen.go
  * - Package: anilist
  */
-export type AL_BaheartAnime_CoverImage = {
+export type AL_BaseAnime_CoverImage = {
     extraLarge?: string
     large?: string
     medium?: string
@@ -433,7 +433,7 @@ export type AL_BaheartAnime_CoverImage = {
  * - Filename: client_gen.go
  * - Package: anilist
  */
-export type AL_BaheartAnime_EndDate = {
+export type AL_BaseAnime_EndDate = {
     year?: number
     month?: number
     day?: number
@@ -444,7 +444,7 @@ export type AL_BaheartAnime_EndDate = {
  * - Filename: client_gen.go
  * - Package: anilist
  */
-export type AL_BaheartAnime_NextAiringEpisode = {
+export type AL_BaseAnime_NextAiringEpisode = {
     airingAt: number
     timeUntilAiring: number
     episode: number
@@ -455,7 +455,7 @@ export type AL_BaheartAnime_NextAiringEpisode = {
  * - Filename: client_gen.go
  * - Package: anilist
  */
-export type AL_BaheartAnime_StartDate = {
+export type AL_BaseAnime_StartDate = {
     year?: number
     month?: number
     day?: number
@@ -466,7 +466,7 @@ export type AL_BaheartAnime_StartDate = {
  * - Filename: client_gen.go
  * - Package: anilist
  */
-export type AL_BaheartAnime_Title = {
+export type AL_BaseAnime_Title = {
     userPreferred?: string
     romaji?: string
     english?: string
@@ -478,7 +478,7 @@ export type AL_BaheartAnime_Title = {
  * - Filename: client_gen.go
  * - Package: anilist
  */
-export type AL_BaheartAnime_Trailer = {
+export type AL_BaseAnime_Trailer = {
     id?: string
     site?: string
     thumbnail?: string
@@ -678,7 +678,7 @@ export type AL_ListAnime = {
  */
 export type AL_ListAnime_Page = {
     pageInfo?: AL_ListAnime_Page_PageInfo
-    media?: Array<AL_BaheartAnime>
+    media?: Array<AL_BaseAnime>
 }
 
 /**
@@ -755,7 +755,7 @@ export type AL_ListRecentAnime_Page_AiringSchedules = {
     airingAt: number
     episode: number
     timeUntilAiring: number
-    media?: AL_BaheartAnime
+    media?: AL_BaseAnime
 }
 
 /**
@@ -1204,7 +1204,7 @@ export type AL_StudioDetails_Studio = {
  * - Package: anilist
  */
 export type AL_StudioDetails_Studio_Media = {
-    nodes?: Array<AL_BaheartAnime>
+    nodes?: Array<AL_BaseAnime>
 }
 
 /**
@@ -1363,7 +1363,7 @@ export type Anime_AutoDownloaderRuleTitleComparisonType = "contains" | "likely"
  */
 export type Anime_Entry = {
     mediaId: number
-    media?: AL_BaheartAnime
+    media?: AL_BaseAnime
     listData?: Anime_EntryListData
     libraryData?: Anime_EntryLibraryData
     downloadInfo?: Anime_EntryDownloadInfo
@@ -1473,7 +1473,7 @@ export type Anime_Episode = {
      * Alerts the user that there is a discrepancy between AniList and AniDB
      */
     metadataIssue?: string
-    baheartAnime?: AL_BaheartAnime
+    baseAnime?: AL_BaseAnime
     _isNakamaEpisode: boolean
 }
 
@@ -1532,7 +1532,7 @@ export type Anime_LibraryCollection = {
  * - Package: anime
  */
 export type Anime_LibraryCollectionEntry = {
-    media?: AL_BaheartAnime
+    media?: AL_BaseAnime
     mediaId: number
     /**
      * Library data
@@ -1692,7 +1692,7 @@ export type Anime_ScheduleItem = {
  */
 export type Anime_StreamCollection = {
     continueWatchingList?: Array<Anime_Episode>
-    anime?: Array<AL_BaheartAnime>
+    anime?: Array<AL_BaseAnime>
     listData?: Record<number, Anime_EntryListData>
 }
 
@@ -1714,7 +1714,7 @@ export type Anime_UnknownGroup = {
 export type Anime_UnmatchedGroup = {
     dir: string
     localFiles?: Array<Anime_LocalFile>
-    suggestions?: Array<AL_BaheartAnime>
+    suggestions?: Array<AL_BaseAnime>
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -3911,7 +3911,7 @@ export type NativePlayer_PlaybackInfo = {
      */
     entryListData?: Anime_EntryListData
     episode?: Anime_Episode
-    media?: AL_BaheartAnime
+    media?: AL_BaseAnime
 }
 
 /**
@@ -3961,7 +3961,7 @@ export type Onlinestream_Episode = {
  */
 export type Onlinestream_EpisodeListResponse = {
     episodes?: Array<Onlinestream_Episode>
-    media?: AL_BaheartAnime
+    media?: AL_BaseAnime
 }
 
 /**

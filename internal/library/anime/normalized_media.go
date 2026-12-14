@@ -6,16 +6,16 @@ import (
 )
 
 type NormalizedMedia struct {
-	*anilist.BaheartAnime
+	*anilist.BaseAnime
 }
 
 type NormalizedMediaCache struct {
 	*result.Cache[int, *NormalizedMedia]
 }
 
-func NewNormalizedMedia(m *anilist.BaheartAnime) *NormalizedMedia {
+func NewNormalizedMedia(m *anilist.BaseAnime) *NormalizedMedia {
 	return &NormalizedMedia{
-		BaheartAnime: m,
+		BaseAnime: m,
 	}
 }
 

@@ -11,7 +11,7 @@ import (
 
 type GetAnimeEvent struct {
 	hook_resolver.Event
-	Anime *anilist.BaheartAnime `json:"anime"`
+	Anime *anilist.BaseAnime `json:"anime"`
 }
 
 type GetAnimeDetailsEvent struct {

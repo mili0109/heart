@@ -126,7 +126,7 @@ type AnimeEntryDownloadInfoRequestedEvent struct {
 	hook_resolver.Event
 	LocalFiles    []*LocalFile `json:"localFiles"`
 	AnimeMetadata *metadata.AnimeMetadata
-	Media         *anilist.BaheartAnime
+	Media         *anilist.BaseAnime
 	Progress      *int
 	Status        *anilist.MediaListStatus
 	// Empty download info object, will be used if the hook prevents the default behavior
@@ -145,7 +145,7 @@ type AnimeEntryDownloadInfoEvent struct {
 // Prevent default to skip the default behavior and return your own data.
 type AnimeEpisodeCollectionRequestedEvent struct {
 	hook_resolver.Event
-	Media    *anilist.BaheartAnime      `json:"media"`
+	Media    *anilist.BaseAnime      `json:"media"`
 	Metadata *metadata.AnimeMetadata `json:"metadata"`
 	// Empty episode collection object, will be used if the hook prevents the default behavior
 	EpisodeCollection *EpisodeCollection `json:"episodeCollection"`

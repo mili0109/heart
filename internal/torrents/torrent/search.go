@@ -38,7 +38,7 @@ type (
 		// Provider extension ID
 		Provider string
 		Type     AnimeSearchType
-		Media    *anilist.BaheartAnime
+		Media    *anilist.BaseAnime
 		// Search options
 		Query string
 		// Filter options
@@ -315,7 +315,7 @@ func (r *Repository) SearchAnime(ctx context.Context, opts AnimeSearchOptions) (
 
 type createAnimeTorrentPreviewOptions struct {
 	torrent       *hibiketorrent.AnimeTorrent
-	media         *anilist.BaheartAnime
+	media         *anilist.BaseAnime
 	animeMetadata mo.Option[*metadata.AnimeMetadata]
 	searchOpts    *AnimeSearchOptions
 }
@@ -435,7 +435,7 @@ func (r *Repository) createAnimeTorrentPreview(opts createAnimeTorrentPreviewOpt
 				FileMetadata:          nil,
 				IsInvalid:             false,
 				MetadataIssue:         "",
-				BaheartAnime:             opts.media,
+				BaseAnime:             opts.media,
 			}
 		}
 

@@ -28,7 +28,7 @@ func (h *Handler) HandleSearchTorrent(c echo.Context) error {
 		Query          string            `json:"query,omitempty"`
 		EpisodeNumber  int               `json:"episodeNumber,omitempty"`
 		Batch          bool              `json:"batch,omitempty"`
-		Media          anilist.BaheartAnime `json:"media,omitempty"`
+		Media          anilist.BaseAnime `json:"media,omitempty"`
 		AbsoluteOffset int               `json:"absoluteOffset,omitempty"`
 		Resolution     string            `json:"resolution,omitempty"`
 		BestRelease    bool              `json:"bestRelease,omitempty"`

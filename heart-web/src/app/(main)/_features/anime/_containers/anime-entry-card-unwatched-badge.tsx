@@ -1,4 +1,4 @@
-import { AL_BaheartAnime, Anime_EntryLibraryData, Anime_NakamaEntryLibraryData, Nullish } from "@/api/generated/types"
+import { AL_BaseAnime, Anime_EntryLibraryData, Anime_NakamaEntryLibraryData, Nullish } from "@/api/generated/types"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/components/ui/core/styling"
 import { anilist_getCurrentEpisodes } from "@/lib/helpers/media"
@@ -8,7 +8,7 @@ import { MdOutlinePlayCircleOutline } from "react-icons/md"
 
 type AnimeEntryCardUnwatchedBadgeProps = {
     progress: number
-    media: Nullish<AL_BaheartAnime>
+    media: Nullish<AL_BaseAnime>
     libraryData: Nullish<Anime_EntryLibraryData>
     nakamaLibraryData: Nullish<Anime_NakamaEntryLibraryData>
 }

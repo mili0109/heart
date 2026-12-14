@@ -10,10 +10,10 @@ type ListMissedSequelsRequestedEvent struct {
 	Variables                    map[string]interface{}        `json:"variables"`
 	Query                        string                        `json:"query"`
 	// Empty data object, will be used if the hook prevents the default behavior
-	List []*BaheartAnime `json:"list"`
+	List []*BaseAnime `json:"list"`
 }
 
 type ListMissedSequelsEvent struct {
 	hook_resolver.Event
-	List []*BaheartAnime `json:"list"`
+	List []*BaseAnime `json:"list"`
 }

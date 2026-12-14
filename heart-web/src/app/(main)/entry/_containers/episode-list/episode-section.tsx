@@ -6,7 +6,7 @@ import { EpisodeCard } from "@/app/(main)/_features/anime/_components/episode-ca
 import { useSeaCommandInject } from "@/app/(main)/_features/sea-command/use-inject"
 import { useServerStatus } from "@/app/(main)/_hooks/use-server-status"
 import { EpisodeListGrid, EpisodeListPaginatedGrid } from "@/app/(main)/entry/_components/episode-list-grid"
-import { uheartAnimeEntryPageView } from "@/app/(main)/entry/_containers/anime-entry-page"
+import { useAnimeEntryPageView } from "@/app/(main)/entry/_containers/anime-entry-page"
 import { EpisodeItem } from "@/app/(main)/entry/_containers/episode-list/episode-item"
 import { UndownloadedEpisodeList } from "@/app/(main)/entry/_containers/episode-list/undownloaded-episode-list"
 import { useHandleEpisodeSection } from "@/app/(main)/entry/_lib/handle-episode-section"
@@ -27,7 +27,7 @@ type EpisodeSectionProps = {
 export function EpisodeSection({ entry, details, bottomSection }: EpisodeSectionProps) {
     const ts = useThemeSettings()
     const serverStatus = useServerStatus()
-    const { currentView } = uheartAnimeEntryPageView()
+    const { currentView } = useAnimeEntryPageView()
 
     const {
         media,
@@ -144,11 +144,11 @@ export function EpisodeSection({ entry, details, bottomSection }: EpisodeSection
                                         <EpisodeCard
                                             key={episode.localFile?.path || ""}
                                             episode={episode}
-                                            image={episode.episodeMetadata?.image || episode.baheartAnime?.bannerImage || episode.baheartAnime?.coverImage?.extraLarge}
-                                            topTitle={episode.episodeTitle || episode?.baheartAnime?.title?.userPreferred}
+                                            image={episode.episodeMetadata?.image || episode.baseAnime?.bannerImage || episode.baseAnime?.coverImage?.extraLarge}
+                                            topTitle={episode.episodeTitle || episode?.baseAnime?.title?.userPreferred}
                                             title={episode.displayTitle}
                                             isInvalid={episode.isInvalid}
-                                            progressTotal={episode.baheartAnime?.episodes}
+                                            progressTotal={episode.baseAnime?.episodes}
                                             progressNumber={episode.progressNumber}
                                             episodeNumber={episode.episodeNumber}
                                             length={episode.episodeMetadata?.length}
@@ -161,8 +161,8 @@ export function EpisodeSection({ entry, details, bottomSection }: EpisodeSection
                                             })}
                                             anime={{
                                                 id: entry.mediaId,
-                                                image: episode.baheartAnime?.coverImage?.medium,
-                                                title: episode?.baheartAnime?.title?.userPreferred,
+                                                image: episode.baseAnime?.coverImage?.medium,
+                                                title: episode?.baseAnime?.title?.userPreferred,
                                             }}
                                         />
                                     </CarouselItem>

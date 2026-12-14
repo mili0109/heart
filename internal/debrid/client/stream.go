@@ -375,7 +375,7 @@ func (s *StreamManager) startStream(ctx context.Context, opts *StartStreamOption
 		event := &DebridSendStreamToMediaPlayerEvent{
 			WindowTitle:  windowTitle,
 			StreamURL:    streamUrl,
-			Media:        media.ToBaheartAnime(),
+			Media:        media.ToBaseAnime(),
 			AniDbEpisode: aniDbEpisode,
 			PlaybackType: string(opts.PlaybackType),
 		}

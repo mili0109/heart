@@ -41,12 +41,12 @@ func (ac *AnimeCollection) GetListEntryFromAnimeId(id int) (*AnimeListEntry, boo
 	return entry, true
 }
 
-func (ac *AnimeCollection) GetAllAnime() []*BaheartAnime {
+func (ac *AnimeCollection) GetAllAnime() []*BaseAnime {
 	if ac == nil {
-		return make([]*BaheartAnime, 0)
+		return make([]*BaseAnime, 0)
 	}
 
-	var ret []*BaheartAnime
+	var ret []*BaseAnime
 	addedId := make(map[int]bool)
 	for _, l := range ac.MediaListCollection.Lists {
 		if l.Entries == nil || len(l.Entries) == 0 {
@@ -62,7 +62,7 @@ func (ac *AnimeCollection) GetAllAnime() []*BaheartAnime {
 	return ret
 }
 
-func (ac *AnimeCollection) FindAnime(mediaId int) (*BaheartAnime, bool) {
+func (ac *AnimeCollection) FindAnime(mediaId int) (*BaseAnime, bool) {
 	if ac == nil {
 		return nil, false
 	}

@@ -1,4 +1,5 @@
 "use client"
+import { LanguageSelector } from "@/lib/i18n/language-selector"
 import { useUpdateTheme } from "@/api/hooks/theme.hooks"
 import { useCustomCSS } from "@/components/shared/custom-css-provider"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion/accordion"
@@ -272,6 +273,7 @@ export function UISettings() {
             {(f) => (
                 <>
                     <SettingsIsDirty className="-top-14" />
+                    <LanguageSelector />
                     <ObserveColorSettings />
 
                     <Tabs
@@ -319,12 +321,12 @@ export function UISettings() {
                                             <Field.ColorPicker
                                                 name="backgroundColor"
                                                 label="Background color"
-                                                help="Default: #070707"
+                                                help="Default: #0d0b10"
                                             />
                                             <Field.ColorPicker
                                                 name="accentColor"
                                                 label="Accent color"
-                                                help="Default: #6152df"
+                                                help="Default: #e0527a"
                                             />
                                         </div>
                                     </>

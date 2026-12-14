@@ -48,7 +48,7 @@ searchLoop:
 		data, err = r.torrentRepository.SearchAnime(context.Background(), itorrent.AnimeSearchOptions{
 			Provider:      currentProvider,
 			Type:          itorrent.AnimeSearchTypeSmart,
-			Media:         media.ToBaheartAnime(),
+			Media:         media.ToBaseAnime(),
 			Query:         "",
 			Batch:         searchBatch,
 			EpisodeNumber: episodeNumber,

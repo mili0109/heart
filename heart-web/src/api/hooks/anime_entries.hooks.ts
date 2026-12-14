@@ -9,7 +9,7 @@ import {
     UpdateAnimeEntryRepeat_Variables,
 } from "@/api/generated/endpoint.types"
 import { API_ENDPOINTS } from "@/api/generated/endpoints"
-import { AL_BaheartAnime, Anime_Entry, Anime_LocalFile, Anime_MissingEpisodes, Nullish } from "@/api/generated/types"
+import { AL_BaseAnime, Anime_Entry, Anime_LocalFile, Anime_MissingEpisodes, Nullish } from "@/api/generated/types"
 import { useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 
@@ -22,7 +22,7 @@ export function useGetAnimeEntry(id: Nullish<string | number>) {
     })
 }
 
-export function uheartAnimeEntryBulkAction(id?: Nullish<number>, onSuccess?: () => void) {
+export function useAnimeEntryBulkAction(id?: Nullish<number>, onSuccess?: () => void) {
     const queryClient = useQueryClient()
 
     return useServerMutation<Array<Anime_LocalFile>, AnimeEntryBulkAction_Variables>({
@@ -49,7 +49,7 @@ export function useOpenAnimeEntryInExplorer() {
 }
 
 export function useFetchAnimeEntrySuggestions() {
-    return useServerMutation<Array<AL_BaheartAnime>, FetchAnimeEntrySuggestions_Variables>({
+    return useServerMutation<Array<AL_BaseAnime>, FetchAnimeEntrySuggestions_Variables>({
         endpoint: API_ENDPOINTS.ANIME_ENTRIES.FetchAnimeEntrySuggestions.endpoint,
         method: API_ENDPOINTS.ANIME_ENTRIES.FetchAnimeEntrySuggestions.methods[0],
         mutationKey: [API_ENDPOINTS.ANIME_ENTRIES.FetchAnimeEntrySuggestions.key],
@@ -59,7 +59,7 @@ export function useFetchAnimeEntrySuggestions() {
     })
 }
 
-export function uheartAnimeEntryManualMatch() {
+export function useAnimeEntryManualMatch() {
     const queryClient = useQueryClient()
 
     return useServerMutation<Array<Anime_LocalFile>, AnimeEntryManualMatch_Variables>({

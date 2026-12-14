@@ -183,7 +183,7 @@ func (a *App) initModulesOnce() {
 
 	a.TorrentstreamRepository = torrentstream.NewRepository(&torrentstream.NewRepositoryOptions{
 		Logger:              a.Logger,
-		BaheartAnimeCache:      anilist.NewBaheartAnimeCache(),
+		BaseAnimeCache:      anilist.NewBaseAnimeCache(),
 		CompleteAnimeCache:  anilist.NewCompleteAnimeCache(),
 		MetadataProvider:    a.MetadataProvider,
 		TorrentRepository:   a.TorrentRepository,

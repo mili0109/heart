@@ -8,7 +8,7 @@ import React from "react"
  * @description
  * - Fetches the Anilist collection
  */
-export function uheartAnimeCollectionLoader() {
+export function useAnimeCollectionLoader() {
     const setAnilistUserMedia = useSetAtom(__anilist_userAnimeMediaAtom)
 
     const setAnilistUserMediaListData = useSetAtom(__anilist_userAnimeListDataAtom)

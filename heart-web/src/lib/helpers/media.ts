@@ -1,6 +1,6 @@
-import { AL_AnimeListEntry, AL_BaheartAnime, AL_MangaListEntry, Nullish } from "@/api/generated/types"
+import { AL_AnimeListEntry, AL_BaseAnime, AL_MangaListEntry, Nullish } from "@/api/generated/types"
 
-export function anilist_getTotalEpisodes(anime: Nullish<AL_BaheartAnime>) {
+export function anilist_getTotalEpisodes(anime: Nullish<AL_BaseAnime>) {
     if (!anime) return -1
     let maxEp = anime?.episodes ?? -1
     if (maxEp === -1) {
@@ -14,7 +14,7 @@ export function anilist_getTotalEpisodes(anime: Nullish<AL_BaheartAnime>) {
     return maxEp
 }
 
-export function anilist_getCurrentEpisodes(anime: Nullish<AL_BaheartAnime>) {
+export function anilist_getCurrentEpisodes(anime: Nullish<AL_BaseAnime>) {
     if (!anime) return -1
     let maxEp = -1
     if (anime.nextAiringEpisode && anime.nextAiringEpisode.episode) {
@@ -41,19 +41,19 @@ export function anilist_getListDataFromEntry(entry: Nullish<AL_AnimeListEntry | 
 }
 
 
-export function anilist_animeIsMovie(anime: Nullish<AL_BaheartAnime>) {
+export function anilist_animeIsMovie(anime: Nullish<AL_BaseAnime>) {
     if (!anime) return false
     return anime?.format === "MOVIE"
 
 }
 
-export function anilist_animeIsSingleEpisode(anime: Nullish<AL_BaheartAnime>) {
+export function anilist_animeIsSingleEpisode(anime: Nullish<AL_BaseAnime>) {
     if (!anime) return false
     return anime?.format === "MOVIE" || anime?.episodes === 1
 }
 
 
-export function anilist_getUnwatchedCount(anime: Nullish<AL_BaheartAnime>, progress: Nullish<number>) {
+export function anilist_getUnwatchedCount(anime: Nullish<AL_BaseAnime>, progress: Nullish<number>) {
     if (!anime) return false
     const maxEp = anilist_getCurrentEpisodes(anime)
     return maxEp - (progress ?? 0)

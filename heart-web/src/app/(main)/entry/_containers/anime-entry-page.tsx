@@ -22,7 +22,7 @@ import { useUnmount } from "react-use"
 
 export const __anime_entryPageViewAtom = atom<"library" | "torrentstream" | "debridstream" | "onlinestream">("library")
 
-export function uheartAnimeEntryPageView() {
+export function useAnimeEntryPageView() {
     const [currentView, setView] = useAtom(__anime_entryPageViewAtom)
 
     const isLibraryView = currentView === "library"
@@ -65,7 +65,7 @@ export function AnimeEntryPage() {
     const { data: animeDetails, isLoading: animeDetailsLoading } = useGetAnilistAnimeDetails(mediaId)
     const ts = useThemeSettings()
 
-    const { currentView, isLibraryView, setView } = uheartAnimeEntryPageView()
+    const { currentView, isLibraryView, setView } = useAnimeEntryPageView()
 
     React.useEffect(() => {
         try {

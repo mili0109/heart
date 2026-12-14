@@ -1,4 +1,4 @@
-import { AL_BaheartAnime, Anime_LibraryCollectionEntry, Anime_LocalFile } from "@/api/generated/types"
+import { AL_BaseAnime, Anime_LibraryCollectionEntry, Anime_LocalFile } from "@/api/generated/types"
 import { useGetLocalFiles } from "@/api/hooks/localfiles.hooks"
 import { useGetPlaylistEpisodes } from "@/api/hooks/playlist.hooks"
 import { animeLibraryCollectionAtom } from "@/app/(main)/_atoms/anime-library-collection.atoms"
@@ -205,7 +205,7 @@ function PlaylistMediaEntry(props: PlaylistMediaEntryProps) {
 function SortableItem({ localFile, id, media, setPaths }: {
     id: string,
     localFile: Anime_LocalFile | undefined,
-    media: AL_BaheartAnime | undefined,
+    media: AL_BaseAnime | undefined,
     setPaths: any
 }) {
     const {

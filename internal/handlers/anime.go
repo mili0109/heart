@@ -32,7 +32,7 @@ func (h *Handler) HandleGetAnimeEpisodeCollection(c echo.Context) error {
 
 	ec, err := anime.NewEpisodeCollection(anime.NewEpisodeCollectionOptions{
 		AnimeMetadata:    animeMetadata,
-		Media:            completeAnime.ToBaheartAnime(),
+		Media:            completeAnime.ToBaseAnime(),
 		MetadataProvider: h.App.MetadataProvider,
 		Logger:           h.App.Logger,
 	})

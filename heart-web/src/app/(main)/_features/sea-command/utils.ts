@@ -1,4 +1,4 @@
-import { AL_BaheartAnime_Title, AL_BaseManga_Title } from "@/api/generated/types"
+import { AL_BaseAnime_Title, AL_BaseManga_Title } from "@/api/generated/types"
 import { Nullish } from "@/types/common"
 
 export function useSeaCommand_ParseCommand(input: string) {
@@ -15,7 +15,7 @@ export function useSeaCommand_ParseCommand(input: string) {
 
 export type SeaCommand_ParsedCommandProps = ReturnType<typeof useSeaCommand_ParseCommand>
 
-export function seaCommand_compareMediaTitles(titles: Nullish<AL_BaheartAnime_Title | AL_BaseManga_Title>, query: string) {
+export function seaCommand_compareMediaTitles(titles: Nullish<AL_BaseAnime_Title | AL_BaseManga_Title>, query: string) {
     if (!titles) return false
     return (!!titles.english && cleanMediaTitle(titles.english).includes(cleanMediaTitle(query)))
         || (!!titles.romaji && cleanMediaTitle(titles.romaji).includes(cleanMediaTitle(query)))

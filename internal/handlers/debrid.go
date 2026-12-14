@@ -67,7 +67,7 @@ func (h *Handler) HandleDebridAddTorrents(c echo.Context) error {
 
 	type body struct {
 		Torrents    []hibiketorrent.AnimeTorrent `json:"torrents"`
-		Media       *anilist.BaheartAnime           `json:"media"`
+		Media       *anilist.BaseAnime           `json:"media"`
 		Destination string                       `json:"destination"`
 	}
 
@@ -282,7 +282,7 @@ func (h *Handler) HandleDebridGetTorrentFilePreviews(c echo.Context) error {
 	type body struct {
 		Torrent       *hibiketorrent.AnimeTorrent `json:"torrent"`
 		EpisodeNumber int                         `json:"episodeNumber"`
-		Media         *anilist.BaheartAnime          `json:"media"`
+		Media         *anilist.BaseAnime          `json:"media"`
 	}
 
 	var b body

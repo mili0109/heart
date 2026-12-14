@@ -1,5 +1,5 @@
 "use client"
-import { AL_BaheartAnime, AL_BaseManga, Anime_Entry, Manga_Entry } from "@/api/generated/types"
+import { AL_BaseAnime, AL_BaseManga, Anime_Entry, Manga_Entry } from "@/api/generated/types"
 import { MediaEntryAudienceScore } from "@/app/(main)/_features/media/_components/media-entry-metadata-components"
 import {
     MediaPageHeader,
@@ -35,7 +35,7 @@ export function OfflineMetaSection<T extends "anime" | "manga">(props: OfflineMe
                     romajiTitle={entry.media?.title?.romaji}
                     startDate={entry.media?.startDate}
                     season={entry.media?.season}
-                    progressTotal={type === "anime" ? (entry.media as AL_BaheartAnime)?.episodes : (entry.media as AL_BaseManga)?.chapters}
+                    progressTotal={type === "anime" ? (entry.media as AL_BaseAnime)?.episodes : (entry.media as AL_BaseManga)?.chapters}
                     status={entry.media?.status}
                     description={entry.media?.description}
                     listData={entry.listData}

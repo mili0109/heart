@@ -1,4 +1,4 @@
-import { AL_BaheartAnime } from "@/api/generated/types"
+import { AL_BaseAnime } from "@/api/generated/types"
 import { useServerStatus } from "@/app/(main)/_hooks/use-server-status"
 import { imageShimmer } from "@/components/shared/image-helpers"
 import { Badge } from "@/components/ui/badge"
@@ -11,7 +11,7 @@ import React from "react"
 import { AiFillPlayCircle, AiFillWarning } from "react-icons/ai"
 
 type EpisodeGridItemProps = {
-    media: AL_BaheartAnime,
+    media: AL_BaseAnime,
     children?: React.ReactNode
     action?: React.ReactNode
     image?: string | null

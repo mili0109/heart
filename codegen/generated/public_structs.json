@@ -66,8 +66,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "BaheartAnime",
-    "formattedName": "AL_BaheartAnime",
+    "name": "BaseAnime",
+    "formattedName": "AL_BaseAnime",
     "package": "anilist",
     "fields": [
       {
@@ -234,10 +234,10 @@
       {
         "name": "Trailer",
         "jsonName": "trailer",
-        "goType": "BaheartAnime_Trailer",
-        "typescriptType": "AL_BaheartAnime_Trailer",
-        "usedTypescriptType": "AL_BaheartAnime_Trailer",
-        "usedStructName": "anilist.BaheartAnime_Trailer",
+        "goType": "BaseAnime_Trailer",
+        "typescriptType": "AL_BaseAnime_Trailer",
+        "usedTypescriptType": "AL_BaseAnime_Trailer",
+        "usedStructName": "anilist.BaseAnime_Trailer",
         "required": false,
         "public": true,
         "comments": []
@@ -245,10 +245,10 @@
       {
         "name": "Title",
         "jsonName": "title",
-        "goType": "BaheartAnime_Title",
-        "typescriptType": "AL_BaheartAnime_Title",
-        "usedTypescriptType": "AL_BaheartAnime_Title",
-        "usedStructName": "anilist.BaheartAnime_Title",
+        "goType": "BaseAnime_Title",
+        "typescriptType": "AL_BaseAnime_Title",
+        "usedTypescriptType": "AL_BaseAnime_Title",
+        "usedStructName": "anilist.BaseAnime_Title",
         "required": false,
         "public": true,
         "comments": []
@@ -256,10 +256,10 @@
       {
         "name": "CoverImage",
         "jsonName": "coverImage",
-        "goType": "BaheartAnime_CoverImage",
-        "typescriptType": "AL_BaheartAnime_CoverImage",
-        "usedTypescriptType": "AL_BaheartAnime_CoverImage",
-        "usedStructName": "anilist.BaheartAnime_CoverImage",
+        "goType": "BaseAnime_CoverImage",
+        "typescriptType": "AL_BaseAnime_CoverImage",
+        "usedTypescriptType": "AL_BaseAnime_CoverImage",
+        "usedStructName": "anilist.BaseAnime_CoverImage",
         "required": false,
         "public": true,
         "comments": []
@@ -267,10 +267,10 @@
       {
         "name": "StartDate",
         "jsonName": "startDate",
-        "goType": "BaheartAnime_StartDate",
-        "typescriptType": "AL_BaheartAnime_StartDate",
-        "usedTypescriptType": "AL_BaheartAnime_StartDate",
-        "usedStructName": "anilist.BaheartAnime_StartDate",
+        "goType": "BaseAnime_StartDate",
+        "typescriptType": "AL_BaseAnime_StartDate",
+        "usedTypescriptType": "AL_BaseAnime_StartDate",
+        "usedStructName": "anilist.BaseAnime_StartDate",
         "required": false,
         "public": true,
         "comments": []
@@ -278,10 +278,10 @@
       {
         "name": "EndDate",
         "jsonName": "endDate",
-        "goType": "BaheartAnime_EndDate",
-        "typescriptType": "AL_BaheartAnime_EndDate",
-        "usedTypescriptType": "AL_BaheartAnime_EndDate",
-        "usedStructName": "anilist.BaheartAnime_EndDate",
+        "goType": "BaseAnime_EndDate",
+        "typescriptType": "AL_BaseAnime_EndDate",
+        "usedTypescriptType": "AL_BaseAnime_EndDate",
+        "usedStructName": "anilist.BaseAnime_EndDate",
         "required": false,
         "public": true,
         "comments": []
@@ -289,10 +289,10 @@
       {
         "name": "NextAiringEpisode",
         "jsonName": "nextAiringEpisode",
-        "goType": "BaheartAnime_NextAiringEpisode",
-        "typescriptType": "AL_BaheartAnime_NextAiringEpisode",
-        "usedTypescriptType": "AL_BaheartAnime_NextAiringEpisode",
-        "usedStructName": "anilist.BaheartAnime_NextAiringEpisode",
+        "goType": "BaseAnime_NextAiringEpisode",
+        "typescriptType": "AL_BaseAnime_NextAiringEpisode",
+        "usedTypescriptType": "AL_BaseAnime_NextAiringEpisode",
+        "usedStructName": "anilist.BaseAnime_NextAiringEpisode",
         "required": false,
         "public": true,
         "comments": []
@@ -1358,8 +1358,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "BaheartAnime_Trailer",
-    "formattedName": "AL_BaheartAnime_Trailer",
+    "name": "BaseAnime_Trailer",
+    "formattedName": "AL_BaseAnime_Trailer",
     "package": "anilist",
     "fields": [
       {
@@ -1395,8 +1395,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "BaheartAnime_Title",
-    "formattedName": "AL_BaheartAnime_Title",
+    "name": "BaseAnime_Title",
+    "formattedName": "AL_BaseAnime_Title",
     "package": "anilist",
     "fields": [
       {
@@ -1441,8 +1441,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "BaheartAnime_CoverImage",
-    "formattedName": "AL_BaheartAnime_CoverImage",
+    "name": "BaseAnime_CoverImage",
+    "formattedName": "AL_BaseAnime_CoverImage",
     "package": "anilist",
     "fields": [
       {
@@ -1487,8 +1487,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "BaheartAnime_StartDate",
-    "formattedName": "AL_BaheartAnime_StartDate",
+    "name": "BaseAnime_StartDate",
+    "formattedName": "AL_BaseAnime_StartDate",
     "package": "anilist",
     "fields": [
       {
@@ -1524,8 +1524,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "BaheartAnime_EndDate",
-    "formattedName": "AL_BaheartAnime_EndDate",
+    "name": "BaseAnime_EndDate",
+    "formattedName": "AL_BaseAnime_EndDate",
     "package": "anilist",
     "fields": [
       {
@@ -1561,8 +1561,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "BaheartAnime_NextAiringEpisode",
-    "formattedName": "AL_BaheartAnime_NextAiringEpisode",
+    "name": "BaseAnime_NextAiringEpisode",
+    "formattedName": "AL_BaseAnime_NextAiringEpisode",
     "package": "anilist",
     "fields": [
       {
@@ -1838,8 +1838,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer",
-    "formattedName": "AL_CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer",
+    "name": "CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer",
+    "formattedName": "AL_CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer",
     "package": "anilist",
     "fields": [
       {
@@ -1875,8 +1875,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "CompleteAnime_Relations_Edges_Node_BaheartAnime_Title",
-    "formattedName": "AL_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title",
+    "name": "CompleteAnime_Relations_Edges_Node_BaseAnime_Title",
+    "formattedName": "AL_CompleteAnime_Relations_Edges_Node_BaseAnime_Title",
     "package": "anilist",
     "fields": [
       {
@@ -1921,8 +1921,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage",
-    "formattedName": "AL_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage",
+    "name": "CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage",
+    "formattedName": "AL_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage",
     "package": "anilist",
     "fields": [
       {
@@ -1967,8 +1967,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate",
-    "formattedName": "AL_CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate",
+    "name": "CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate",
+    "formattedName": "AL_CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate",
     "package": "anilist",
     "fields": [
       {
@@ -2004,8 +2004,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate",
-    "formattedName": "AL_CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate",
+    "name": "CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate",
+    "formattedName": "AL_CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate",
     "package": "anilist",
     "fields": [
       {
@@ -2041,8 +2041,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode",
-    "formattedName": "AL_CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode",
+    "name": "CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode",
+    "formattedName": "AL_CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode",
     "package": "anilist",
     "fields": [
       {
@@ -2096,10 +2096,10 @@
       {
         "name": "Node",
         "jsonName": "node",
-        "goType": "BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -2617,8 +2617,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_Trailer",
-    "formattedName": "AL_AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_Trailer",
+    "name": "AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_Trailer",
+    "formattedName": "AL_AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_Trailer",
     "package": "anilist",
     "fields": [
       {
@@ -2654,8 +2654,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_Title",
-    "formattedName": "AL_AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_Title",
+    "name": "AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_Title",
+    "formattedName": "AL_AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_Title",
     "package": "anilist",
     "fields": [
       {
@@ -2700,8 +2700,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_CoverImage",
-    "formattedName": "AL_AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_CoverImage",
+    "name": "AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_CoverImage",
+    "formattedName": "AL_AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_CoverImage",
     "package": "anilist",
     "fields": [
       {
@@ -2746,8 +2746,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_StartDate",
-    "formattedName": "AL_AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_StartDate",
+    "name": "AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_StartDate",
+    "formattedName": "AL_AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_StartDate",
     "package": "anilist",
     "fields": [
       {
@@ -2783,8 +2783,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_EndDate",
-    "formattedName": "AL_AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_EndDate",
+    "name": "AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_EndDate",
+    "formattedName": "AL_AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_EndDate",
     "package": "anilist",
     "fields": [
       {
@@ -2820,8 +2820,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_NextAiringEpisode",
-    "formattedName": "AL_AnimeCollection_MediaListCollection_Lists_Entries_Media_BaheartAnime_NextAiringEpisode",
+    "name": "AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_NextAiringEpisode",
+    "formattedName": "AL_AnimeCollection_MediaListCollection_Lists_Entries_Media_BaseAnime_NextAiringEpisode",
     "package": "anilist",
     "fields": [
       {
@@ -2951,10 +2951,10 @@
       {
         "name": "Media",
         "jsonName": "media",
-        "goType": "BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -3350,8 +3350,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer",
-    "formattedName": "AL_AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer",
+    "name": "AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer",
+    "formattedName": "AL_AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer",
     "package": "anilist",
     "fields": [
       {
@@ -3387,8 +3387,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title",
-    "formattedName": "AL_AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title",
+    "name": "AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title",
+    "formattedName": "AL_AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title",
     "package": "anilist",
     "fields": [
       {
@@ -3433,8 +3433,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage",
-    "formattedName": "AL_AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage",
+    "name": "AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage",
+    "formattedName": "AL_AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage",
     "package": "anilist",
     "fields": [
       {
@@ -3479,8 +3479,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate",
-    "formattedName": "AL_AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate",
+    "name": "AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate",
+    "formattedName": "AL_AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate",
     "package": "anilist",
     "fields": [
       {
@@ -3516,8 +3516,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate",
-    "formattedName": "AL_AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate",
+    "name": "AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate",
+    "formattedName": "AL_AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate",
     "package": "anilist",
     "fields": [
       {
@@ -3553,8 +3553,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode",
-    "formattedName": "AL_AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode",
+    "name": "AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode",
+    "formattedName": "AL_AnimeCollectionWithRelations_MediaListCollection_Lists_Entries_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode",
     "package": "anilist",
     "fields": [
       {
@@ -3608,10 +3608,10 @@
       {
         "name": "Node",
         "jsonName": "node",
-        "goType": "BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -3822,8 +3822,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "BaheartAnimeByMalId_Media_BaheartAnime_Trailer",
-    "formattedName": "AL_BaheartAnimeByMalId_Media_BaheartAnime_Trailer",
+    "name": "BaseAnimeByMalId_Media_BaseAnime_Trailer",
+    "formattedName": "AL_BaseAnimeByMalId_Media_BaseAnime_Trailer",
     "package": "anilist",
     "fields": [
       {
@@ -3859,8 +3859,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "BaheartAnimeByMalId_Media_BaheartAnime_Title",
-    "formattedName": "AL_BaheartAnimeByMalId_Media_BaheartAnime_Title",
+    "name": "BaseAnimeByMalId_Media_BaseAnime_Title",
+    "formattedName": "AL_BaseAnimeByMalId_Media_BaseAnime_Title",
     "package": "anilist",
     "fields": [
       {
@@ -3905,8 +3905,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "BaheartAnimeByMalId_Media_BaheartAnime_CoverImage",
-    "formattedName": "AL_BaheartAnimeByMalId_Media_BaheartAnime_CoverImage",
+    "name": "BaseAnimeByMalId_Media_BaseAnime_CoverImage",
+    "formattedName": "AL_BaseAnimeByMalId_Media_BaseAnime_CoverImage",
     "package": "anilist",
     "fields": [
       {
@@ -3951,8 +3951,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "BaheartAnimeByMalId_Media_BaheartAnime_StartDate",
-    "formattedName": "AL_BaheartAnimeByMalId_Media_BaheartAnime_StartDate",
+    "name": "BaseAnimeByMalId_Media_BaseAnime_StartDate",
+    "formattedName": "AL_BaseAnimeByMalId_Media_BaseAnime_StartDate",
     "package": "anilist",
     "fields": [
       {
@@ -3988,8 +3988,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "BaheartAnimeByMalId_Media_BaheartAnime_EndDate",
-    "formattedName": "AL_BaheartAnimeByMalId_Media_BaheartAnime_EndDate",
+    "name": "BaseAnimeByMalId_Media_BaseAnime_EndDate",
+    "formattedName": "AL_BaseAnimeByMalId_Media_BaseAnime_EndDate",
     "package": "anilist",
     "fields": [
       {
@@ -4025,8 +4025,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "BaheartAnimeByMalId_Media_BaheartAnime_NextAiringEpisode",
-    "formattedName": "AL_BaheartAnimeByMalId_Media_BaheartAnime_NextAiringEpisode",
+    "name": "BaseAnimeByMalId_Media_BaseAnime_NextAiringEpisode",
+    "formattedName": "AL_BaseAnimeByMalId_Media_BaseAnime_NextAiringEpisode",
     "package": "anilist",
     "fields": [
       {
@@ -4062,8 +4062,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "BaheartAnimeById_Media_BaheartAnime_Trailer",
-    "formattedName": "AL_BaheartAnimeById_Media_BaheartAnime_Trailer",
+    "name": "BaseAnimeById_Media_BaseAnime_Trailer",
+    "formattedName": "AL_BaseAnimeById_Media_BaseAnime_Trailer",
     "package": "anilist",
     "fields": [
       {
@@ -4099,8 +4099,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "BaheartAnimeById_Media_BaheartAnime_Title",
-    "formattedName": "AL_BaheartAnimeById_Media_BaheartAnime_Title",
+    "name": "BaseAnimeById_Media_BaseAnime_Title",
+    "formattedName": "AL_BaseAnimeById_Media_BaseAnime_Title",
     "package": "anilist",
     "fields": [
       {
@@ -4145,8 +4145,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "BaheartAnimeById_Media_BaheartAnime_CoverImage",
-    "formattedName": "AL_BaheartAnimeById_Media_BaheartAnime_CoverImage",
+    "name": "BaseAnimeById_Media_BaseAnime_CoverImage",
+    "formattedName": "AL_BaseAnimeById_Media_BaseAnime_CoverImage",
     "package": "anilist",
     "fields": [
       {
@@ -4191,8 +4191,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "BaheartAnimeById_Media_BaheartAnime_StartDate",
-    "formattedName": "AL_BaheartAnimeById_Media_BaheartAnime_StartDate",
+    "name": "BaseAnimeById_Media_BaseAnime_StartDate",
+    "formattedName": "AL_BaseAnimeById_Media_BaseAnime_StartDate",
     "package": "anilist",
     "fields": [
       {
@@ -4228,8 +4228,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "BaheartAnimeById_Media_BaheartAnime_EndDate",
-    "formattedName": "AL_BaheartAnimeById_Media_BaheartAnime_EndDate",
+    "name": "BaseAnimeById_Media_BaseAnime_EndDate",
+    "formattedName": "AL_BaseAnimeById_Media_BaseAnime_EndDate",
     "package": "anilist",
     "fields": [
       {
@@ -4265,8 +4265,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "BaheartAnimeById_Media_BaheartAnime_NextAiringEpisode",
-    "formattedName": "AL_BaheartAnimeById_Media_BaheartAnime_NextAiringEpisode",
+    "name": "BaseAnimeById_Media_BaseAnime_NextAiringEpisode",
+    "formattedName": "AL_BaseAnimeById_Media_BaseAnime_NextAiringEpisode",
     "package": "anilist",
     "fields": [
       {
@@ -4302,8 +4302,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "SearchBaheartAnimeByIds_Page_PageInfo",
-    "formattedName": "AL_SearchBaheartAnimeByIds_Page_PageInfo",
+    "name": "SearchBaseAnimeByIds_Page_PageInfo",
+    "formattedName": "AL_SearchBaseAnimeByIds_Page_PageInfo",
     "package": "anilist",
     "fields": [
       {
@@ -4321,8 +4321,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "SearchBaheartAnimeByIds_Page_Media_BaheartAnime_Trailer",
-    "formattedName": "AL_SearchBaheartAnimeByIds_Page_Media_BaheartAnime_Trailer",
+    "name": "SearchBaseAnimeByIds_Page_Media_BaseAnime_Trailer",
+    "formattedName": "AL_SearchBaseAnimeByIds_Page_Media_BaseAnime_Trailer",
     "package": "anilist",
     "fields": [
       {
@@ -4358,8 +4358,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "SearchBaheartAnimeByIds_Page_Media_BaheartAnime_Title",
-    "formattedName": "AL_SearchBaheartAnimeByIds_Page_Media_BaheartAnime_Title",
+    "name": "SearchBaseAnimeByIds_Page_Media_BaseAnime_Title",
+    "formattedName": "AL_SearchBaseAnimeByIds_Page_Media_BaseAnime_Title",
     "package": "anilist",
     "fields": [
       {
@@ -4404,8 +4404,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "SearchBaheartAnimeByIds_Page_Media_BaheartAnime_CoverImage",
-    "formattedName": "AL_SearchBaheartAnimeByIds_Page_Media_BaheartAnime_CoverImage",
+    "name": "SearchBaseAnimeByIds_Page_Media_BaseAnime_CoverImage",
+    "formattedName": "AL_SearchBaseAnimeByIds_Page_Media_BaseAnime_CoverImage",
     "package": "anilist",
     "fields": [
       {
@@ -4450,8 +4450,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "SearchBaheartAnimeByIds_Page_Media_BaheartAnime_StartDate",
-    "formattedName": "AL_SearchBaheartAnimeByIds_Page_Media_BaheartAnime_StartDate",
+    "name": "SearchBaseAnimeByIds_Page_Media_BaseAnime_StartDate",
+    "formattedName": "AL_SearchBaseAnimeByIds_Page_Media_BaseAnime_StartDate",
     "package": "anilist",
     "fields": [
       {
@@ -4487,8 +4487,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "SearchBaheartAnimeByIds_Page_Media_BaheartAnime_EndDate",
-    "formattedName": "AL_SearchBaheartAnimeByIds_Page_Media_BaheartAnime_EndDate",
+    "name": "SearchBaseAnimeByIds_Page_Media_BaseAnime_EndDate",
+    "formattedName": "AL_SearchBaseAnimeByIds_Page_Media_BaseAnime_EndDate",
     "package": "anilist",
     "fields": [
       {
@@ -4524,8 +4524,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "SearchBaheartAnimeByIds_Page_Media_BaheartAnime_NextAiringEpisode",
-    "formattedName": "AL_SearchBaheartAnimeByIds_Page_Media_BaheartAnime_NextAiringEpisode",
+    "name": "SearchBaseAnimeByIds_Page_Media_BaseAnime_NextAiringEpisode",
+    "formattedName": "AL_SearchBaseAnimeByIds_Page_Media_BaseAnime_NextAiringEpisode",
     "package": "anilist",
     "fields": [
       {
@@ -4561,17 +4561,17 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "SearchBaheartAnimeByIds_Page",
-    "formattedName": "AL_SearchBaheartAnimeByIds_Page",
+    "name": "SearchBaseAnimeByIds_Page",
+    "formattedName": "AL_SearchBaseAnimeByIds_Page",
     "package": "anilist",
     "fields": [
       {
         "name": "PageInfo",
         "jsonName": "pageInfo",
-        "goType": "SearchBaheartAnimeByIds_Page_PageInfo",
-        "typescriptType": "AL_SearchBaheartAnimeByIds_Page_PageInfo",
-        "usedTypescriptType": "AL_SearchBaheartAnimeByIds_Page_PageInfo",
-        "usedStructName": "anilist.SearchBaheartAnimeByIds_Page_PageInfo",
+        "goType": "SearchBaseAnimeByIds_Page_PageInfo",
+        "typescriptType": "AL_SearchBaseAnimeByIds_Page_PageInfo",
+        "usedTypescriptType": "AL_SearchBaseAnimeByIds_Page_PageInfo",
+        "usedStructName": "anilist.SearchBaseAnimeByIds_Page_PageInfo",
         "required": false,
         "public": true,
         "comments": []
@@ -4579,10 +4579,10 @@
       {
         "name": "Media",
         "jsonName": "media",
-        "goType": "[]BaheartAnime",
-        "typescriptType": "Array\u003cAL_BaheartAnime\u003e",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "[]BaseAnime",
+        "typescriptType": "Array\u003cAL_BaseAnime\u003e",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -4833,8 +4833,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer",
-    "formattedName": "AL_CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Trailer",
+    "name": "CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer",
+    "formattedName": "AL_CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Trailer",
     "package": "anilist",
     "fields": [
       {
@@ -4870,8 +4870,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title",
-    "formattedName": "AL_CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_Title",
+    "name": "CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title",
+    "formattedName": "AL_CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_Title",
     "package": "anilist",
     "fields": [
       {
@@ -4916,8 +4916,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage",
-    "formattedName": "AL_CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_CoverImage",
+    "name": "CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage",
+    "formattedName": "AL_CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_CoverImage",
     "package": "anilist",
     "fields": [
       {
@@ -4962,8 +4962,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate",
-    "formattedName": "AL_CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_StartDate",
+    "name": "CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate",
+    "formattedName": "AL_CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_StartDate",
     "package": "anilist",
     "fields": [
       {
@@ -4999,8 +4999,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate",
-    "formattedName": "AL_CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_EndDate",
+    "name": "CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate",
+    "formattedName": "AL_CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_EndDate",
     "package": "anilist",
     "fields": [
       {
@@ -5036,8 +5036,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode",
-    "formattedName": "AL_CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaheartAnime_NextAiringEpisode",
+    "name": "CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode",
+    "formattedName": "AL_CompleteAnimeById_Media_CompleteAnime_Relations_Edges_Node_BaseAnime_NextAiringEpisode",
     "package": "anilist",
     "fields": [
       {
@@ -5091,10 +5091,10 @@
       {
         "name": "Node",
         "jsonName": "node",
-        "goType": "BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -6028,8 +6028,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_Trailer",
-    "formattedName": "AL_AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_Trailer",
+    "name": "AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_Trailer",
+    "formattedName": "AL_AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_Trailer",
     "package": "anilist",
     "fields": [
       {
@@ -6065,8 +6065,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_Title",
-    "formattedName": "AL_AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_Title",
+    "name": "AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_Title",
+    "formattedName": "AL_AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_Title",
     "package": "anilist",
     "fields": [
       {
@@ -6111,8 +6111,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_CoverImage",
-    "formattedName": "AL_AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_CoverImage",
+    "name": "AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_CoverImage",
+    "formattedName": "AL_AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_CoverImage",
     "package": "anilist",
     "fields": [
       {
@@ -6157,8 +6157,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_StartDate",
-    "formattedName": "AL_AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_StartDate",
+    "name": "AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_StartDate",
+    "formattedName": "AL_AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_StartDate",
     "package": "anilist",
     "fields": [
       {
@@ -6194,8 +6194,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_EndDate",
-    "formattedName": "AL_AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_EndDate",
+    "name": "AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_EndDate",
+    "formattedName": "AL_AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_EndDate",
     "package": "anilist",
     "fields": [
       {
@@ -6231,8 +6231,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_NextAiringEpisode",
-    "formattedName": "AL_AnimeDetailsById_Media_Relations_Edges_Node_BaheartAnime_NextAiringEpisode",
+    "name": "AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_NextAiringEpisode",
+    "formattedName": "AL_AnimeDetailsById_Media_Relations_Edges_Node_BaseAnime_NextAiringEpisode",
     "package": "anilist",
     "fields": [
       {
@@ -6286,10 +6286,10 @@
       {
         "name": "Node",
         "jsonName": "node",
-        "goType": "BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -6557,8 +6557,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "ListAnime_Page_Media_BaheartAnime_Trailer",
-    "formattedName": "AL_ListAnime_Page_Media_BaheartAnime_Trailer",
+    "name": "ListAnime_Page_Media_BaseAnime_Trailer",
+    "formattedName": "AL_ListAnime_Page_Media_BaseAnime_Trailer",
     "package": "anilist",
     "fields": [
       {
@@ -6594,8 +6594,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "ListAnime_Page_Media_BaheartAnime_Title",
-    "formattedName": "AL_ListAnime_Page_Media_BaheartAnime_Title",
+    "name": "ListAnime_Page_Media_BaseAnime_Title",
+    "formattedName": "AL_ListAnime_Page_Media_BaseAnime_Title",
     "package": "anilist",
     "fields": [
       {
@@ -6640,8 +6640,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "ListAnime_Page_Media_BaheartAnime_CoverImage",
-    "formattedName": "AL_ListAnime_Page_Media_BaheartAnime_CoverImage",
+    "name": "ListAnime_Page_Media_BaseAnime_CoverImage",
+    "formattedName": "AL_ListAnime_Page_Media_BaseAnime_CoverImage",
     "package": "anilist",
     "fields": [
       {
@@ -6686,8 +6686,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "ListAnime_Page_Media_BaheartAnime_StartDate",
-    "formattedName": "AL_ListAnime_Page_Media_BaheartAnime_StartDate",
+    "name": "ListAnime_Page_Media_BaseAnime_StartDate",
+    "formattedName": "AL_ListAnime_Page_Media_BaseAnime_StartDate",
     "package": "anilist",
     "fields": [
       {
@@ -6723,8 +6723,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "ListAnime_Page_Media_BaheartAnime_EndDate",
-    "formattedName": "AL_ListAnime_Page_Media_BaheartAnime_EndDate",
+    "name": "ListAnime_Page_Media_BaseAnime_EndDate",
+    "formattedName": "AL_ListAnime_Page_Media_BaseAnime_EndDate",
     "package": "anilist",
     "fields": [
       {
@@ -6760,8 +6760,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "ListAnime_Page_Media_BaheartAnime_NextAiringEpisode",
-    "formattedName": "AL_ListAnime_Page_Media_BaheartAnime_NextAiringEpisode",
+    "name": "ListAnime_Page_Media_BaseAnime_NextAiringEpisode",
+    "formattedName": "AL_ListAnime_Page_Media_BaseAnime_NextAiringEpisode",
     "package": "anilist",
     "fields": [
       {
@@ -6815,10 +6815,10 @@
       {
         "name": "Media",
         "jsonName": "media",
-        "goType": "[]BaheartAnime",
-        "typescriptType": "Array\u003cAL_BaheartAnime\u003e",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "[]BaseAnime",
+        "typescriptType": "Array\u003cAL_BaseAnime\u003e",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -6884,8 +6884,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_Trailer",
-    "formattedName": "AL_ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_Trailer",
+    "name": "ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_Trailer",
+    "formattedName": "AL_ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_Trailer",
     "package": "anilist",
     "fields": [
       {
@@ -6921,8 +6921,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_Title",
-    "formattedName": "AL_ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_Title",
+    "name": "ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_Title",
+    "formattedName": "AL_ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_Title",
     "package": "anilist",
     "fields": [
       {
@@ -6967,8 +6967,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_CoverImage",
-    "formattedName": "AL_ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_CoverImage",
+    "name": "ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_CoverImage",
+    "formattedName": "AL_ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_CoverImage",
     "package": "anilist",
     "fields": [
       {
@@ -7013,8 +7013,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_StartDate",
-    "formattedName": "AL_ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_StartDate",
+    "name": "ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_StartDate",
+    "formattedName": "AL_ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_StartDate",
     "package": "anilist",
     "fields": [
       {
@@ -7050,8 +7050,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_EndDate",
-    "formattedName": "AL_ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_EndDate",
+    "name": "ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_EndDate",
+    "formattedName": "AL_ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_EndDate",
     "package": "anilist",
     "fields": [
       {
@@ -7087,8 +7087,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_NextAiringEpisode",
-    "formattedName": "AL_ListRecentAnime_Page_AiringSchedules_Media_BaheartAnime_NextAiringEpisode",
+    "name": "ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_NextAiringEpisode",
+    "formattedName": "AL_ListRecentAnime_Page_AiringSchedules_Media_BaseAnime_NextAiringEpisode",
     "package": "anilist",
     "fields": [
       {
@@ -7167,10 +7167,10 @@
       {
         "name": "Media",
         "jsonName": "media",
-        "goType": "BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -10508,8 +10508,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "StudioDetails_Studio_Media_Nodes_BaheartAnime_Trailer",
-    "formattedName": "AL_StudioDetails_Studio_Media_Nodes_BaheartAnime_Trailer",
+    "name": "StudioDetails_Studio_Media_Nodes_BaseAnime_Trailer",
+    "formattedName": "AL_StudioDetails_Studio_Media_Nodes_BaseAnime_Trailer",
     "package": "anilist",
     "fields": [
       {
@@ -10545,8 +10545,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "StudioDetails_Studio_Media_Nodes_BaheartAnime_Title",
-    "formattedName": "AL_StudioDetails_Studio_Media_Nodes_BaheartAnime_Title",
+    "name": "StudioDetails_Studio_Media_Nodes_BaseAnime_Title",
+    "formattedName": "AL_StudioDetails_Studio_Media_Nodes_BaseAnime_Title",
     "package": "anilist",
     "fields": [
       {
@@ -10591,8 +10591,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "StudioDetails_Studio_Media_Nodes_BaheartAnime_CoverImage",
-    "formattedName": "AL_StudioDetails_Studio_Media_Nodes_BaheartAnime_CoverImage",
+    "name": "StudioDetails_Studio_Media_Nodes_BaseAnime_CoverImage",
+    "formattedName": "AL_StudioDetails_Studio_Media_Nodes_BaseAnime_CoverImage",
     "package": "anilist",
     "fields": [
       {
@@ -10637,8 +10637,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "StudioDetails_Studio_Media_Nodes_BaheartAnime_StartDate",
-    "formattedName": "AL_StudioDetails_Studio_Media_Nodes_BaheartAnime_StartDate",
+    "name": "StudioDetails_Studio_Media_Nodes_BaseAnime_StartDate",
+    "formattedName": "AL_StudioDetails_Studio_Media_Nodes_BaseAnime_StartDate",
     "package": "anilist",
     "fields": [
       {
@@ -10674,8 +10674,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "StudioDetails_Studio_Media_Nodes_BaheartAnime_EndDate",
-    "formattedName": "AL_StudioDetails_Studio_Media_Nodes_BaheartAnime_EndDate",
+    "name": "StudioDetails_Studio_Media_Nodes_BaseAnime_EndDate",
+    "formattedName": "AL_StudioDetails_Studio_Media_Nodes_BaseAnime_EndDate",
     "package": "anilist",
     "fields": [
       {
@@ -10711,8 +10711,8 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "StudioDetails_Studio_Media_Nodes_BaheartAnime_NextAiringEpisode",
-    "formattedName": "AL_StudioDetails_Studio_Media_Nodes_BaheartAnime_NextAiringEpisode",
+    "name": "StudioDetails_Studio_Media_Nodes_BaseAnime_NextAiringEpisode",
+    "formattedName": "AL_StudioDetails_Studio_Media_Nodes_BaseAnime_NextAiringEpisode",
     "package": "anilist",
     "fields": [
       {
@@ -10755,10 +10755,10 @@
       {
         "name": "Nodes",
         "jsonName": "nodes",
-        "goType": "[]BaheartAnime",
-        "typescriptType": "Array\u003cAL_BaheartAnime\u003e",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "[]BaseAnime",
+        "typescriptType": "Array\u003cAL_BaseAnime\u003e",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -10983,17 +10983,17 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "BaheartAnimeByMalID",
-    "formattedName": "AL_BaheartAnimeByMalID",
+    "name": "BaseAnimeByMalID",
+    "formattedName": "AL_BaseAnimeByMalID",
     "package": "anilist",
     "fields": [
       {
         "name": "Media",
         "jsonName": "Media",
-        "goType": "BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -11004,17 +11004,17 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "BaheartAnimeByID",
-    "formattedName": "AL_BaheartAnimeByID",
+    "name": "BaseAnimeByID",
+    "formattedName": "AL_BaseAnimeByID",
     "package": "anilist",
     "fields": [
       {
         "name": "Media",
         "jsonName": "Media",
-        "goType": "BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -11025,17 +11025,17 @@
   {
     "filepath": "../internal/api/anilist/client_gen.go",
     "filename": "client_gen.go",
-    "name": "SearchBaheartAnimeByIds",
-    "formattedName": "AL_SearchBaheartAnimeByIds",
+    "name": "SearchBaseAnimeByIds",
+    "formattedName": "AL_SearchBaseAnimeByIds",
     "package": "anilist",
     "fields": [
       {
         "name": "Page",
         "jsonName": "Page",
-        "goType": "SearchBaheartAnimeByIds_Page",
-        "typescriptType": "AL_SearchBaheartAnimeByIds_Page",
-        "usedTypescriptType": "AL_SearchBaheartAnimeByIds_Page",
-        "usedStructName": "anilist.SearchBaheartAnimeByIds_Page",
+        "goType": "SearchBaseAnimeByIds_Page",
+        "typescriptType": "AL_SearchBaseAnimeByIds_Page",
+        "usedTypescriptType": "AL_SearchBaseAnimeByIds_Page",
+        "usedStructName": "anilist.SearchBaseAnimeByIds_Page",
         "required": false,
         "public": true,
         "comments": []
@@ -11549,10 +11549,10 @@
       {
         "name": "NextAiringEpisode",
         "jsonName": "NextAiringEpisode",
-        "goType": "BaheartAnime_NextAiringEpisode",
-        "typescriptType": "AL_BaheartAnime_NextAiringEpisode",
-        "usedTypescriptType": "AL_BaheartAnime_NextAiringEpisode",
-        "usedStructName": "anilist.BaheartAnime_NextAiringEpisode",
+        "goType": "BaseAnime_NextAiringEpisode",
+        "typescriptType": "AL_BaseAnime_NextAiringEpisode",
+        "usedTypescriptType": "AL_BaseAnime_NextAiringEpisode",
+        "usedStructName": "anilist.BaseAnime_NextAiringEpisode",
         "required": false,
         "public": true,
         "comments": []
@@ -11668,10 +11668,10 @@
       {
         "name": "List",
         "jsonName": "list",
-        "goType": "[]BaheartAnime",
-        "typescriptType": "Array\u003cAL_BaheartAnime\u003e",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "[]BaseAnime",
+        "typescriptType": "Array\u003cAL_BaseAnime\u003e",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -11695,10 +11695,10 @@
       {
         "name": "List",
         "jsonName": "list",
-        "goType": "[]BaheartAnime",
-        "typescriptType": "Array\u003cAL_BaheartAnime\u003e",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "[]BaseAnime",
+        "typescriptType": "Array\u003cAL_BaseAnime\u003e",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -11744,8 +11744,8 @@
   {
     "filepath": "../internal/api/anilist/media.go",
     "filename": "media.go",
-    "name": "BaheartAnimeCache",
-    "formattedName": "AL_BaheartAnimeCache",
+    "name": "BaseAnimeCache",
+    "formattedName": "AL_BaseAnimeCache",
     "package": "anilist",
     "fields": [],
     "comments": [],
@@ -25921,12 +25921,12 @@
         "comments": []
       },
       {
-        "name": "baheartAnime",
-        "jsonName": "baheartAnime",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "name": "baseAnime",
+        "jsonName": "baseAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": false,
         "comments": []
@@ -31008,10 +31008,10 @@
       {
         "name": "Media",
         "jsonName": "media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -31216,10 +31216,10 @@
       {
         "name": "Media",
         "jsonName": "Media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -33373,10 +33373,10 @@
       {
         "name": "Media",
         "jsonName": "Media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -33940,10 +33940,10 @@
       {
         "name": "media",
         "jsonName": "media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": false,
         "comments": []
@@ -34301,10 +34301,10 @@
       {
         "name": "Media",
         "jsonName": "Media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -38245,8 +38245,8 @@
         "comments": []
       },
       {
-        "name": "baheartAnimeCache",
-        "jsonName": "baheartAnimeCache",
+        "name": "baseAnimeCache",
+        "jsonName": "baseAnimeCache",
         "goType": "",
         "typescriptType": "any",
         "required": false,
@@ -42063,10 +42063,10 @@
       {
         "name": "Anime",
         "jsonName": "anime",
-        "goType": "[]anilist.BaheartAnime",
-        "typescriptType": "Array\u003cAL_BaheartAnime\u003e",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "[]anilist.BaseAnime",
+        "typescriptType": "Array\u003cAL_BaseAnime\u003e",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -42216,10 +42216,10 @@
       {
         "name": "Media",
         "jsonName": "media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -42305,10 +42305,10 @@
       {
         "name": "Suggestions",
         "jsonName": "suggestions",
-        "goType": "[]anilist.BaheartAnime",
-        "typescriptType": "Array\u003cAL_BaheartAnime\u003e",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "[]anilist.BaseAnime",
+        "typescriptType": "Array\u003cAL_BaseAnime\u003e",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -42419,10 +42419,10 @@
       {
         "name": "Media",
         "jsonName": "media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -42827,10 +42827,10 @@
       {
         "name": "Media",
         "jsonName": "Media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -43001,10 +43001,10 @@
       {
         "name": "Media",
         "jsonName": "media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -43338,12 +43338,12 @@
         ]
       },
       {
-        "name": "BaheartAnime",
-        "jsonName": "baheartAnime",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "name": "BaseAnime",
+        "jsonName": "baseAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -43478,10 +43478,10 @@
       {
         "name": "Media",
         "jsonName": "Media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -43550,10 +43550,10 @@
       {
         "name": "Media",
         "jsonName": "Media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -43632,10 +43632,10 @@
       {
         "name": "Media",
         "jsonName": "Media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -43686,10 +43686,10 @@
       {
         "name": "Media",
         "jsonName": "Media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -44229,10 +44229,10 @@
       {
         "name": "Media",
         "jsonName": "Media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -44313,10 +44313,10 @@
       {
         "name": "Media",
         "jsonName": "media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -44837,7 +44837,7 @@
     "fields": [],
     "comments": [],
     "embeddedStructNames": [
-      "anilist.BaheartAnime"
+      "anilist.BaseAnime"
     ]
   },
   {
@@ -46151,10 +46151,10 @@
       {
         "name": "Media",
         "jsonName": "media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -46891,10 +46891,10 @@
       {
         "name": "Media",
         "jsonName": "Media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -48478,7 +48478,7 @@
       }
     ],
     "comments": [
-      " MediaFetcher holds all anilist.BaheartAnime that will be used for the comparison process"
+      " MediaFetcher holds all anilist.BaseAnime that will be used for the comparison process"
     ]
   },
   {
@@ -50350,10 +50350,10 @@
       {
         "name": "anime",
         "jsonName": "anime",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": false,
         "comments": []
@@ -63094,10 +63094,10 @@
       {
         "name": "Media",
         "jsonName": "media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -63642,12 +63642,12 @@
         "comments": []
       },
       {
-        "name": "anilistBaheartAnimeCache",
-        "jsonName": "anilistBaheartAnimeCache",
-        "goType": "anilist.BaheartAnimeCache",
-        "typescriptType": "AL_BaheartAnimeCache",
-        "usedTypescriptType": "AL_BaheartAnimeCache",
-        "usedStructName": "anilist.BaheartAnimeCache",
+        "name": "anilistBaseAnimeCache",
+        "jsonName": "anilistBaseAnimeCache",
+        "goType": "anilist.BaseAnimeCache",
+        "typescriptType": "AL_BaseAnimeCache",
+        "usedTypescriptType": "AL_BaseAnimeCache",
+        "usedStructName": "anilist.BaseAnimeCache",
         "required": false,
         "public": false,
         "comments": []
@@ -63829,10 +63829,10 @@
       {
         "name": "Media",
         "jsonName": "media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -64171,8 +64171,8 @@
         "comments": []
       },
       {
-        "name": "baheartAnimeCache",
-        "jsonName": "baheartAnimeCache",
+        "name": "baseAnimeCache",
+        "jsonName": "baseAnimeCache",
         "goType": "",
         "typescriptType": "any",
         "required": false,
@@ -64192,10 +64192,10 @@
       {
         "name": "Anime",
         "jsonName": "anime",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -77256,10 +77256,10 @@
       {
         "name": "Media",
         "jsonName": "Media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -77713,10 +77713,10 @@
       {
         "name": "Anime",
         "jsonName": "anime",
-        "goType": "[]anilist.BaheartAnime",
-        "typescriptType": "Array\u003cAL_BaheartAnime\u003e",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "[]anilist.BaseAnime",
+        "typescriptType": "Array\u003cAL_BaseAnime\u003e",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -77896,10 +77896,10 @@
       {
         "name": "Media",
         "jsonName": "media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -78052,10 +78052,10 @@
       {
         "name": "Media",
         "jsonName": "Media",
-        "goType": "anilist.BaheartAnime",
-        "typescriptType": "AL_BaheartAnime",
-        "usedTypescriptType": "AL_BaheartAnime",
-        "usedStructName": "anilist.BaheartAnime",
+        "goType": "anilist.BaseAnime",
+        "typescriptType": "AL_BaseAnime",
+        "usedTypescriptType": "AL_BaseAnime",
+        "usedStructName": "anilist.BaseAnime",
         "required": false,
         "public": true,
         "comments": []
@@ -78137,12 +78137,12 @@
         "comments": []
       },
       {
-        "name": "baheartAnimeCache",
-        "jsonName": "baheartAnimeCache",
-        "goType": "anilist.BaheartAnimeCache",
-        "typescriptType": "AL_BaheartAnimeCache",
-        "usedTypescriptType": "AL_BaheartAnimeCache",
-        "usedStructName": "anilist.BaheartAnimeCache",
+        "name": "baseAnimeCache",
+        "jsonName": "baseAnimeCache",
+        "goType": "anilist.BaseAnimeCache",
+        "typescriptType": "AL_BaseAnimeCache",
+        "usedTypescriptType": "AL_BaseAnimeCache",
+        "usedStructName": "anilist.BaseAnimeCache",
         "required": false,
         "public": false,
         "comments": []
@@ -78361,12 +78361,12 @@
         "comments": []
       },
       {
-        "name": "BaheartAnimeCache",
-        "jsonName": "BaheartAnimeCache",
-        "goType": "anilist.BaheartAnimeCache",
-        "typescriptType": "AL_BaheartAnimeCache",
-        "usedTypescriptType": "AL_BaheartAnimeCache",
-        "usedStructName": "anilist.BaheartAnimeCache",
+        "name": "BaseAnimeCache",
+        "jsonName": "BaseAnimeCache",
+        "goType": "anilist.BaseAnimeCache",
+        "typescriptType": "AL_BaseAnimeCache",
+        "usedTypescriptType": "AL_BaseAnimeCache",
+        "usedStructName": "anilist.BaseAnimeCache",
         "required": false,
         "public": true,
         "comments": []

@@ -28,7 +28,7 @@ func TestCompoundQuery(t *testing.T) {
 	data, err := customQuery(requestBody, util.NewLogger())
 	require.NoError(t, err)
 
-	var res map[string]*BaheartAnime
+	var res map[string]*BaseAnime
 
 	dataB, err := json.Marshal(data)
 	require.NoError(t, err)
@@ -43,7 +43,7 @@ func TestCompoundQuery(t *testing.T) {
 const compoundQueryFormatTest = `query CompoundQueryTest {
 %s
 }
-fragment baheartAnime on Media {
+fragment baseAnime on Media {
 	id
 	idMal
 	siteUrl

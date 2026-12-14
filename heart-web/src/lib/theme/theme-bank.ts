@@ -1,5 +1,9 @@
 export const THEME_COLOR_BANK = [
-    { name: "Heart", backgroundColor: "#070707", accentColor: "#6152df" },
+    { name: "Heart Rosa", backgroundColor: "#0d0b10", accentColor: "#e0527a" },
+    { name: "Corazón", backgroundColor: "#0a0608", accentColor: "#ff7a9c" },
+    { name: "Plumas", backgroundColor: "#100b0e", accentColor: "#f2b5c6" },
+    { name: "Carmesí", backgroundColor: "#0c0506", accentColor: "#c93e68" },
+    { name: "Índigo", backgroundColor: "#070707", accentColor: "#6152df" },
     { name: "Midnight", backgroundColor: "#000", accentColor: "#5649bb" },
     { name: "Deep purple", backgroundColor: "#0a050d", accentColor: "#8659c9" },
     { name: "Desert flower", backgroundColor: "#090e11", accentColor: "#c08b57" },

@@ -26,7 +26,7 @@ type (
 		fileCacher            *filecache.Cacher
 		metadataProvider      metadata.Provider
 		platform              platform.Platform
-		anilistBaheartAnimeCache *anilist.BaheartAnimeCache
+		anilistBaseAnimeCache *anilist.BaseAnimeCache
 		db                    *db.Database
 	}
 )
@@ -59,7 +59,7 @@ type (
 
 	EpisodeListResponse struct {
 		Episodes []*Episode         `json:"episodes"`
-		Media    *anilist.BaheartAnime `json:"media"`
+		Media    *anilist.BaseAnime `json:"media"`
 	}
 
 	Subtitle struct {
@@ -84,7 +84,7 @@ func NewRepository(opts *NewRepositoryOptions) *Repository {
 		metadataProvider:      opts.MetadataProvider,
 		fileCacher:            opts.FileCacher,
 		providerExtensionBank: extension.NewUnifiedBank(),
-		anilistBaheartAnimeCache: anilist.NewBaheartAnimeCache(),
+		anilistBaseAnimeCache: anilist.NewBaseAnimeCache(),
 		platform:              opts.Platform,
 		db:                    opts.Database,
 	}
@@ -116,8 +116,8 @@ func (r *Repository) getFcEpisodeListBucket(provider string, mediaId int) fileca
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-func (r *Repository) getMedia(ctx context.Context, mId int) (*anilist.BaheartAnime, error) {
-	media, err := r.anilistBaheartAnimeCache.GetOrSet(mId, func() (*anilist.BaheartAnime, error) {
+func (r *Repository) getMedia(ctx context.Context, mId int) (*anilist.BaseAnime, error) {
+	media, err := r.anilistBaseAnimeCache.GetOrSet(mId, func() (*anilist.BaseAnime, error) {
 		media, err := r.platform.GetAnime(ctx, mId)
 		if err != nil {
 			return nil, err
@@ -130,7 +130,7 @@ func (r *Repository) getMedia(ctx context.Context, mId int) (*anilist.BaheartAni
 	return media, nil
 }
 
-func (r *Repository) GetMedia(ctx context.Context, mId int) (*anilist.BaheartAnime, error) {
+func (r *Repository) GetMedia(ctx context.Context, mId int) (*anilist.BaseAnime, error) {
 	return r.getMedia(ctx, mId)
 }
 
@@ -141,7 +141,7 @@ func (r *Repository) EmptyCache(mediaId int) error {
 	return nil
 }
 
-func (r *Repository) GetMediaEpisodes(provider string, media *anilist.BaheartAnime, dubbed bool) ([]*Episode, error) {
+func (r *Repository) GetMediaEpisodes(provider string, media *anilist.BaseAnime, dubbed bool) ([]*Episode, error) {
 	episodes := make([]*Episode, 0)
 
 	if provider == "" {

@@ -68,8 +68,8 @@ func (cw *CollectionWrapper) FindEntry(mediaId int, isEntryId ...bool) (interfac
 // UpdateMediaData updates the media data for an entry
 func (cw *CollectionWrapper) UpdateMediaData(mediaId int, mediaData interface{}) error {
 	if cw.isAnime {
-		if baheartAnime, ok := mediaData.(*anilist.BaheartAnime); ok {
-			return cw.updateAnimeMediaData(mediaId, baheartAnime)
+		if baseAnime, ok := mediaData.(*anilist.BaseAnime); ok {
+			return cw.updateAnimeMediaData(mediaId, baseAnime)
 		}
 		return errors.New("invalid anime data type")
 	}
@@ -96,7 +96,7 @@ func (cw *CollectionWrapper) addAnimeEntry(mediaId int, status anilist.MediaList
 	}
 
 	// Fetch media data
-	mediaResp, err := cw.platform.client.BaheartAnimeByID(context.Background(), &mediaId)
+	mediaResp, err := cw.platform.client.BaseAnimeByID(context.Background(), &mediaId)
 	if err != nil {
 		return err
 	}
@@ -279,7 +279,7 @@ func (cw *CollectionWrapper) findAnimeEntry(mediaId int, isEntryId ...bool) (*an
 	return nil, ErrMediaNotFound
 }
 
-func (cw *CollectionWrapper) updateAnimeMediaData(mediaId int, mediaData *anilist.BaheartAnime) error {
+func (cw *CollectionWrapper) updateAnimeMediaData(mediaId int, mediaData *anilist.BaseAnime) error {
 	collection, err := cw.platform.getOrCreateAnimeCollection()
 	if err != nil {
 		return err

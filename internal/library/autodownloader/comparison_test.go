@@ -22,9 +22,9 @@ func TestComparison(t *testing.T) {
 	name1 := "[Oshi no Ko] 2nd Season"
 	name2 := "Oshi no Ko Season 2"
 	aniListEntry := &anilist.AnimeListEntry{
-		Media: &anilist.BaheartAnime{
+		Media: &anilist.BaseAnime{
 			ID: 166531,
-			Title: &anilist.BaheartAnime_Title{
+			Title: &anilist.BaseAnime_Title{
 				Romaji:  &name1,
 				English: &name2,
 			},
@@ -146,8 +146,8 @@ func TestComparison2(t *testing.T) {
 	name1 := "DANDADAN"
 	name2 := "Dandadan"
 	aniListEntry := &anilist.AnimeListEntry{
-		Media: &anilist.BaheartAnime{
-			Title: &anilist.BaheartAnime_Title{
+		Media: &anilist.BaseAnime{
+			Title: &anilist.BaseAnime_Title{
 				Romaji:  &name1,
 				English: &name2,
 			},
@@ -242,8 +242,8 @@ func TestComparison3(t *testing.T) {
 	name1 := "Dandadan"
 	name2 := "DAN DA DAN"
 	aniListEntry := &anilist.AnimeListEntry{
-		Media: &anilist.BaheartAnime{
-			Title: &anilist.BaheartAnime_Title{
+		Media: &anilist.BaseAnime{
+			Title: &anilist.BaseAnime_Title{
 				Romaji:  &name1,
 				English: &name2,
 			},

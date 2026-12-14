@@ -52,7 +52,7 @@ export function useHandlePlayMedia() {
             if (downloadedMediaPlayback === PlaybackDownloadedMedia.ExternalPlayerLink) {
                 const link = new ExternalPlayerLink(externalPlayerLink)
                 link.setEpisodeNumber(episode.progressNumber)
-                link.setMediaTitle(episode.baheartAnime?.title?.userPreferred)
+                link.setMediaTitle(episode.baseAnime?.title?.userPreferred)
                 link.to({
                     endpoint: "/api/v1/nakama/stream?type=file&path=" + Buffer.from(path).toString("base64"),
                 }).then()

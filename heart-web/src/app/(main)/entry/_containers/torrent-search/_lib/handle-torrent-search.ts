@@ -1,5 +1,5 @@
 import { Anime_Entry, Anime_EntryDownloadInfo } from "@/api/generated/types"
-import { uheartAnimeListTorrentProviderExtensions } from "@/api/hooks/extensions.hooks"
+import { useAnimeListTorrentProviderExtensions } from "@/api/hooks/extensions.hooks"
 import { useSearchTorrent } from "@/api/hooks/torrent_search.hooks"
 import { useServerStatus } from "@/app/(main)/_hooks/use-server-status"
 import { __torrentSearch_selectedTorrentsAtom } from "@/app/(main)/entry/_containers/torrent-search/torrent-search-container"
@@ -35,7 +35,7 @@ export function useHandleTorrentSearch(props: TorrentSearchHookProps) {
 
     const serverStatus = useServerStatus()
 
-    const { data: providerExtensions } = uheartAnimeListTorrentProviderExtensions()
+    const { data: providerExtensions } = useAnimeListTorrentProviderExtensions()
 
     // Get the selected provider extension
     const defaultProviderExtension = React.useMemo(() => {

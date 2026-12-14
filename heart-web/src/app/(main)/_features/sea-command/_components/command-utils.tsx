@@ -1,11 +1,11 @@
-import { AL_BaheartAnime, AL_BaseManga } from "@/api/generated/types"
+import { AL_BaseAnime, AL_BaseManga } from "@/api/generated/types"
 import { imageShimmer } from "@/components/shared/image-helpers"
 import { CommandGroup, CommandItem, CommandShortcut } from "@/components/ui/command"
 import Image from "next/image"
 import { useSeaCommandContext } from "../sea-command"
 
 
-export function CommandItemMedia({ media }: { media: AL_BaheartAnime | AL_BaseManga }) {
+export function CommandItemMedia({ media }: { media: AL_BaseAnime | AL_BaseManga }) {
     return (
         <div className="flex gap-3 items-center">
             <div className="size-12 flex-none rounded-[--radius-md] relative overflow-hidden">

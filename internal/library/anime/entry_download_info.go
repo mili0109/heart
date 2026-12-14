@@ -35,7 +35,7 @@ type (
 		// Media's local files
 		LocalFiles       []*LocalFile
 		AnimeMetadata    *metadata.AnimeMetadata
-		Media            *anilist.BaheartAnime
+		Media            *anilist.BaseAnime
 		Progress         *int
 		Status           *anilist.MediaListStatus
 		MetadataProvider metadata.Provider

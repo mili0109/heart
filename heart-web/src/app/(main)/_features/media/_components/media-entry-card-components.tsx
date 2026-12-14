@@ -1,4 +1,4 @@
-import { AL_BaheartAnime_NextAiringEpisode, AL_MediaListStatus, AL_MediaStatus } from "@/api/generated/types"
+import { AL_BaseAnime_NextAiringEpisode, AL_MediaListStatus, AL_MediaStatus } from "@/api/generated/types"
 import { MediaCardBodyBottomGradient } from "@/app/(main)/_features/custom-ui/item-bottom-gradients"
 import { MediaEntryProgressBadge } from "@/app/(main)/_features/media/_components/media-entry-progress-badge"
 import { __ui_fixBorderRenderingArtifacts } from "@/app/(main)/settings/_containers/ui-settings"
@@ -254,7 +254,7 @@ export function MediaEntryCardHoverPopupTitleSection(props: MediaEntryCardHoverP
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 type AnimeEntryCardNextAiringProps = {
-    nextAiring: AL_BaheartAnime_NextAiringEpisode | undefined
+    nextAiring: AL_BaseAnime_NextAiringEpisode | undefined
 }
 
 export function AnimeEntryCardNextAiring(props: AnimeEntryCardNextAiringProps) {

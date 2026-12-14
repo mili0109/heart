@@ -43,29 +43,29 @@ export function MissingEpisodes({ isLoading, data }: {
                             <CarouselContent>
                                 {!isLoading && missingEpisodes?.map(episode => {
                                     return <CarouselItem
-                                        key={episode?.baheartAnime?.id + episode.displayTitle}
+                                        key={episode?.baseAnime?.id + episode.displayTitle}
                                         className="md:basis-1/2 lg:basis-1/3 2xl:basis-1/4 min-[2000px]:basis-1/5"
                                     >
                                         <EpisodeCard
-                                            key={episode.displayTitle + episode.baheartAnime?.id}
+                                            key={episode.displayTitle + episode.baseAnime?.id}
                                             episode={episode}
-                                            image={episode.episodeMetadata?.image || episode.baheartAnime?.bannerImage || episode.baheartAnime?.coverImage?.extraLarge}
-                                            topTitle={episode.baheartAnime?.title?.userPreferred}
+                                            image={episode.episodeMetadata?.image || episode.baseAnime?.bannerImage || episode.baseAnime?.coverImage?.extraLarge}
+                                            topTitle={episode.baseAnime?.title?.userPreferred}
                                             title={episode.displayTitle}
                                             meta={episode.episodeMetadata?.airDate ?? undefined}
                                             actionIcon={hasTorrentProvider ? <AiOutlineDownload className="opacity-50" /> : null}
                                             isInvalid={episode.isInvalid}
                                             onClick={() => {
                                                 if (hasTorrentProvider) {
-                                                    router.push(`/entry?id=${episode.baheartAnime?.id}&download=${episode.episodeNumber}`)
+                                                    router.push(`/entry?id=${episode.baseAnime?.id}&download=${episode.episodeNumber}`)
                                                 } else {
-                                                    router.push(`/entry?id=${episode.baheartAnime?.id}`)
+                                                    router.push(`/entry?id=${episode.baseAnime?.id}`)
                                                 }
                                             }}
                                             anime={{
-                                                id: episode.baheartAnime?.id,
-                                                image: episode.baheartAnime?.coverImage?.medium,
-                                                title: episode.baheartAnime?.title?.userPreferred,
+                                                id: episode.baseAnime?.id,
+                                                image: episode.baseAnime?.coverImage?.medium,
+                                                title: episode.baseAnime?.title?.userPreferred,
                                             }}
                                         />
                                     </CarouselItem>
@@ -101,14 +101,14 @@ export function MissingEpisodes({ isLoading, data }: {
                                             {!isLoading && silencedEpisodes?.map(episode => {
                                                 return (
                                                     <CarouselItem
-                                                        key={episode.baheartAnime?.id + episode.displayTitle}
+                                                        key={episode.baseAnime?.id + episode.displayTitle}
                                                         className="md:basis-1/2 lg:basis-1/3 2xl:basis-1/5 min-[2000px]:basis-1/6"
                                                     >
                                                         <EpisodeCard
-                                                            key={episode.displayTitle + episode.baheartAnime?.id}
+                                                            key={episode.displayTitle + episode.baseAnime?.id}
                                                             episode={episode}
-                                                            image={episode.episodeMetadata?.image || episode.baheartAnime?.bannerImage || episode.baheartAnime?.coverImage?.extraLarge}
-                                                            topTitle={episode.baheartAnime?.title?.userPreferred}
+                                                            image={episode.episodeMetadata?.image || episode.baseAnime?.bannerImage || episode.baseAnime?.coverImage?.extraLarge}
+                                                            topTitle={episode.baseAnime?.title?.userPreferred}
                                                             title={episode.displayTitle}
                                                             meta={episode.episodeMetadata?.airDate ?? undefined}
                                                             actionIcon={hasTorrentProvider ? <AiOutlineDownload /> : null}
@@ -116,15 +116,15 @@ export function MissingEpisodes({ isLoading, data }: {
                                                             type="carousel"
                                                             onClick={() => {
                                                                 if (hasTorrentProvider) {
-                                                                    router.push(`/entry?id=${episode.baheartAnime?.id}&download=${episode.episodeNumber}`)
+                                                                    router.push(`/entry?id=${episode.baseAnime?.id}&download=${episode.episodeNumber}`)
                                                                 } else {
-                                                                    router.push(`/entry?id=${episode.baheartAnime?.id}`)
+                                                                    router.push(`/entry?id=${episode.baseAnime?.id}`)
                                                                 }
                                                             }}
                                                             anime={{
-                                                                id: episode.baheartAnime?.id,
-                                                                image: episode.baheartAnime?.coverImage?.medium,
-                                                                title: episode.baheartAnime?.title?.userPreferred,
+                                                                id: episode.baseAnime?.id,
+                                                                image: episode.baseAnime?.coverImage?.medium,
+                                                                title: episode.baseAnime?.title?.userPreferred,
                                                             }}
                                                         />
                                                     </CarouselItem>

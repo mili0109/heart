@@ -1,4 +1,4 @@
-import { AL_BaheartAnime, Anime_Entry, HibikeTorrent_AnimeTorrent } from "@/api/generated/types"
+import { AL_BaseAnime, Anime_Entry, HibikeTorrent_AnimeTorrent } from "@/api/generated/types"
 import { useDebridAddTorrents } from "@/api/hooks/debrid.hooks"
 import { useDownloadTorrentFile } from "@/api/hooks/download.hooks"
 import { useTorrentClientDownload } from "@/api/hooks/torrent_client.hooks"
@@ -27,7 +27,7 @@ const confirmationModalOpenAtom = atom(false)
 
 export function TorrentConfirmationModal({ onToggleTorrent, media, entry }: {
     onToggleTorrent: (t: HibikeTorrent_AnimeTorrent) => void,
-    media: AL_BaheartAnime,
+    media: AL_BaseAnime,
     entry: Anime_Entry
 }) {
 

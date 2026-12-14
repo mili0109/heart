@@ -40,10 +40,10 @@
         {
           "name": "List",
           "jsonName": "list",
-          "goType": "[]BaheartAnime",
-          "typescriptType": "Array\u003cAL_BaheartAnime\u003e",
-          "usedTypescriptType": "AL_BaheartAnime",
-          "usedStructName": "anilist.BaheartAnime",
+          "goType": "[]BaseAnime",
+          "typescriptType": "Array\u003cAL_BaseAnime\u003e",
+          "usedTypescriptType": "AL_BaseAnime",
+          "usedStructName": "anilist.BaseAnime",
           "required": false,
           "public": true,
           "comments": []
@@ -97,10 +97,10 @@
         {
           "name": "List",
           "jsonName": "list",
-          "goType": "[]BaheartAnime",
-          "typescriptType": "Array\u003cAL_BaheartAnime\u003e",
-          "usedTypescriptType": "AL_BaheartAnime",
-          "usedStructName": "anilist.BaheartAnime",
+          "goType": "[]BaseAnime",
+          "typescriptType": "Array\u003cAL_BaseAnime\u003e",
+          "usedTypescriptType": "AL_BaseAnime",
+          "usedStructName": "anilist.BaseAnime",
           "required": false,
           "public": true,
           "comments": []
@@ -1122,10 +1122,10 @@
         {
           "name": "Media",
           "jsonName": "media",
-          "goType": "anilist.BaheartAnime",
-          "typescriptType": "AL_BaheartAnime",
-          "usedTypescriptType": "AL_BaheartAnime",
-          "usedStructName": "anilist.BaheartAnime",
+          "goType": "anilist.BaseAnime",
+          "typescriptType": "AL_BaseAnime",
+          "usedTypescriptType": "AL_BaseAnime",
+          "usedStructName": "anilist.BaseAnime",
           "required": false,
           "public": true,
           "comments": []
@@ -2571,10 +2571,10 @@
         {
           "name": "Media",
           "jsonName": "Media",
-          "goType": "anilist.BaheartAnime",
-          "typescriptType": "AL_BaheartAnime",
-          "usedTypescriptType": "AL_BaheartAnime",
-          "usedStructName": "anilist.BaheartAnime",
+          "goType": "anilist.BaseAnime",
+          "typescriptType": "AL_BaseAnime",
+          "usedTypescriptType": "AL_BaseAnime",
+          "usedStructName": "anilist.BaseAnime",
           "required": false,
           "public": true,
           "comments": []
@@ -2715,10 +2715,10 @@
         {
           "name": "Media",
           "jsonName": "media",
-          "goType": "anilist.BaheartAnime",
-          "typescriptType": "AL_BaheartAnime",
-          "usedTypescriptType": "AL_BaheartAnime",
-          "usedStructName": "anilist.BaheartAnime",
+          "goType": "anilist.BaseAnime",
+          "typescriptType": "AL_BaseAnime",
+          "usedTypescriptType": "AL_BaseAnime",
+          "usedStructName": "anilist.BaseAnime",
           "required": false,
           "public": true,
           "comments": []
@@ -3587,10 +3587,10 @@
         {
           "name": "Media",
           "jsonName": "media",
-          "goType": "anilist.BaheartAnime",
-          "typescriptType": "AL_BaheartAnime",
-          "usedTypescriptType": "AL_BaheartAnime",
-          "usedStructName": "anilist.BaheartAnime",
+          "goType": "anilist.BaseAnime",
+          "typescriptType": "AL_BaseAnime",
+          "usedTypescriptType": "AL_BaseAnime",
+          "usedStructName": "anilist.BaseAnime",
           "required": false,
           "public": true,
           "comments": []
@@ -5522,10 +5522,10 @@
         {
           "name": "Anime",
           "jsonName": "anime",
-          "goType": "anilist.BaheartAnime",
-          "typescriptType": "AL_BaheartAnime",
-          "usedTypescriptType": "AL_BaheartAnime",
-          "usedStructName": "anilist.BaheartAnime",
+          "goType": "anilist.BaseAnime",
+          "typescriptType": "AL_BaseAnime",
+          "usedTypescriptType": "AL_BaseAnime",
+          "usedStructName": "anilist.BaseAnime",
           "required": false,
           "public": true,
           "comments": []
@@ -6710,10 +6710,10 @@
         {
           "name": "Media",
           "jsonName": "media",
-          "goType": "anilist.BaheartAnime",
-          "typescriptType": "AL_BaheartAnime",
-          "usedTypescriptType": "AL_BaheartAnime",
-          "usedStructName": "anilist.BaheartAnime",
+          "goType": "anilist.BaseAnime",
+          "typescriptType": "AL_BaseAnime",
+          "usedTypescriptType": "AL_BaseAnime",
+          "usedStructName": "anilist.BaseAnime",
           "required": false,
           "public": true,
           "comments": []

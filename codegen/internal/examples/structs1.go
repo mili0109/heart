@@ -22,5 +22,5 @@ type Struct4 struct {
 		Enabled               bool  `json:"enabled"`
 		MissingEpisodeNumbers []int `json:"missingEpisodeNumbers"`
 	} `json:"smartSelect"`
-	Media *anilist.BaheartAnime `json:"media"`
+	Media *anilist.BaseAnime `json:"media"`
 }

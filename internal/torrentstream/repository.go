@@ -36,7 +36,7 @@ type (
 
 		// Injected dependencies
 		torrentRepository               *torrent.Repository
-		baheartAnimeCache                  *anilist.BaheartAnimeCache
+		baseAnimeCache                  *anilist.BaseAnimeCache
 		completeAnimeCache              *anilist.CompleteAnimeCache
 		platform                        platform.Platform
 		wsEventManager                  events.WSEventManagerInterface
@@ -64,7 +64,7 @@ type (
 	NewRepositoryOptions struct {
 		Logger              *zerolog.Logger
 		TorrentRepository   *torrent.Repository
-		BaheartAnimeCache      *anilist.BaheartAnimeCache
+		BaseAnimeCache      *anilist.BaseAnimeCache
 		CompleteAnimeCache  *anilist.CompleteAnimeCache
 		Platform            platform.Platform
 		MetadataProvider    metadata.Provider
@@ -84,7 +84,7 @@ func NewRepository(opts *NewRepositoryOptions) *Repository {
 		settings:                        mo.Option[Settings]{},
 		selectionHistoryMap:             result.NewResultMap[int, *hibiketorrent.AnimeTorrent](),
 		torrentRepository:               opts.TorrentRepository,
-		baheartAnimeCache:                  opts.BaheartAnimeCache,
+		baseAnimeCache:                  opts.BaseAnimeCache,
 		completeAnimeCache:              opts.CompleteAnimeCache,
 		platform:                        opts.Platform,
 		wsEventManager:                  opts.WSEventManager,

@@ -34,7 +34,7 @@ var (
 	ErrNoLocalFiles = errors.New("[matcher] no local files")
 )
 
-// MatchLocalFilesWithMedia will match each anime.LocalFile with a specific anilist.BaheartAnime and modify the LocalFile's `mediaId`
+// MatchLocalFilesWithMedia will match each anime.LocalFile with a specific anilist.BaseAnime and modify the LocalFile's `mediaId`
 func (m *Matcher) MatchLocalFilesWithMedia() error {
 
 	if m.Threshold == 0 {

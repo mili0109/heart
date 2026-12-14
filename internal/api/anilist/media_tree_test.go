@@ -9,7 +9,7 @@ import (
 	"testing"
 )
 
-func TestBaheartAnime_FetchMediaTree_BaheartAnime(t *testing.T) {
+func TestBaseAnime_FetchMediaTree_BaseAnime(t *testing.T) {
 	test_utils.InitTestProvider(t, test_utils.Anilist())
 
 	anilistClient := TestGetMockAnilistClient()

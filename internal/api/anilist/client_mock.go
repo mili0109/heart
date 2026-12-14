@@ -37,21 +37,21 @@ func (ac *MockAnilistClientImpl) IsAuthenticated() bool {
 	return ac.realAnilistClient.IsAuthenticated()
 }
 
-func (ac *MockAnilistClientImpl) BaheartAnimeByMalID(ctx context.Context, id *int, interceptors ...clientv2.RequestInterceptor) (*BaheartAnimeByMalID, error) {
-	file, err := os.Open(test_utils.GetTestDataPath("BaheartAnimeByMalID"))
+func (ac *MockAnilistClientImpl) BaseAnimeByMalID(ctx context.Context, id *int, interceptors ...clientv2.RequestInterceptor) (*BaseAnimeByMalID, error) {
+	file, err := os.Open(test_utils.GetTestDataPath("BaseAnimeByMalID"))
 	defer file.Close()
 	if err != nil {
 		if os.IsNotExist(err) {
-			ac.logger.Warn().Msgf("MockAnilistClientImpl: CACHE MISS [BaheartAnimeByMalID]: %d", *id)
-			ret, err := ac.realAnilistClient.BaheartAnimeByMalID(context.Background(), id)
+			ac.logger.Warn().Msgf("MockAnilistClientImpl: CACHE MISS [BaseAnimeByMalID]: %d", *id)
+			ret, err := ac.realAnilistClient.BaseAnimeByMalID(context.Background(), id)
 			if err != nil {
 				return nil, err
 			}
-			data, err := json.Marshal([]*BaheartAnimeByMalID{ret})
+			data, err := json.Marshal([]*BaseAnimeByMalID{ret})
 			if err != nil {
 				log.Fatal(err)
 			}
-			err = os.WriteFile(test_utils.GetTestDataPath("BaheartAnimeByMalID"), data, 0644)
+			err = os.WriteFile(test_utils.GetTestDataPath("BaseAnimeByMalID"), data, 0644)
 			if err != nil {
 				log.Fatal(err)
 			}
@@ -59,12 +59,12 @@ func (ac *MockAnilistClientImpl) BaheartAnimeByMalID(ctx context.Context, id *in
 		}
 	}
 
-	var media []*BaheartAnimeByMalID
+	var media []*BaseAnimeByMalID
 	err = json.NewDecoder(file).Decode(&media)
 	if err != nil {
 		log.Fatal(err)
 	}
-	var ret *BaheartAnimeByMalID
+	var ret *BaseAnimeByMalID
 	for _, m := range media {
 		if m.GetMedia().ID == *id {
 			ret = m
@@ -73,8 +73,8 @@ func (ac *MockAnilistClientImpl) BaheartAnimeByMalID(ctx context.Context, id *in
 	}
 
 	if ret == nil {
-		ac.logger.Warn().Msgf("MockAnilistClientImpl: CACHE MISS [BaheartAnimeByMalID]: %d", *id)
-		ret, err := ac.realAnilistClient.BaheartAnimeByMalID(context.Background(), id)
+		ac.logger.Warn().Msgf("MockAnilistClientImpl: CACHE MISS [BaseAnimeByMalID]: %d", *id)
+		ret, err := ac.realAnilistClient.BaseAnimeByMalID(context.Background(), id)
 		if err != nil {
 			return nil, err
 		}
@@ -83,72 +83,72 @@ func (ac *MockAnilistClientImpl) BaheartAnimeByMalID(ctx context.Context, id *in
 		if err != nil {
 			log.Fatal(err)
 		}
-		err = os.WriteFile(test_utils.GetTestDataPath("BaheartAnimeByMalID"), data, 0644)
+		err = os.WriteFile(test_utils.GetTestDataPath("BaseAnimeByMalID"), data, 0644)
 		if err != nil {
 			log.Fatal(err)
 		}
 		return ret, nil
 	}
 
-	ac.logger.Trace().Msgf("MockAnilistClientImpl: CACHE HIT [BaheartAnimeByMalID]: %d", *id)
+	ac.logger.Trace().Msgf("MockAnilistClientImpl: CACHE HIT [BaseAnimeByMalID]: %d", *id)
 	return ret, nil
 }
 
-func (ac *MockAnilistClientImpl) BaheartAnimeByID(ctx context.Context, id *int, interceptors ...clientv2.RequestInterceptor) (*BaheartAnimeByID, error) {
-	file, err := os.Open(test_utils.GetTestDataPath("BaheartAnimeByID"))
+func (ac *MockAnilistClientImpl) BaseAnimeByID(ctx context.Context, id *int, interceptors ...clientv2.RequestInterceptor) (*BaseAnimeByID, error) {
+	file, err := os.Open(test_utils.GetTestDataPath("BaseAnimeByID"))
 	defer file.Close()
 	if err != nil {
 		if os.IsNotExist(err) {
-			ac.logger.Warn().Msgf("MockAnilistClientImpl: CACHE MISS [BaheartAnimeByID]: %d", *id)
-			baheartAnime, err := ac.realAnilistClient.BaheartAnimeByID(context.Background(), id)
+			ac.logger.Warn().Msgf("MockAnilistClientImpl: CACHE MISS [BaseAnimeByID]: %d", *id)
+			baseAnime, err := ac.realAnilistClient.BaseAnimeByID(context.Background(), id)
 			if err != nil {
 				return nil, err
 			}
-			data, err := json.Marshal([]*BaheartAnimeByID{baheartAnime})
+			data, err := json.Marshal([]*BaseAnimeByID{baseAnime})
 			if err != nil {
 				log.Fatal(err)
 			}
-			err = os.WriteFile(test_utils.GetTestDataPath("BaheartAnimeByID"), data, 0644)
+			err = os.WriteFile(test_utils.GetTestDataPath("BaseAnimeByID"), data, 0644)
 			if err != nil {
 				log.Fatal(err)
 			}
-			return baheartAnime, nil
+			return baseAnime, nil
 		}
 	}
 
-	var media []*BaheartAnimeByID
+	var media []*BaseAnimeByID
 	err = json.NewDecoder(file).Decode(&media)
 	if err != nil {
 		log.Fatal(err)
 	}
-	var baheartAnime *BaheartAnimeByID
+	var baseAnime *BaseAnimeByID
 	for _, m := range media {
 		if m.GetMedia().ID == *id {
-			baheartAnime = m
+			baseAnime = m
 			break
 		}
 	}
 
-	if baheartAnime == nil {
-		ac.logger.Warn().Msgf("MockAnilistClientImpl: CACHE MISS [BaheartAnimeByID]: %d", *id)
-		baheartAnime, err := ac.realAnilistClient.BaheartAnimeByID(context.Background(), id)
+	if baseAnime == nil {
+		ac.logger.Warn().Msgf("MockAnilistClientImpl: CACHE MISS [BaseAnimeByID]: %d", *id)
+		baseAnime, err := ac.realAnilistClient.BaseAnimeByID(context.Background(), id)
 		if err != nil {
 			return nil, err
 		}
-		media = append(media, baheartAnime)
+		media = append(media, baseAnime)
 		data, err := json.Marshal(media)
 		if err != nil {
 			log.Fatal(err)
 		}
-		err = os.WriteFile(test_utils.GetTestDataPath("BaheartAnimeByID"), data, 0644)
+		err = os.WriteFile(test_utils.GetTestDataPath("BaseAnimeByID"), data, 0644)
 		if err != nil {
 			log.Fatal(err)
 		}
-		return baheartAnime, nil
+		return baseAnime, nil
 	}
 
-	ac.logger.Trace().Msgf("MockAnilistClientImpl: CACHE HIT [BaheartAnimeByID]: %d", *id)
-	return baheartAnime, nil
+	ac.logger.Trace().Msgf("MockAnilistClientImpl: CACHE HIT [BaseAnimeByID]: %d", *id)
+	return baseAnime, nil
 }
 
 // AnimeCollection
@@ -289,7 +289,7 @@ type TestModifyAnimeCollectionEntryInput struct {
 	Progress          *int
 	Score             *float64
 	AiredEpisodes     *int
-	NextAiringEpisode *BaheartAnime_NextAiringEpisode
+	NextAiringEpisode *BaseAnime_NextAiringEpisode
 }
 
 // TestModifyAnimeCollectionEntry will modify an entry in the fetched anime collection.
@@ -383,11 +383,11 @@ func TestAddAnimeCollectionEntry(ac *AnimeCollection, mId int, input TestModifyA
 	}
 
 	// Fetch the anime details
-	baheartAnime, err := realClient.BaheartAnimeByID(context.Background(), &mId)
+	baseAnime, err := realClient.BaseAnimeByID(context.Background(), &mId)
 	if err != nil {
 		log.Fatal(err)
 	}
-	anime := baheartAnime.GetMedia()
+	anime := baseAnime.GetMedia()
 
 	if input.NextAiringEpisode != nil {
 		anime.NextAiringEpisode = input.NextAiringEpisode
@@ -410,7 +410,7 @@ func TestAddAnimeCollectionEntry(ac *AnimeCollection, mId int, input TestModifyA
 					list.Entries = make([]*AnimeCollection_MediaListCollection_Lists_Entries, 0)
 				}
 				list.Entries = append(list.Entries, &AnimeCollection_MediaListCollection_Lists_Entries{
-					Media:    baheartAnime.GetMedia(),
+					Media:    baseAnime.GetMedia(),
 					Status:   input.Status,
 					Progress: input.Progress,
 					Score:    input.Score,
@@ -429,11 +429,11 @@ func TestAddAnimeCollectionWithRelationsEntry(ac *AnimeCollectionWithRelations, 
 	}
 
 	// Fetch the anime details
-	baheartAnime, err := realClient.CompleteAnimeByID(context.Background(), &mId)
+	baseAnime, err := realClient.CompleteAnimeByID(context.Background(), &mId)
 	if err != nil {
 		log.Fatal(err)
 	}
-	anime := baheartAnime.GetMedia()
+	anime := baseAnime.GetMedia()
 
 	//if input.NextAiringEpisode != nil {
 	//	anime.NextAiringEpisode = input.NextAiringEpisode
@@ -456,7 +456,7 @@ func TestAddAnimeCollectionWithRelationsEntry(ac *AnimeCollectionWithRelations, 
 					list.Entries = make([]*AnimeCollectionWithRelations_MediaListCollection_Lists_Entries, 0)
 				}
 				list.Entries = append(list.Entries, &AnimeCollectionWithRelations_MediaListCollection_Lists_Entries{
-					Media:    baheartAnime.GetMedia(),
+					Media:    baseAnime.GetMedia(),
 					Status:   input.Status,
 					Progress: input.Progress,
 					Score:    input.Score,
@@ -553,9 +553,9 @@ func (ac *MockAnilistClientImpl) ViewerStats(ctx context.Context, interceptors .
 	return ac.realAnilistClient.ViewerStats(ctx, interceptors...)
 }
 
-func (ac *MockAnilistClientImpl) SearchBaheartAnimeByIds(ctx context.Context, ids []*int, page *int, perPage *int, status []*MediaStatus, inCollection *bool, sort []*MediaSort, season *MediaSeason, year *int, genre *string, format *MediaFormat, interceptors ...clientv2.RequestInterceptor) (*SearchBaheartAnimeByIds, error) {
+func (ac *MockAnilistClientImpl) SearchBaseAnimeByIds(ctx context.Context, ids []*int, page *int, perPage *int, status []*MediaStatus, inCollection *bool, sort []*MediaSort, season *MediaSeason, year *int, genre *string, format *MediaFormat, interceptors ...clientv2.RequestInterceptor) (*SearchBaseAnimeByIds, error) {
 	ac.logger.Debug().Msg("anilist: Searching anime by ids")
-	return ac.realAnilistClient.SearchBaheartAnimeByIds(ctx, ids, page, perPage, status, inCollection, sort, season, year, genre, format, interceptors...)
+	return ac.realAnilistClient.SearchBaseAnimeByIds(ctx, ids, page, perPage, status, inCollection, sort, season, year, genre, format, interceptors...)
 }
 
 func (ac *MockAnilistClientImpl) AnimeAiringSchedule(ctx context.Context, ids []*int, season *MediaSeason, seasonYear *int, previousSeason *MediaSeason, previousSeasonYear *int, nextSeason *MediaSeason, nextSeasonYear *int, interceptors ...clientv2.RequestInterceptor) (*AnimeAiringSchedule, error) {

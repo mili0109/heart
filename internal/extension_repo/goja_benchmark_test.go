@@ -99,9 +99,9 @@ func BenchmarkHookInvocation(b *testing.B) {
 	// Create a dummy anime event that we'll reuse
 	title := "Test Anime"
 	dummyEvent := &anilist_platform.GetAnimeEvent{
-		Anime: &anilist.BaheartAnime{
+		Anime: &anilist.BaseAnime{
 			ID: 1234,
-			Title: &anilist.BaheartAnime_Title{
+			Title: &anilist.BaseAnime_Title{
 				English: &title,
 			},
 		},
@@ -140,9 +140,9 @@ func BenchmarkNoHookInvocation(b *testing.B) {
 	// Create a dummy anime event that we'll reuse
 	title := "Test Anime"
 	dummyEvent := &anilist_platform.GetAnimeEvent{
-		Anime: &anilist.BaheartAnime{
+		Anime: &anilist.BaseAnime{
 			ID: 1234,
-			Title: &anilist.BaheartAnime_Title{
+			Title: &anilist.BaseAnime_Title{
 				English: &title,
 			},
 		},
@@ -180,9 +180,9 @@ func BenchmarkHookInvocationParallel(b *testing.B) {
 
 	title := "Test Anime"
 	event := &anilist_platform.GetAnimeEvent{
-		Anime: &anilist.BaheartAnime{
+		Anime: &anilist.BaseAnime{
 			ID: 1234,
-			Title: &anilist.BaheartAnime_Title{
+			Title: &anilist.BaseAnime_Title{
 				English: &title,
 			},
 		},
@@ -221,9 +221,9 @@ func BenchmarkNoHookInvocationParallel(b *testing.B) {
 
 	title := "Test Anime"
 	event := &anilist_platform.GetAnimeEvent{
-		Anime: &anilist.BaheartAnime{
+		Anime: &anilist.BaseAnime{
 			ID: 1234,
-			Title: &anilist.BaheartAnime_Title{
+			Title: &anilist.BaseAnime_Title{
 				English: &title,
 			},
 		},
@@ -246,9 +246,9 @@ func BenchmarkBaselineNoHook(b *testing.B) {
 	b.ReportAllocs()
 	title := "Test Anime"
 	dummyEvent := &anilist_platform.GetAnimeEvent{
-		Anime: &anilist.BaheartAnime{
+		Anime: &anilist.BaseAnime{
 			ID: 1234,
-			Title: &anilist.BaheartAnime_Title{
+			Title: &anilist.BaseAnime_Title{
 				English: &title,
 			},
 		},
@@ -288,9 +288,9 @@ func BenchmarkHookInvocationWithWork(b *testing.B) {
 
 	title := "Test Anime"
 	dummyEvent := &anilist_platform.GetAnimeEvent{
-		Anime: &anilist.BaheartAnime{
+		Anime: &anilist.BaseAnime{
 			ID: 1234,
-			Title: &anilist.BaheartAnime_Title{
+			Title: &anilist.BaseAnime_Title{
 				English: &title,
 			},
 		},
@@ -334,9 +334,9 @@ func BenchmarkHookInvocationWithWorkParallel(b *testing.B) {
 
 	title := "Test Anime"
 	dummyEvent := &anilist_platform.GetAnimeEvent{
-		Anime: &anilist.BaheartAnime{
+		Anime: &anilist.BaseAnime{
 			ID: 1234,
-			Title: &anilist.BaheartAnime_Title{
+			Title: &anilist.BaseAnime_Title{
 				English: &title,
 			},
 		},
@@ -381,9 +381,9 @@ func BenchmarkNoHookInvocationWithWork(b *testing.B) {
 
 	title := "Test Anime"
 	dummyEvent := &anilist_platform.GetAnimeEvent{
-		Anime: &anilist.BaheartAnime{
+		Anime: &anilist.BaseAnime{
 			ID: 1234,
-			Title: &anilist.BaheartAnime_Title{
+			Title: &anilist.BaseAnime_Title{
 				English: &title,
 			},
 		},

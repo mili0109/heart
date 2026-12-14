@@ -27,7 +27,7 @@ type (
 		Magnet         string
 		EpisodeNumber  int
 		AbsoluteOffset int
-		Media          *anilist.BaheartAnime
+		Media          *anilist.BaseAnime
 	}
 )
 

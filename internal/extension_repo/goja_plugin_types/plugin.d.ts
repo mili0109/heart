@@ -296,7 +296,7 @@ declare namespace $ui {
          * @param aniDbEpisode - The AniDB episode number
          * @throws Error if an error occurs
          */
-        streamUsingMediaPlayer(windowTitle: string, streamUrl: string, anime: $app.AL_BaheartAnime, aniDbEpisode: string): Promise<void>
+        streamUsingMediaPlayer(windowTitle: string, streamUrl: string, anime: $app.AL_BaseAnime, aniDbEpisode: string): Promise<void>
 
         /**
          * Registers an event listener for the playback instance
@@ -503,13 +503,13 @@ declare namespace $ui {
          * Creates a new button for the anime page
          * @param props - Button properties
          */
-        newAnimePageButton(props: { label: string, intent?: Intent, style?: Record<string, string> }): ActionObject<{ media: $app.AL_BaheartAnime }>
+        newAnimePageButton(props: { label: string, intent?: Intent, style?: Record<string, string> }): ActionObject<{ media: $app.AL_BaseAnime }>
 
         /**
          * Creates a new dropdown menu item for the anime page
          * @param props - Dropdown item properties
          */
-        newAnimePageDropdownItem(props: { label: string, style?: Record<string, string> }): ActionObject<{ media: $app.AL_BaheartAnime }>
+        newAnimePageDropdownItem(props: { label: string, style?: Record<string, string> }): ActionObject<{ media: $app.AL_BaseAnime }>
 
         /**
          * Creates a new dropdown menu item for the anime library
@@ -526,7 +526,7 @@ declare namespace $ui {
             for?: F,
             style?: Record<string, string>
         }): ActionObject<{
-            media: F extends "anime" ? $app.AL_BaheartAnime : F extends "manga" ? $app.AL_BaseManga : $app.AL_BaheartAnime | $app.AL_BaseManga
+            media: F extends "anime" ? $app.AL_BaseAnime : F extends "manga" ? $app.AL_BaseManga : $app.AL_BaseAnime | $app.AL_BaseManga
         }> & {
             /** Sets the 'for' property of the action */
             setFor(forMedia: "anime" | "manga" | "both"): void
@@ -1430,7 +1430,7 @@ declare namespace $anilist {
     /**
      * Get anime by ID
      */
-    function getAnime(id: number): $app.AL_BaheartAnime
+    function getAnime(id: number): $app.AL_BaseAnime
 
     /**
      * Get manga by ID

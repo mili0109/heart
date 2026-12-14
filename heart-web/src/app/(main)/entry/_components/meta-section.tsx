@@ -18,7 +18,7 @@ import { MediaSyncTrackButton } from "@/app/(main)/_features/media/_containers/m
 import { useHasDebridService, useHasTorrentProvider, useServerStatus } from "@/app/(main)/_hooks/use-server-status"
 import { AnimeOnlinestreamButton } from "@/app/(main)/entry/_components/anime-onlinestream-button"
 import { NextAiringEpisode } from "@/app/(main)/entry/_components/next-airing-episode"
-import { uheartAnimeEntryPageView } from "@/app/(main)/entry/_containers/anime-entry-page"
+import { useAnimeEntryPageView } from "@/app/(main)/entry/_containers/anime-entry-page"
 import { DebridStreamButton } from "@/app/(main)/entry/_containers/debrid-stream/debrid-stream-button"
 import { AnimeEntryDropdownMenu } from "@/app/(main)/entry/_containers/entry-actions/anime-entry-dropdown-menu"
 import { AnimeEntrySilenceToggle } from "@/app/(main)/entry/_containers/entry-actions/anime-entry-silence-toggle"
@@ -59,7 +59,7 @@ export function MetaSection(props: { entry: Anime_Entry, details: AL_AnimeDetail
 
     const { hasTorrentProvider } = useHasTorrentProvider()
     const { hasDebridService } = useHasDebridService()
-    const { currentView, isTorrentStreamingView, isDebridStreamingView, isOnlineStreamingView } = uheartAnimeEntryPageView()
+    const { currentView, isTorrentStreamingView, isDebridStreamingView, isOnlineStreamingView } = useAnimeEntryPageView()
 
     const ActionButtons = () => (
         <div

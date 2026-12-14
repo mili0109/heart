@@ -76,12 +76,12 @@ export function TorrentStreamEpisodeSection(props: TorrentStreamEpisodeSectionPr
                             <EpisodeCard
                                 key={episode.localFile?.path || ""}
                                 episode={episode}
-                                image={episode.episodeMetadata?.image || episode.baheartAnime?.bannerImage || episode.baheartAnime?.coverImage?.extraLarge}
-                                topTitle={episode.episodeTitle || episode?.baheartAnime?.title?.userPreferred}
+                                image={episode.episodeMetadata?.image || episode.baseAnime?.bannerImage || episode.baseAnime?.coverImage?.extraLarge}
+                                topTitle={episode.episodeTitle || episode?.baseAnime?.title?.userPreferred}
                                 title={episode.displayTitle}
                                 // meta={episode.episodeMetadata?.airDate ?? undefined}
                                 isInvalid={episode.isInvalid}
-                                progressTotal={episode.baheartAnime?.episodes}
+                                progressTotal={episode.baseAnime?.episodes}
                                 progressNumber={episode.progressNumber}
                                 episodeNumber={episode.episodeNumber}
                                 length={episode.episodeMetadata?.length}
@@ -93,8 +93,8 @@ export function TorrentStreamEpisodeSection(props: TorrentStreamEpisodeSectionPr
                                 }}
                                 anime={{
                                     id: entry.mediaId,
-                                    image: episode.baheartAnime?.coverImage?.medium,
-                                    title: episode?.baheartAnime?.title?.userPreferred,
+                                    image: episode.baseAnime?.coverImage?.medium,
+                                    title: episode?.baseAnime?.title?.userPreferred,
                                 }}
                             />
                         </CarouselItem>
@@ -109,9 +109,9 @@ export function TorrentStreamEpisodeSection(props: TorrentStreamEpisodeSectionPr
                     const episode = episodeCollection?.episodes?.[index]
                     return (<EpisodeGridItem
                             key={episode?.episodeNumber + (episode?.displayTitle || "")}
-                        media={episode?.baheartAnime as any}
-                        title={episode?.displayTitle || episode?.baheartAnime?.title?.userPreferred || ""}
-                        image={episode?.episodeMetadata?.image || episode?.baheartAnime?.coverImage?.large}
+                        media={episode?.baseAnime as any}
+                        title={episode?.displayTitle || episode?.baseAnime?.title?.userPreferred || ""}
+                        image={episode?.episodeMetadata?.image || episode?.baseAnime?.coverImage?.large}
                         episodeTitle={episode?.episodeTitle}
                         onClick={() => {
                             onEpisodeClick(episode as Anime_Episode)
